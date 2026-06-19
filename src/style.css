@@ -1,0 +1,190 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  /* ═══ 新中式矿业风 — 暖石浅色基调 ═══ */
+  --color-bg: #f3ede3;
+  --color-bg-soft: #e8e0d2;
+  --color-surface: #fefcf8;
+  --color-surface-solid: #faf6ef;
+  --color-text: #2c2416;
+  --color-muted: #6b5e4a;
+  --color-line: rgba(139, 105, 20, 0.14);
+
+  /* 铜金色 — 主强调 */
+  --color-gold: #8b6914;
+  --color-gold-soft: rgba(139, 105, 20, 0.08);
+
+  /* 朱砂红 — 风险/警示 */
+  --color-risk: #b84040;
+  --color-risk-soft: rgba(184, 64, 64, 0.08);
+
+  /* 崖州青 — 辅助装饰 */
+  --color-jade: #2d6b5e;
+  --color-jade-soft: rgba(45, 107, 94, 0.08);
+
+  --shadow-deep: 0 16px 48px rgba(44, 36, 22, 0.12);
+  --shadow-card: 0 2px 12px rgba(44, 36, 22, 0.06);
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-family:
+    "Aptos", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  background:
+    /* 铜金色暖光晕 */
+    radial-gradient(
+      circle at 14% 6%,
+      rgba(139, 105, 20, 0.06),
+      transparent 28%
+    ),
+    /* 崖州青点缀 */
+    radial-gradient(
+      circle at 84% 14%,
+      rgba(45, 107, 94, 0.04),
+      transparent 32%
+    ),
+    /* 暖石底色 */
+    radial-gradient(
+      circle at 50% 90%,
+      rgba(180, 150, 110, 0.05),
+      transparent 38%
+    ),
+    var(--color-bg);
+  position: relative;
+}
+
+/* 极淡宣纸纹理 */
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  content: "";
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* ---------- 地质层剖面分隔线 ---------- */
+.geo-divider {
+  width: 100%;
+  height: 6px;
+  background:
+    linear-gradient(180deg, var(--color-gold) 0%, var(--color-gold) 2px, transparent 2px),
+    linear-gradient(180deg, var(--color-jade) 2px, var(--color-jade) 4px, transparent 4px),
+    linear-gradient(180deg, var(--color-risk) 4px, var(--color-risk) 6px, transparent 6px);
+}
+
+/* ---------- 中国印章装饰 ---------- */
+.seal-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--color-risk);
+  border-radius: 2px;
+  color: var(--color-risk);
+  font-family: "Noto Serif SC", serif;
+  font-size: 22px;
+  font-weight: 900;
+  transform: rotate(-8deg);
+  opacity: 0.75;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.seal-stamp.gold {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+}
+
+/* 中文序号标记 */
+.cn-num {
+  font-family: "Noto Serif SC", serif;
+  font-size: 0.55em;
+  color: var(--color-gold);
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-right: 0.3em;
+}
+
+/* ---------- 滚动渐显动效 ---------- */
+.motion-reveal.motion-reveal {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translate3d(0, 28px, 0) scale(0.988);
+  transition:
+    opacity 0.9s var(--ease-premium),
+    filter 0.9s var(--ease-premium),
+    transform 0.9s var(--ease-premium);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, filter, transform;
+}
+
+.motion-reveal.motion-reveal-left {
+  transform: translate3d(-22px, 26px, 0) scale(0.988);
+}
+
+.motion-reveal.motion-reveal-right {
+  transform: translate3d(30px, 20px, 0) scale(0.988);
+}
+
+.motion-reveal.motion-reveal-card {
+  transform: translate3d(0, 36px, 0) scale(0.98);
+}
+
+.motion-reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .motion-reveal.motion-reveal {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}
