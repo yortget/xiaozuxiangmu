@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import { docs, getCategory, libraryCategories, libraryInsight } from '../lib/docs.js'
@@ -27,11 +26,13 @@ export default function Library() {
   const [sort, setSort] = useState('desc')
   const [risk, setRisk] = useState(0)
   const [page, setPage] = useState(1)
+  const [pageDirection, setPageDirection] = useState(null)
   const [expandedId, setExpandedId] = useState(null)
   const fx = useFxEnabled()
 
   function clearPageAndDetail() {
     setPage(1)
+    setPageDirection(null)
     setExpandedId(null)
   }
 
@@ -70,7 +71,10 @@ export default function Library() {
   }
 
   function changePage(next) {
-    setPage(Math.min(Math.max(next, 1), totalPages))
+    const target = Math.min(Math.max(next, 1), totalPages)
+    if (target === currentPage) return
+    setPageDirection(target > currentPage ? 'next' : 'previous')
+    setPage(target)
     setExpandedId(null)
     document.getElementById('library-results')?.scrollIntoView({ block: 'start' })
   }
@@ -78,7 +82,7 @@ export default function Library() {
   return (
     <>
       <div className="page-container page-flow defense-library">
-        <header className="page-heading">
+        <header className="page-heading library-heading stage-dark">
           <p className="page-overline">公开文献检索</p>
           <h1>合规文献资料库</h1>
           <p>检索公开政策、国际规则与企业披露，展开查看节选、合规分析与原文出处。</p>
@@ -103,9 +107,9 @@ export default function Library() {
               value={risk} startingValue={0} maxValue={2} stepSize={1} isStepped
               onChange={value => { setRisk(value); clearPageAndDetail() }}
               ariaLabel="最低风险等级" formatValue={formatRisk}
-              growOnHover={fx} thickness={6} activeThickness={6} maxStretch={fx ? 9 : 0} bounce={0}
+              growOnHover={false} thickness={6} activeThickness={6} maxStretch={fx ? 9 : 0} bounce={0}
               leftIcon={null} rightIcon={null} thumb ticks valuePosition="top" intro={false}
-              thumbColor="#fefcf8" rangeColor="#8b6914" trackColor="#d8c9b2" contentColor="#605343"
+              thumbColor="#fefcf8" rangeColor="#986237" trackColor="#d8c9b2" contentColor="#605343"
             />
           </div>
           <button type="button" className="button" onClick={resetFilters}>重置筛选</button>
@@ -117,6 +121,7 @@ export default function Library() {
               onSelectCategory={value => { setCategory(value); clearPageAndDetail() }} />
           </div>
           <section className="library-results" id="library-results" aria-label="合规文献列表">
+            {pageDirection && <div className="library-page-ornament scene-art" aria-hidden="true"><div className="library-page-shift" data-direction={pageDirection} key={currentPage} /></div>}
             <p className="results-note" role="status">{selectedCategory.label} · 找到 <strong>{filtered.length}</strong> 篇，共 {docs.length} 篇</p>
             {results.length ? (
               <DocumentList

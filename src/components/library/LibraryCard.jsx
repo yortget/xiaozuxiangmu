@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import ArchiveMark from './ArchiveMark.jsx'
 import IconGlyph from './IconGlyph.jsx'
 import '../../styles/library-card.css'
 
@@ -39,6 +40,7 @@ export default function LibraryCard({ doc, expanded = false, onToggleDetail }) {
 
       {expanded ? (
         <div className="detail-panel" id={detailId}>
+          <div className="detail-cover scene-art" aria-hidden="true"><ArchiveMark title={doc.displayType} short={doc.riskLevel + '风险'} turned /></div>
           <div>
             <span>文本节选</span>
             <p>{doc.excerpt}</p>
