@@ -1,9 +1,10 @@
-
+import { lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import Terrain from '../components/home/Terrain.jsx'
+import HomeDeck from '../components/home/HomeDeck.jsx'
 import { Fx, useFxEnabled, useFxSettings } from '../components/Fx.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
-import CountUp from '../components/reactbits/CountUp.jsx'
+import Magnet from '../components/reactbits/Magnet.jsx'
 import SplitText from '../components/reactbits/SplitText.jsx'
 import MagicBento from '../components/reactbits/MagicBento.jsx'
 import ClickSpark from '../components/reactbits/ClickSpark.jsx'
@@ -13,6 +14,8 @@ import IconGlyph from '../components/library/IconGlyph.jsx'
 import { keywordList, libraryInsight, regionData } from '../lib/docs.js'
 import { easeMotion, motionEnter } from '../lib/motion.js'
 import '../styles/defense-home.css'
+
+const CorpusCount = lazy(() => import('../components/home/CorpusCount.jsx'))
 
 const features = [
   { href: '/library', title: '文本库', description: '按来源分类、发布日期和风险等级查证文献与原文。', icon: 'search' },
@@ -57,7 +60,6 @@ function HeroTitle({ enabled }) {
 }
 
 function Overview() {
-  const fx = useFxEnabled()
   return (
     <section className="page-container home-section" id="stats" aria-labelledby="overview-title">
       <span className="anchor-target" id="library" />
@@ -65,17 +67,17 @@ function Overview() {
         <h2 id="overview-title">语料概览</h2>
         <p>依据收录的公开合规文献统计。</p>
       </header>
-      <div className="home-overview surface">
-        {overview.map(({ label, value, unit, risk }) => (
+      <Fx className="home-overview surface">
+        {({ active }) => overview.map(({ label, value, unit, risk }) => (
           <div className={risk ? 'overview-risk' : undefined} key={label}>
             <span>{label}</span>
             <strong>
-              {fx ? <><span aria-hidden="true"><CountUp to={value} duration={0.76} /></span><span className="sr-only">{value}</span></> : value}
+              {active ? <Suspense fallback={value}><CorpusCount value={value} /></Suspense> : value}
               <small>{unit}</small>
             </strong>
           </div>
         ))}
-      </div>
+      </Fx>
     </section>
   )
 }
@@ -111,28 +113,58 @@ function RegionPreview() {
   )
 }
 
+function MineralCore() {
+  return (
+    <figure className="mineral-core scene-art" aria-hidden="true">
+      <img src="/mineral-core.webp" fetchPriority="high" alt="" width="1280" height="853" />
+      <div className="mineral-backplane" />
+      <div className="mineral-plates">
+        <span className="mineral-plate mineral-plate-a" />
+        <span className="mineral-plate mineral-plate-b" />
+        <span className="mineral-plate mineral-plate-c" />
+      </div>
+      <figcaption><span />矿芯断面 · 材质示意</figcaption>
+    </figure>
+  )
+}
+
+function ReadingDeck() {
+  return (
+    <section className="page-container home-section reading-section" aria-labelledby="reading-title">
+      <header className="home-section-heading">
+        <h2 id="reading-title">从三篇文献开始</h2>
+        <p>在政策、国际规则和企业披露之间切换选读样本。</p>
+      </header>
+      <HomeDeck />
+    </section>
+  )
+}
+
 export default function Home() {
   const fx = useFxEnabled()
   const { desktop } = useFxSettings()
   return (
     <>
-      <section className="defense-hero page-container" aria-labelledby="home-title">
-        <div className="defense-hero-body">
+      <section className="defense-hero stage-dark" aria-labelledby="home-title">
+        <div className="page-container defense-hero-inner">
+          <div className="defense-hero-body">
           <div className="defense-copy">
-            <p className="page-overline">海南自贸港与全球矿业业务</p>
+            <p className="page-overline">三亚紫金矿业 · 海南自贸港</p>
             <HeroTitle enabled={fx} />
             <p className="defense-lede">检索公开政策、企业披露与国际规则，按关键词、地区和风险查找依据。</p>
             <div className="defense-actions">
-              <ClickSpark enabled={fx && desktop} sparkColor="#b78a30" sparkCount={6} sparkRadius={18} sparkSize={9} duration={320} style={{display: 'inline-flex', width: 'auto'}}>
+              <Magnet disabled={!fx || !desktop} padding={40} maxOffset={7}>
+              <ClickSpark enabled={fx && desktop} sparkColor="#efb87d" sparkCount={6} sparkRadius={18} sparkSize={9} duration={320} style={{display: 'inline-flex', width: 'auto'}}>
                 <SpecularButton as={Link} to="/library" enabled={fx && desktop} className="button button-primary">
                   进入文本库 <span aria-hidden="true">↗</span>
                 </SpecularButton>
               </ClickSpark>
+              </Magnet>
               <Link className="button button-soft" to="/#stats">浏览数据概览 <span aria-hidden="true">↓</span></Link>
             </div>
           </div>
           <div className="defense-art">
-            <Terrain />
+            <MineralCore />
             <Link to="/map" className="defense-map-link">
               <span className="legend-pin" aria-hidden="true" />
               合规地图 <span aria-hidden="true">↗</span>
@@ -146,8 +178,10 @@ export default function Home() {
             </div>
           ))}
         </dl>
+        </div>
       </section>
       <Overview />
+      <ReadingDeck />
       <section className="page-container home-section" aria-labelledby="workflow-title">
         <header className="home-section-heading">
           <h2 id="workflow-title">检索、研判与核对</h2>
@@ -156,7 +190,7 @@ export default function Home() {
           {({ active }) => (
             <MagicBento
               items={features} LinkComponent={FeatureLink} columns={3} rowHeight={142} gap={12}
-              theme="light" radius={14} glowColor="139, 105, 20" intro={false}
+              theme="light" radius={14} glowColor="148, 87, 50" intro={false}
               textAutoHide={false} enableStars={false} clickEffect={false}
               enableSpotlight={active} enableBorderGlow={active} disableAnimations={!active}
               className="platform-bento"
@@ -165,6 +199,10 @@ export default function Home() {
         </Fx>
       </section>
       <RegionPreview />
+      <section className="page-container terrain-section" aria-labelledby="terrain-title">
+        <header className="home-section-heading"><h2 id="terrain-title">地形剖面</h2><p>地质等高线示意。</p></header>
+        <Terrain />
+      </section>
       <SiteFooter id="about" />
     </>
   )
