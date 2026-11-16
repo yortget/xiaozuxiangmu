@@ -23,15 +23,16 @@ export default function AnalysisStageBar({ className = '', data }) {
       xAxis: {
         type: 'value',
         axisTick: { show: false },
-        splitLine: { lineStyle: { color: 'rgba(139, 105, 20, 0.06)' } },
+        axisLabel: { color: '#dcd0b9' },
+        splitLine: { lineStyle: { color: '#515c50' } },
         axisLine: { show: false },
       },
       yAxis: {
         type: 'category',
         data: yData,
-        axisLine: { lineStyle: { color: 'rgba(139, 105, 20, 0.1)' } },
+        axisLine: { lineStyle: { color: '#788174' } },
         axisTick: { show: false },
-        axisLabel: { color: '#5a4e38', fontSize: 11 },
+        axisLabel: { color: '#dcd0b9', fontSize: 11 },
       },
       series: [
         {
@@ -42,8 +43,8 @@ export default function AnalysisStageBar({ className = '', data }) {
           itemStyle: {
             borderRadius: [0, 4, 4, 0],
             color: new graphic.LinearGradient(0, 0, 1, 0, [
-              { offset: 0, color: 'rgba(184, 134, 11, 0.08)' },
-              { offset: 1, color: '#b8860b' },
+              { offset: 0, color: '#657e67' },
+              { offset: 1, color: '#d4b371' },
             ]),
           },
         },
@@ -56,7 +57,7 @@ export default function AnalysisStageBar({ className = '', data }) {
   return (
     <div className={`chart-card ${className}`.trim()}>
       <h3>业务环节关联度分析</h3>
-      <div ref={chartRef} className="chart-container" />
+      <div ref={chartRef} className="chart-container" role="img" aria-label="业务环节关联条形图" />
     </div>
   )
 }

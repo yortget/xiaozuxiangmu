@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { useEchart } from '../../hooks/useEchart.js'
 import '../../styles/chart-card.css'
 
-const PALETTE = ['#b8860b', '#3d7a6b', '#a07050', '#6b8a9e', '#9b6b8a', '#c8960f', '#c8a090']
+const PALETTE = ['#d4b371', '#3d7a6b', '#a07050', '#6b8a9e', '#9b6b8a', '#c8960f', '#c8a090']
 
 export default function AnalysisCategoryPie({ className = '', data }) {
   const option = useMemo(
@@ -24,7 +24,7 @@ export default function AnalysisCategoryPie({ className = '', data }) {
           center: ['50%', '50%'],
           roseType: 'radius',
           itemStyle: { borderRadius: 5 },
-          label: { show: true, color: '#5a4e38', fontSize: 11, formatter: '{b}\n{c}篇' },
+          label: { show: data.length <= 10, color: '#dcd0b9', fontSize: 11, formatter: '{b}\n{c}篇' },
           labelLine: {
             lineStyle: { color: 'rgba(139, 105, 20, 0.2)' },
             smooth: 0.2,
@@ -44,7 +44,7 @@ export default function AnalysisCategoryPie({ className = '', data }) {
   return (
     <div className={`chart-card ${className}`.trim()}>
       <h3>合规主题类别分布</h3>
-      <div ref={chartRef} className="chart-container" />
+      <div ref={chartRef} className="chart-container" role="img" aria-label="合规主题类别玫瑰图" />
     </div>
   )
 }

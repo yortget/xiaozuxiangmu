@@ -19,7 +19,7 @@ export default function AnalysisRiskRadar({ className = '', data }) {
         data: ['高风险', '中风险', '低风险'],
         bottom: '0%',
         icon: 'circle',
-        textStyle: { color: '#5a4e38', fontSize: 11 },
+        textStyle: { color: '#dcd0b9', fontSize: 11 },
         itemGap: 20,
       },
       radar: {
@@ -27,7 +27,7 @@ export default function AnalysisRiskRadar({ className = '', data }) {
         center: ['50%', '45%'],
         radius: '62%',
         shape: 'polygon',
-        axisName: { color: '#5a4e38', fontSize: 11, fontFamily: 'inherit' },
+        axisName: { color: '#dcd0b9', fontSize: 11, fontFamily: 'inherit' },
         splitArea: {
           show: true,
           areaStyle: { color: ['rgba(139, 105, 20, 0.02)', 'rgba(139, 105, 20, 0.04)'] },
@@ -74,7 +74,7 @@ export default function AnalysisRiskRadar({ className = '', data }) {
   return (
     <div className={`chart-card ${className}`.trim()}>
       <h3>地域风险评级多维对比</h3>
-      <div ref={chartRef} className="chart-container" />
+      <div ref={chartRef} className="chart-container" role="img" aria-label="地区风险雷达图" />
     </div>
   )
 }

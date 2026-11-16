@@ -1,84 +1,78 @@
-import { useMemo, useRef } from 'react'
-import { rawDocs } from '../lib/docs.js'
-import { useRevealClass } from '../hooks/useReveal.js'
-import SubpageBgVideo from '../components/gonggongzujian/SubpageBgVideo.jsx'
+
+import { rawDocs, regionData, totalDocs } from '../lib/docs.js'
+import { useFxEnabled, useFxSettings } from '../components/Fx.jsx'
+import Reveal from '../components/Reveal.jsx'
 import LibraryFooter from '../components/library/LibraryFooter.jsx'
 import AnalysisHero from '../components/analysis/AnalysisHero.jsx'
 import AnalysisCategoryPie from '../components/analysis/AnalysisCategoryPie.jsx'
 import AnalysisStageBar from '../components/analysis/AnalysisStageBar.jsx'
 import AnalysisRiskRadar from '../components/analysis/AnalysisRiskRadar.jsx'
 import AnalysisGauge from '../components/analysis/AnalysisGauge.jsx'
-import '../styles/analysis-page.css'
+import SpotlightCard from '../components/reactbits/SpotlightCard.jsx'
+import '../styles/defense-analysis.css'
 
-const BG_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4'
+function countBy(field) {
+  const counts = new Map()
+  for (const doc of rawDocs) {
+    const name = doc[field]
+    if (name) counts.set(name, (counts.get(name) || 0) + 1)
+  }
+  return [...counts].map(([name, value]) => ({ name, value }))
+}
 
-const countBy = (list, key) => {
-  const map = new Map()
-  list.forEach((item) => {
-    if (!item[key]) return
-    map.set(item[key], (map.get(item[key]) || 0) + 1)
-  })
-  return map
+const categories = countBy('category')
+const stages = countBy('businessStage')
+const radar = regionData.map(region => ({...region, region:region.name}))
+const highMedium = rawDocs.filter(doc => doc.riskLevel === '高' || doc.riskLevel === '中').length
+const low = rawDocs.filter(doc => doc.riskLevel === '低').length
+const lowPercentage = totalDocs ? Math.round(low * 100 / totalDocs) : 0
+const highMediumPercentage = totalDocs ? Math.round(highMedium * 100 / totalDocs) : 0
+
+function ChartReport({ title, headers, rows, children }) {
+  const enabled = useFxEnabled()
+  const { desktop } = useFxSettings()
+  return (
+    <SpotlightCard enabled={enabled && desktop} className="chart-spotlight" spotlightColor="rgba(217, 181, 100, .32)" borderGlow={0.28} intensity={0.16} ambient={false} flare={false}>
+      {children}
+      <details className="chart-report">
+        <summary>查看{title}数据</summary>
+        <table>
+          <thead><tr>{headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead>
+          <tbody>{rows.map(([label, ...values]) => (
+            <tr key={label}><th scope="row">{label}</th>{values.map((value, index) => <td key={headers[index + 1]}>{value}</td>)}</tr>
+          ))}</tbody>
+        </table>
+      </details>
+    </SpotlightCard>
+  )
 }
 
 export default function Analysis() {
-  const rootRef = useRef(null)
-
-  const stats = useMemo(() => {
-    const totalDocs = rawDocs.length
-    const highMedium = rawDocs.filter((doc) => ['高', '中'].includes(doc.riskLevel)).length
-    const lowRisk = rawDocs.filter((doc) => doc.riskLevel === '低').length
-
-    const categoryMap = countBy(rawDocs, 'category')
-    const stageMap = countBy(rawDocs, 'businessStage')
-
-    const regionMap = new Map()
-    rawDocs.forEach((doc) => {
-      if (!doc.region) return
-      if (!regionMap.has(doc.region)) {
-        regionMap.set(doc.region, { region: doc.region, high: 0, medium: 0, low: 0 })
-      }
-      const region = regionMap.get(doc.region)
-      if (doc.riskLevel === '高') region.high += 1
-      else if (doc.riskLevel === '中') region.medium += 1
-      else if (doc.riskLevel === '低') region.low += 1
-    })
-
-    return {
-      totalDocs,
-      highMediumRatio: totalDocs ? Math.round((highMedium / totalDocs) * 100) : 0,
-      totalCategories: new Set(rawDocs.map((doc) => doc.category)).size,
-      lowRiskPercent: totalDocs ? Math.round((lowRisk / totalDocs) * 100) : 0,
-      categoryPieData: [...categoryMap.entries()].map(([name, value]) => ({ name, value })),
-      stageBarData: [...stageMap.entries()].map(([name, value]) => ({ name, value })),
-      riskRadarData: [...regionMap.values()],
-    }
-  }, [])
-
-  useRevealClass(rootRef, '.analysis-page .analysis-motion', {
-    threshold: 0.08,
-    rootMargin: '100px 0px 100px 0px',
-  })
-
   return (
-    <div className="analysis-page" ref={rootRef}>
-      <SubpageBgVideo src={BG_VIDEO} />
-      <div className="analysis-shell">
-        <AnalysisHero
-          className="analysis-motion reveal-hero"
-          totalDocs={stats.totalDocs}
-          highMediumRatio={stats.highMediumRatio}
-          totalCategories={stats.totalCategories}
-        />
-        <div className="charts-dashboard-grid">
-          <AnalysisCategoryPie className="analysis-motion reveal-pie" data={stats.categoryPieData} />
-          <AnalysisStageBar className="analysis-motion reveal-bar" data={stats.stageBarData} />
-          <AnalysisRiskRadar className="analysis-motion reveal-radar" data={stats.riskRadarData} />
-          <AnalysisGauge className="analysis-motion reveal-gauge" value={stats.lowRiskPercent} />
-        </div>
+    <>
+      <div className="page-container page-flow defense-analysis">
+        <AnalysisHero totalDocs={totalDocs} highMediumRatio={highMediumPercentage} totalCategories={categories.length} />
+        <Reveal className="analysis-reveal">
+          <section className="chart-cabin" aria-labelledby="analysis-cabin-title">
+            <h2 id="analysis-cabin-title">分布与关联</h2>
+            <div className="analysis-chart-grid">
+              <ChartReport title="合规主题" headers={['主题', '文献']} rows={categories.map(item => [item.name, item.value])}>
+                <AnalysisCategoryPie data={categories} />
+              </ChartReport>
+              <ChartReport title="业务环节" headers={['业务环节', '文献']} rows={stages.map(item => [item.name, item.value])}>
+                <AnalysisStageBar data={stages} />
+              </ChartReport>
+              <ChartReport title="地域风险" headers={['地区', '高', '中', '低']} rows={radar.map(item => [item.name, item.high, item.medium, item.low])}>
+                <AnalysisRiskRadar data={radar} />
+              </ChartReport>
+              <ChartReport title="低风险率" headers={['风险等级', '文献', '占比']} rows={[[ '低风险', low, lowPercentage + '%' ]]}>
+                <AnalysisGauge value={lowPercentage} />
+              </ChartReport>
+            </div>
+          </section>
+        </Reveal>
       </div>
       <LibraryFooter />
-    </div>
+    </>
   )
 }

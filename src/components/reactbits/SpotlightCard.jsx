@@ -53,6 +53,7 @@ const falloff = (color, softness) => {
 
 const SpotlightCard = ({
   children,
+  enabled = true,
   className = '',
   style,
   spotlightColor,
@@ -104,6 +105,7 @@ const SpotlightCard = ({
     const edge = edgeRef.current
     if (!root || !light || !noise || !edge) return undefined
 
+    if (!enabled) return undefined
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
     const state = {
       x: 0,
@@ -275,7 +277,7 @@ const SpotlightCard = ({
       root.removeEventListener('focusout', onFocusOut)
       wakeRef.current = null
     }
-  }, [])
+  }, [enabled])
 
   return (
     <div
