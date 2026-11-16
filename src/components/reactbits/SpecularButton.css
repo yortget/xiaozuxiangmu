@@ -1,0 +1,14 @@
+
+.specular-button { position: relative; isolation: isolate; overflow: hidden; }
+.specular-button__label { position: relative; z-index: 1; display: inline-flex; gap: 12px; align-items: center; }
+.specular-button__shine {
+  position: absolute;
+  inset: -25% auto -25% -28px;
+  width: 56px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(250, 222, 155, .38), transparent);
+  opacity: 0;
+  transform: translateX(var(--specular-x, 28px)) skewX(-18deg);
+  transition: opacity var(--motion-hover) var(--ease-premium);
+}
+.specular-button[data-specular]:is(:hover, :focus-visible) .specular-button__shine { opacity: 1; }

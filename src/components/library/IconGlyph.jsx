@@ -1,6 +1,9 @@
 import '../../styles/icon-glyph.css'
 
 const GLYPHS = {
+  'chevron-down': <path d="m6 9 6 6 6-6" />,
+  'chevron-up': <path d="m6 15 6-6 6 6" />,
+  check: <path d="m5 12 4 4 10-9" />,
   search: (
     <>
       <circle cx="11" cy="11" r="6.5" />

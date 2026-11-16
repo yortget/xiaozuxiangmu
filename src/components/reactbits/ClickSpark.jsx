@@ -71,6 +71,7 @@ const ClickSpark = forwardRef(
       className = '',
       style,
       children,
+      enabled = true,
     },
     ref,
   ) => {
@@ -98,6 +99,7 @@ const ClickSpark = forwardRef(
     settingsRef.current = settings
 
     useEffect(() => {
+      if (!enabled) return undefined
       const root = rootRef.current
       const layer = layerRef.current
       if (!root || !layer) return
@@ -351,7 +353,7 @@ const ClickSpark = forwardRef(
         for (const burst of [...bursts]) remove(burst)
         engineRef.current = null
       }
-    }, [])
+    }, [enabled])
 
     useImperativeHandle(
       ref,

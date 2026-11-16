@@ -1,0 +1,4 @@
+
+.scroll-expand { min-width: 0; }
+.scroll-expand__frame { min-width: 0; transform-origin: center center; }
+.scroll-expand:focus-within .scroll-expand__frame { transform: none !important; }

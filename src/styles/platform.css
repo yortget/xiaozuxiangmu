@@ -97,7 +97,7 @@
   padding: 8px 10px;
 }
 .site-search input { min-height: 35px; font-size: .75rem; }
-.site-search button { min-height: 35px; padding-inline: 7px; font-size: .75rem; }
+.site-search button { min-height: 35px; flex: none; white-space: nowrap; padding-inline: 7px; font-size: .75rem; }
 .motion-switch {
   display: flex;
   align-items: center;

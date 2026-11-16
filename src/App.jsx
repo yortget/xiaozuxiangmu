@@ -3,6 +3,7 @@ import { Suspense, lazy, useLayoutEffect, useRef } from 'react'
 import { Link, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import SidebarNav from './components/gonggongzujian/SidebarNav.jsx'
 import Reveal from './components/Reveal.jsx'
+import RouteFallback from './components/RouteFallback.jsx'
 import { FxProvider } from './components/Fx.jsx'
 import Home from './pages/Home.jsx'
 import './styles/platform.css'
@@ -62,10 +63,6 @@ function RouteView({ page: Page }) {
   }, [key, pathname, hash, navigationType])
 
   return <Reveal route key={pathname}><Page /></Reveal>
-}
-
-function RouteFallback() {
-  return <div className="route-status" role="status">正在载入页面</div>
 }
 
 function NotFound() {
