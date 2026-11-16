@@ -1,4 +1,5 @@
-
+import ArchiveMark from '../library/ArchiveMark.jsx'
+import { ScenePixel } from '../SceneMarks.jsx'
 import BorderGlow from '../reactbits/BorderGlow.jsx'
 import { useFxEnabled } from '../Fx.jsx'
 
@@ -19,15 +20,21 @@ function Distribution({ title, rows }) {
   )
 }
 
-export default function KeywordDashboard({ keyword, docCount, riskLevels, businessStages, categories }) {
+export default function KeywordDashboard({ keyword, docCount, riskLevels, businessStages, categories, turned }) {
   const fx = useFxEnabled()
   const flagged = riskLevels['高'] + riskLevels['中']
   const riskRatio = docCount ? Math.round(flagged * 100 / docCount) : 0
 
   return (
     <section className="keyword-audit surface" aria-label="当前词语的关联分析">
-      <h2>{keyword || '待选择关键词'}</h2>
-      <p className="keyword-audit-summary" role="status">{docCount} 篇关联文献 · {riskRatio}% 中高风险</p>
+      <div className="keyword-dossier">
+        <div>
+          <h2>{keyword || '待选择关键词'}</h2>
+          <p className="keyword-audit-summary" role="status">{docCount} 篇关联文献 · {riskRatio}% 中高风险</p>
+          <ScenePixel active={turned} />
+        </div>
+        <ArchiveMark turned={turned} title={keyword} short={docCount + ' 篇关联文献'} />
+      </div>
       <BorderGlow
         enabled={fx}
         className="keyword-risk-frame"

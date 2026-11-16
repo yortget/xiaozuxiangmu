@@ -1,11 +1,10 @@
-
 import { useState } from 'react'
 import DocumentList from '../library/DocumentList.jsx'
 
 export default function KeywordRelatedList({ keyword, docs }) {
   const [expandedId, setExpandedId] = useState(null)
   return (
-    <section className="keyword-related" aria-labelledby="keyword-related-title">
+    <section className="keyword-related motion-heavy" aria-labelledby="keyword-related-title">
       <h2 id="keyword-related-title">关联文献材料（{docs.length} 篇）</h2>
       {docs.length ? (
         <>

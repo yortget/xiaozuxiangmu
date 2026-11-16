@@ -1,4 +1,3 @@
-
 import { Fx } from '../Fx.jsx'
 import VariableProximity from '../reactbits/VariableProximity.jsx'
 
@@ -9,6 +8,9 @@ export default function KeywordCloud({ keywords, activeKeyword, onSelectKeyword 
 
   return (
     <section className="word-cloud surface" aria-labelledby="word-cloud-title">
+      <Fx className="word-wall-decor scene-art" aria-hidden="true">
+        {({ active }) => active && <><i /><i /></>}
+      </Fx>
       <h2 id="word-cloud-title">特征词云图</h2>
       <p>字号表示出现频次。选择词语查看关联文献与风险。</p>
       <Fx desktopOnly className="word-cloud-viewport">
