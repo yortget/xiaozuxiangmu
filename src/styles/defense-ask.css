@@ -1,0 +1,38 @@
+
+.ask-heading { display: flex; align-items: flex-end; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+.ask-actions, .ask-welcome-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.ask-console { overflow: hidden; }
+.ask-welcome { min-height: 308px; padding: clamp(20px, 5vw, 54px); display: grid; justify-items: start; align-content: center; background: radial-gradient(ellipse at 4% 5%, #efe5d2, transparent 66%), var(--color-surface); }
+.ask-welcome .seal-stamp { margin-bottom: 12px; }
+.ask-welcome h2 { font-size: clamp(1.3rem, 2.5vw, 1.84rem); margin-bottom: 7px; }
+.ask-welcome p { color: var(--color-muted); margin-bottom: 18px; }
+.ask-command { display: grid; gap: 13px; border-top: 1px solid var(--color-line); padding: clamp(13px, 2.2vw, 24px); background: var(--color-surface-solid); }
+.chat-transcript { max-height: min(58vh, 680px); display: grid; overflow-y: auto; gap: 13px; padding: clamp(12px, 2.5vw, 26px); }
+.defense-message { min-width: 0; max-width: min(100%, 760px); padding: 14px; border: 1px solid var(--color-line); border-radius: 11px; overflow-wrap: anywhere; }
+.defense-message.message-user { justify-self: end; background: var(--color-gold-soft); }
+.defense-message.message-assistant { justify-self: start; background: var(--color-surface-solid); }
+.message-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; font-size: .84rem; color: var(--color-muted); font-weight: 700; }
+.message-meta span { color: var(--color-gold-ink); border: 1px solid var(--color-line); border-radius: 4px; padding: 2px 4px; }
+.message-text p { margin: 0 0 6px; white-space: pre-wrap; }
+.stream-state { color: var(--color-muted); font-size: .87rem; }
+.message-error { color: var(--color-risk-ink); }
+.message-error p { margin-bottom: 7px; }
+.answer-sources { margin-top: 7px; }
+.citation-list { padding: 0; margin: 8px 0 0; list-style: none; display: grid; gap: 7px; }
+.citation-toggle { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 9px; width: 100%; min-height: 44px; padding: 8px; background: none; border: none; text-align: left; font-weight: 650; overflow-wrap: anywhere; }
+.citation-toggle small { color: var(--color-muted); }
+.citation-detail { padding: 0 9px 10px; font-size: .89rem; }
+.citation-detail p { margin: 7px 0; }
+.defense-chat-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 10px; align-items: start; }
+.defense-chat-form textarea { display: block; max-height: 144px; resize: vertical; field-sizing: content; }
+.defense-chat-form p { grid-column: 1 / -1; margin: 0; color: var(--color-muted); font-size: .8rem; }
+.defense-chat-form button:disabled { opacity: .62; }
+.defense-key-dialog { width: min(480px, calc(100% - 22px)); max-height: calc(100dvh - 22px); border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-surface); color: var(--color-text); padding: 19px; box-shadow: var(--shadow-deep); }
+.defense-key-dialog::backdrop { background: #241d169c; }
+.defense-key-dialog header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+.defense-key-dialog h2 { font-size: 1.25rem; margin: 0; }
+.defense-key-dialog header button { min-width: 38px; min-height: 38px; padding: 1px 7px; }
+.defense-key-dialog .key-field { display: grid; gap: 4px; font-weight: 650; }
+.defense-key-dialog p { margin: 12px 0; color: var(--color-muted); font-size: .85rem; }
+.defense-key-dialog .key-visibility { margin: 6px 0 12px; min-height: 35px; padding: 4px 9px; font-size: .82rem; }
+.defense-key-dialog .dialog-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }

@@ -1,0 +1,15 @@
+
+.bubble-menu__prompts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.bubble-menu__prompts > li { min-width: 0; }
+.bubble-menu__prompts button { width: 100%; justify-content: start; text-align: left; color: var(--color-gold-ink); background: var(--color-surface-solid); font-size: .88rem; }
+.bubble-label { display: inline-block; }
+@media (max-width: 640px) {
+  .bubble-menu__prompts { grid-template-columns: minmax(0, 1fr); }
+}

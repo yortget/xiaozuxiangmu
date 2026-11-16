@@ -1,13 +1,14 @@
 const API_BASE = 'https://api.deepseek.com/chat/completions'
-const DEFAULT_MODEL = 'deepseek-chat'
+const DEFAULT_MODEL = 'deepseek-flash'
 const TIMEOUT_MS = 60000
 
 function getApiKey() {
   return (typeof localStorage !== 'undefined' && localStorage.getItem('deepseek_api_key')) || ''
 }
 
-function getModel() {
-  return (typeof localStorage !== 'undefined' && localStorage.getItem('deepseek_model')) || DEFAULT_MODEL
+function getThinkingMode() {
+  const preference = typeof localStorage !== 'undefined' && localStorage.getItem('deepseek_model')
+  return preference === 'deepseek-reasoner' ? 'enabled' : 'disabled'
 }
 
 export function hasApiKey() {
@@ -47,37 +48,81 @@ ${sections.join('\n\n')}
 请基于以上文献回答用户问题。`
 }
 
-/**
- * 流式调用 DeepSeek API
- * @param {Array} messages - [{ role, content }]
- * @param {Function} onToken - (deltaContent, fullContent)
- * @param {Function} onComplete - (fullContent)
- * @param {Function} onError - (Error)
- * @param {AbortSignal} [signal]
- */
+function eventLines(buffer, onLine) {
+  let from = 0
+  let end = buffer.indexOf('\n')
+  while (end !== -1) {
+    onLine(buffer.slice(from, end).replace(/\r$/, ''))
+    from = end + 1
+    end = buffer.indexOf('\n', from)
+  }
+  return buffer.slice(from)
+}
+
 export async function streamChat(messages, onToken, onComplete, onError, signal) {
+  if (signal?.aborted) return
   const apiKey = getApiKey()
   if (!apiKey) {
-    onError(new Error('API Key 未配置，请点击右上角设置按钮配置'))
+    onError(new Error('API Key 未配置，请在设置中配置'))
     return
   }
 
   const controller = new AbortController()
-  const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS)
+  let timer
+  let reader
+  let timedOut = false
+  const relayAbort = () => controller.abort()
+  signal?.addEventListener('abort', relayAbort, { once: true })
 
-  if (signal) {
-    signal.addEventListener('abort', () => controller.abort())
+  function resetDeadline() {
+    clearTimeout(timer)
+    timer = setTimeout(() => {
+      timedOut = true
+      controller.abort()
+    }, TIMEOUT_MS)
+  }
+
+  let buffer = ''
+  let dataLines = []
+  let fullContent = ''
+  let finished = false
+  const decoder = new TextDecoder()
+
+  function acceptLine(line) {
+    if (finished) return
+    if (line.startsWith('data:')) {
+      dataLines.push(line.slice(5).replace(/^ /, ''))
+    } else if (line === '' && dataLines.length) {
+      const payload = dataLines.join('\n')
+      dataLines = []
+      if (payload.trim() === '[DONE]') {
+        finished = true
+        return
+      }
+      let event
+      try {
+        event = JSON.parse(payload)
+      } catch {
+        // Ignore a malformed event and retain the rest of the stream.
+        return
+      }
+      if (event?.error) throw new Error('问答服务返回错误，请重试')
+      const delta = event?.choices?.[0]?.delta?.content
+      if (typeof delta === 'string' && delta && !controller.signal.aborted) {
+        fullContent += delta
+        onToken(delta, fullContent)
+      }
+    }
   }
 
   try {
+    resetDeadline()
     const response = await fetch(API_BASE, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + apiKey },
       body: JSON.stringify({
-        model: getModel(),
+        model: DEFAULT_MODEL,
+        thinking: { type: getThinkingMode() },
         messages,
         stream: true,
         temperature: 0.7,
@@ -86,53 +131,41 @@ export async function streamChat(messages, onToken, onComplete, onError, signal)
       signal: controller.signal,
     })
 
-    clearTimeout(timeoutId)
-
     if (!response.ok) {
-      const errorText = await response.text().catch(() => '')
       if (response.status === 401) throw new Error('API Key 无效，请在设置中重新配置')
       if (response.status === 429) throw new Error('请求过于频繁，请稍后重试')
       if (response.status >= 500) throw new Error('AI 服务暂时不可用，请稍后重试')
-      throw new Error(`请求失败 (${response.status})`)
+      throw new Error('请求失败 (' + response.status + ')')
     }
+    if (!response.body) throw new Error('AI 未返回有效回答，请重试')
+    reader = response.body.getReader()
+    resetDeadline()
 
-    const reader = response.body.getReader()
-    const decoder = new TextDecoder()
-    let fullContent = ''
-    let hasContent = false
-
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) break
-
-      const chunk = decoder.decode(value, { stream: true })
-      const lines = chunk.split('\n').filter((l) => l.startsWith('data: '))
-
-      for (const line of lines) {
-        const data = line.slice(6).trim()
-        if (data === '[DONE]') continue
-        try {
-          const parsed = JSON.parse(data)
-          const delta = parsed.choices?.[0]?.delta?.content
-          if (delta) {
-            hasContent = true
-            fullContent += delta
-            onToken(delta, fullContent)
-          }
-        } catch {
-          // 跳过解析失败的行
-        }
+    while (!finished && !controller.signal.aborted) {
+      const { value, done } = await reader.read()
+      if (controller.signal.aborted) break
+      if (done) {
+        buffer = eventLines(buffer + decoder.decode(), acceptLine)
+        if (buffer) acceptLine(buffer.replace(/\r$/, ''))
+        acceptLine('')
+        break
       }
+      resetDeadline()
+      buffer = eventLines(buffer + decoder.decode(value, { stream: true }), acceptLine)
     }
 
-    if (!hasContent) {
-      throw new Error('AI 未返回有效回答，请尝试换个问法')
-    }
-
+    if (timedOut) throw new Error('问答等待超时，请重试')
+    if (signal?.aborted) return
+    if (!fullContent) throw new Error('AI 未返回有效回答，请尝试换个问法')
     onComplete(fullContent)
   } catch (error) {
-    clearTimeout(timeoutId)
-    if (error.name === 'AbortError') return
-    onError(error)
+    if (!signal?.aborted) onError(timedOut ? new Error('问答等待超时，请重试') : error)
+  } finally {
+    clearTimeout(timer)
+    signal?.removeEventListener('abort', relayAbort)
+    if (reader) {
+      if (finished || controller.signal.aborted) void reader.cancel().catch(() => {})
+      reader.releaseLock()
+    }
   }
 }

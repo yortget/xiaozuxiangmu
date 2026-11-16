@@ -1,108 +1,79 @@
-import { useMemo, useState } from 'react'
-import '../../styles/chat-message.css'
 
-function renderContent(raw) {
-  if (!raw) return ''
-  // 转义 HTML
-  let text = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  // 粗体 **text**
-  text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-  // 换行
-  text = text.replace(/\n/g, '<br>')
-  return text
+import { useId, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useFxEnabled } from '../Fx.jsx'
+import BorderGlow from '../reactbits/BorderGlow.jsx'
+import DecryptedText from '../reactbits/DecryptedText.jsx'
+
+function MessageText({ content }) {
+  const lines = content.split('\n')
+  return lines.map((line, index) => (
+    <p key={index}>{line.split(/(\*\*.+?\*\*)/).map((part, n) => (
+      part.startsWith('**') && part.endsWith('**') ? <strong key={n}>{part.slice(2, -2)}</strong> : part
+    ))}</p>
+  ))
 }
 
-function formatRelativeTime(timestamp) {
-  if (!timestamp) return ''
-  const diff = Date.now() - timestamp
-  const minutes = Math.floor(diff / 60000)
-  if (minutes < 1) return '刚刚'
-  if (minutes < 60) return `${minutes} 分钟前`
-  return new Date(timestamp).toLocaleString('zh-CN')
+function Announcement({ message }) {
+  const segments = message.content.split(/(?<=[。！？\n])/)
+  const spoken = message.isStreaming && !/[。！？\n]$/.test(message.content) ? segments.slice(0, -1) : segments
+  return <div className="sr-only" aria-live="polite" aria-relevant="additions">{spoken.filter(Boolean).map((segment, i) => <p key={i}>{segment}</p>)}</div>
+}
+
+function Citation({ doc }) {
+  const id = useId()
+  const [open, setOpen] = useState(false)
+  const fx = useFxEnabled()
+  return (
+    <BorderGlow enabled={fx} className="citation-glow" backgroundColor="#faf6ef" glowRadius={11} glowIntensity={0.33} borderRadius={8} fillOpacity={0.09} colors={['#a17b26', '#2d6b5e', '#b84040']}>
+      <button className="citation-toggle" type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)}>
+        <span>{doc.title}</span><small>{doc.sourceType} · {doc.riskLevel}风险</small>
+      </button>
+      <div id={id} className="citation-detail" hidden={!open}>
+        <p>{doc.summary}</p>
+        <p>{doc.analysis}</p>
+        <Link to={'/library?search=' + encodeURIComponent(doc.title)}>在文本库查证</Link>
+      </div>
+    </BorderGlow>
+  )
 }
 
 export default function ChatMessage({ message, onRetry }) {
-  const [expanded, setExpanded] = useState(false)
-  const [openSources, setOpenSources] = useState({})
-
-  const html = useMemo(() => renderContent(message.content), [message.content])
-  const relativeTime = useMemo(() => formatRelativeTime(message.timestamp), [message.timestamp])
-
-  const hasSources =
-    message.sources && message.sources.length && !message.isStreaming && !message.error
+  const { role, content, error, isStreaming, sources } = message
+  const fx = useFxEnabled()
+  const [open, setOpen] = useState(false)
+  const citationId = useId()
 
   return (
-    <div
-      className={`chat-message role-${message.role}${message.isStreaming ? ' is-streaming' : ''}${
-        message.error ? ' has-error' : ''
-      }`}
-    >
-      {/* 头像 */}
-      <div className="msg-avatar">
-        {message.role === 'user' ? (
-          <span className="avatar-user">你</span>
-        ) : (
-          <span className="avatar-ai">紫</span>
-        )}
-      </div>
-
-      <div className="msg-body">
-        {/* 内容 */}
-        <div className="msg-content">
-          <span dangerouslySetInnerHTML={{ __html: html }} />
-          {message.isStreaming ? <span className="streaming-cursor">▊</span> : null}
+    <article className={'defense-message message-' + role} aria-label={role === 'user' ? '你的提问' : '合规助手回答'}>
+      <div className="message-meta"><span aria-hidden="true">{role === 'user' ? '你' : '紫'}</span>{role === 'user' ? '你的提问' : '合规助手'}</div>
+      {content && <div className="message-text"><MessageText content={content} /></div>}
+      {role === 'assistant' && <Announcement message={message} />}
+      {isStreaming && (
+        <div className="stream-state" role="status">
+          {content ? '正在生成回答…' : fx ? (
+            <>
+              <span className="sr-only">正在等待回答</span>
+              <span aria-hidden="true"><DecryptedText text="正在等待回答" animateOn="view" sequential speed={92} useOriginalCharsOnly /></span>
+            </>
+          ) : '正在等待回答'}
         </div>
-
-        {/* 错误 */}
-        {message.error ? (
-          <div className="msg-error">
-            <p>{message.error}</p>
-            <button type="button" onClick={onRetry}>
-              重新发送
-            </button>
-          </div>
-        ) : null}
-
-        {/* 来源引用 */}
-        {hasSources ? (
-          <div className="msg-sources">
-            <button className="sources-toggle" type="button" onClick={() => setExpanded((value) => !value)}>
-              参考了 {message.sources.length} 篇文献
-              <span className={`toggle-arrow${expanded ? ' open' : ''}`}>▾</span>
-            </button>
-            {expanded ? (
-              <div className="sources-list">
-                {message.sources.map(({ doc }) => (
-                  <div
-                    key={doc.id}
-                    className={`source-item risk-${doc.riskLevel}`}
-                    onClick={() =>
-                      setOpenSources((state) => ({ ...state, [doc.id]: !state[doc.id] }))
-                    }
-                  >
-                    <div className="source-header">
-                      <span className="source-title">{doc.title}</span>
-                      <span className="source-meta">
-                        <span className="source-type">{doc.sourceType}</span>
-                        <span className="source-risk">{doc.riskLevel}风险</span>
-                      </span>
-                    </div>
-                    {openSources[doc.id] ? (
-                      <div className="source-detail">
-                        <p>{doc.summary}</p>
-                        <p className="source-analysis">{doc.analysis}</p>
-                      </div>
-                    ) : null}
-                  </div>
-                ))}
-              </div>
-            ) : null}
-          </div>
-        ) : null}
-
-        {/* 时间 */}
-        <time className="msg-time">{relativeTime}</time>
-      </div>
-    </div>
+      )}
+      {error && (
+        <div className="message-error" role="alert">
+          <p>{error}</p><button className="button" type="button" onClick={onRetry}>重新发送</button>
+        </div>
+      )}
+      {Boolean(sources?.length) && !isStreaming && !error && (
+        <div className="answer-sources">
+          <button className="button" type="button" aria-expanded={open} aria-controls={citationId} onClick={() => setOpen(value => !value)}>
+            参考了 {sources.length} 篇文献 <span aria-hidden="true">{open ? '↑' : '↓'}</span>
+          </button>
+          <ul id={citationId} className="citation-list" hidden={!open}>
+            {sources.map(({ doc }) => <li key={doc.id}><Citation doc={doc} /></li>)}
+          </ul>
+        </div>
+      )}
+    </article>
   )
 }
