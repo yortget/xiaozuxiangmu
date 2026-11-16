@@ -1,0 +1,6 @@
+
+.variable-proximity [data-proximity-word] {
+  display: inline-block;
+  transform: scale(var(--proximity-scale, 1));
+  transition: transform var(--motion-hover) var(--ease-premium);
+}

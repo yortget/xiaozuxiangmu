@@ -1,39 +1,31 @@
-import '../../styles/keyword-cloud.css'
 
-function weightClass(count) {
-  if (count >= 5) return 'high-max'
-  if (count === 4) return 'high'
-  if (count === 3) return 'medium-high'
-  if (count === 2) return 'medium'
-  return 'low'
-}
+import { Fx } from '../Fx.jsx'
+import VariableProximity from '../reactbits/VariableProximity.jsx'
 
-export default function KeywordCloud({ className = '', keywords, activeKeyword, onSelectKeyword }) {
+const weights = [0, 1, 1.15, 1.26, 1.39, 1.5]
+
+export default function KeywordCloud({ keywords, activeKeyword, onSelectKeyword }) {
   const sorted = [...keywords].sort((a, b) => b.count - a.count)
 
   return (
-    <section className={`keyword-cloud-section ${className}`.trim()}>
-      <div className="section-header">
-        <h2>特征词云图</h2>
-        <p>点击下方任意特征词以查看其合规风险分布与关联文献列表。</p>
-      </div>
-      <div className="cloud-card">
-        <div className="tags-wrapper">
-          {sorted.map((keyword) => (
-            <button
-              key={keyword.name}
-              type="button"
-              className={`cloud-tag weight-${weightClass(keyword.count)}${
-                activeKeyword === keyword.name ? ' is-active' : ''
-              }`}
-              onClick={() => onSelectKeyword(keyword.name)}
-            >
-              {keyword.name}
-              <span className="tag-count">{keyword.count}</span>
-            </button>
-          ))}
-        </div>
-      </div>
+    <section className="word-cloud surface" aria-labelledby="word-cloud-title">
+      <h2 id="word-cloud-title">特征词云图</h2>
+      <p>字号表示出现频次。选择词语查看关联文献与风险。</p>
+      <Fx desktopOnly className="word-cloud-viewport">
+        {({ active }) => (
+          <VariableProximity enabled={active}>
+            <div className="word-cloud-tags">
+              {sorted.map(word => (
+                <button key={word.name} type="button" aria-pressed={activeKeyword === word.name}
+                  className="word-cloud-tag" onClick={() => onSelectKeyword(word.name)}
+                  style={{ '--word-size': weights[Math.min(word.count, weights.length - 1)] + 'em' }}>
+                  <span data-proximity-word>{word.name}</span><small>{word.count}<span className="sr-only"> 次</span></small>
+                </button>
+              ))}
+            </div>
+          </VariableProximity>
+        )}
+      </Fx>
     </section>
   )
 }
