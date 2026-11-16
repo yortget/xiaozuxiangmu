@@ -1,0 +1,107 @@
+.analysis-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--color-text);
+}
+
+.analysis-page::before {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(139, 105, 20, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 105, 20, 0.025) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.76) 50%, transparent 100%);
+  content: '';
+}
+
+.analysis-page .analysis-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1440px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(60px, 8vw, 100px) 0 92px;
+}
+
+.analysis-page .analysis-motion {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate3d(0, 26px, 0) scale(0.99);
+  transition:
+    opacity 0.76s var(--ease-premium),
+    filter 0.76s var(--ease-premium),
+    transform 0.76s var(--ease-premium);
+  will-change: opacity, filter, transform;
+}
+
+.analysis-page .analysis-motion.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.analysis-page .reveal-hero {
+  transition-delay: 50ms;
+}
+.analysis-page .reveal-pie {
+  transition-delay: 150ms;
+}
+.analysis-page .reveal-bar {
+  transition-delay: 200ms;
+}
+.analysis-page .reveal-radar {
+  transition-delay: 250ms;
+}
+.analysis-page .reveal-gauge {
+  transition-delay: 300ms;
+}
+
+.analysis-page .charts-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 24px);
+}
+
+.analysis-page .charts-dashboard-grid > :first-child {
+  grid-column: span 7;
+}
+
+.analysis-page .charts-dashboard-grid > :nth-child(2) {
+  grid-column: span 5;
+}
+
+.analysis-page .charts-dashboard-grid > :nth-child(3) {
+  grid-column: span 12;
+}
+
+.analysis-page .charts-dashboard-grid > :nth-child(4) {
+  grid-column: span 12;
+}
+
+@media (max-width: 860px) {
+  .analysis-page .charts-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .analysis-page .charts-dashboard-grid > * {
+    grid-column: span 1 !important;
+    grid-column-start: auto !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .analysis-page .analysis-shell {
+    width: min(1440px, calc(100% - 32px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .analysis-page .analysis-motion {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}

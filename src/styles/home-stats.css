@@ -1,0 +1,350 @@
+.stats-section {
+  position: relative;
+  overflow: hidden;
+  padding: 0 clamp(20px, 5vw, 64px) 118px;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(139, 105, 20, 0.04), transparent 28%),
+    radial-gradient(circle at 86% 0%, rgba(45, 107, 94, 0.03), transparent 34%),
+    var(--color-bg-soft);
+  color: var(--color-text);
+}
+
+.stats-section::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(139, 105, 20, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 105, 20, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(180deg, transparent, #000 16%, #000 76%, transparent);
+  content: "";
+}
+
+.stats-section .section-heading {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto 64px;
+  text-align: center;
+}
+
+.stats-section .section-heading .label {
+  color: var(--color-gold);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.stats-section .section-heading h2 {
+  margin: 12px 0 10px;
+  font-family: "Noto Serif SC", "SimSun", serif;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 700;
+  line-height: 1.14;
+  color: #2c2416;
+}
+
+.stats-section .title-divider {
+  width: 96px;
+  height: 3px;
+  background: var(--color-gold);
+  margin: 16px auto;
+  border-radius: 2px;
+}
+
+.stats-section .section-heading p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.stats-section .stats-bento {
+  position: relative;
+  display: grid;
+  max-width: 1240px;
+  margin: 0 auto;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* 覆盖 React Bits SpotlightCard 的默认卡片外观，回归原设计语言 */
+.stats-section .stat-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 240px;
+  padding: clamp(24px, 3vw, 34px);
+  border: 1px solid rgba(139, 105, 20, 0.12);
+  border-radius: 2px;
+  background: #fefcf8;
+  box-shadow: 0 2px 16px rgba(44, 36, 22, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  transition:
+    transform 0.45s var(--ease-premium),
+    border-color 0.45s var(--ease-premium),
+    box-shadow 0.45s var(--ease-premium);
+}
+
+.stats-section .stat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 105, 20, 0.3);
+  box-shadow: 0 12px 40px rgba(44, 36, 22, 0.12);
+}
+
+/* 不对称网格分配 — 12列体系 */
+.stats-section .stat-card-large:first-child {
+  grid-column: span 7;
+}
+
+.stats-section .stat-card-alert {
+  grid-column: span 5;
+}
+
+.stats-section .stat-card:nth-child(2) {
+  grid-column: span 5;
+}
+
+.stats-section .stat-card:nth-child(3) {
+  grid-column: span 4;
+}
+
+.stats-section .stat-card:nth-child(4) {
+  grid-column: span 3;
+}
+
+.stats-section .stat-card-wide {
+  grid-column: span 12;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.stats-section .stat-icon {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 24px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--color-gold);
+  flex-shrink: 0;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stats-section .svg-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.stats-section .stat-card:hover .stat-icon {
+  transform: scale(1.1);
+}
+
+.stats-section .meta-label {
+  display: block;
+  color: rgba(44, 36, 22, 0.5);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.stats-section .number-display {
+  display: block;
+  color: #2c2416;
+  font-family: "Noto Serif SC", "SimSun", serif;
+  font-size: clamp(38px, 4.5vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 8px 0 12px;
+}
+
+.stats-section .number-display .split-parent {
+  font: inherit;
+}
+
+.stats-section .desc {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.stats-section .sub-info {
+  margin: auto 0 0;
+  color: rgba(44, 36, 22, 0.4);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Card 1 Database Decoration */
+.stats-section .db-bg-icon {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  color: var(--color-gold);
+  opacity: 0.05;
+  width: 130px;
+  height: 130px;
+  pointer-events: none;
+  transition:
+    transform 0.8s var(--ease-premium),
+    opacity 0.8s var(--ease-premium);
+}
+
+.stats-section .stat-card-large:hover .db-bg-icon {
+  transform: scale(1.06) rotate(-3deg);
+  opacity: 0.1;
+}
+
+/* Card 2 Trend Badge */
+.stats-section .trend-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 2px;
+  background: rgba(139, 105, 20, 0.06);
+  border: 1px solid rgba(139, 105, 20, 0.14);
+  color: var(--color-gold);
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: auto;
+}
+
+.stats-section .trend-arrow {
+  width: 12px;
+  height: 12px;
+}
+
+/* Card 5 Keywords */
+.stats-section .keyword-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.stats-section .number-display.gold {
+  color: var(--color-gold);
+}
+
+.stats-section .keyword-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 240px;
+  flex-shrink: 0;
+}
+
+.stats-section .cloud-tag {
+  padding: 6px 12px;
+  border-radius: 2px;
+  border: 1px solid rgba(139, 105, 20, 0.14);
+  background: rgba(139, 105, 20, 0.04);
+  color: #5a4e38;
+  font-size: 10px;
+  font-weight: 700;
+  transition: all 0.3s var(--ease-premium);
+}
+
+.stats-section .stat-card-wide:hover .cloud-tag {
+  border-color: rgba(139, 105, 20, 0.3);
+  color: var(--color-gold);
+  background: rgba(139, 105, 20, 0.08);
+}
+
+.stats-section .cloud-tag:hover {
+  transform: scale(1.06);
+  border-color: var(--color-gold) !important;
+  background: var(--color-gold) !important;
+  color: #fefcf8 !important;
+}
+
+/* Card 6 Alert */
+.stats-section .stat-card-alert {
+  border-left: 4px solid var(--color-risk);
+}
+
+.stats-section .stat-card-alert .stat-icon {
+  color: var(--color-risk);
+}
+
+.stats-section .number-display.alert {
+  color: var(--color-risk);
+}
+
+.stats-section .alert-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 2px;
+  background: rgba(184, 64, 64, 0.06);
+  border: 1px solid rgba(184, 64, 64, 0.15);
+  color: var(--color-risk);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-top: auto;
+  text-transform: uppercase;
+}
+
+.stats-section .seal-stamp-corner {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+@media (max-width: 980px) {
+  .stats-section .stats-bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .stats-section .stat-card-large:first-child {
+    grid-column: span 6;
+  }
+  .stats-section .stat-card-alert {
+    grid-column: span 6;
+  }
+  .stats-section .stat-card:nth-child(2) {
+    grid-column: span 3;
+  }
+  .stats-section .stat-card:nth-child(3) {
+    grid-column: span 3;
+  }
+  .stats-section .stat-card:nth-child(4) {
+    grid-column: span 6;
+  }
+  .stats-section .stat-card-wide {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-section {
+    padding: 72px 18px;
+  }
+  .stats-section .stats-bento {
+    grid-template-columns: 1fr;
+  }
+  .stats-section .stat-card-large:first-child,
+  .stats-section .stat-card-alert,
+  .stats-section .stat-card:nth-child(2),
+  .stats-section .stat-card:nth-child(3),
+  .stats-section .stat-card:nth-child(4),
+  .stats-section .stat-card-wide {
+    grid-column: span 1;
+  }
+  .stats-section .stat-card-wide {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .stats-section .keyword-cloud {
+    max-width: 100%;
+    margin-top: 12px;
+  }
+}

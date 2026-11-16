@@ -1,0 +1,136 @@
+.about-dimensions {
+  margin-bottom: clamp(48px, 7vw, 72px);
+}
+
+.about-dimensions .section-title-area {
+  margin-bottom: clamp(24px, 4vw, 36px);
+}
+
+.about-dimensions .section-title-area h2 {
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 900;
+  margin: 0 0 8px;
+  color: var(--color-text);
+}
+
+.about-dimensions .section-title-area p {
+  font-size: 14px;
+  color: var(--color-muted, #8e8e93);
+  margin: 0;
+}
+
+.about-dimensions .dimension-tabs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 4vw, 36px);
+}
+
+.about-dimensions .tab-card {
+  padding: clamp(24px, 3.6vw, 36px);
+  border-radius: 2px;
+  border: 1px solid rgba(139, 105, 20, 0.1);
+  background: #fefcf8;
+  box-shadow: 0 2px 12px rgba(44, 36, 22, 0.05);
+}
+
+.about-dimensions .tab-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.about-dimensions .dimension-icon {
+  font-size: 22px;
+}
+
+.about-dimensions .tab-card-header h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-gold);
+  letter-spacing: 0.06em;
+}
+
+.about-dimensions .tab-description {
+  font-size: 13.5px;
+  color: var(--color-muted);
+  margin: 0 0 20px;
+  line-height: 1.6;
+}
+
+.about-dimensions .tag-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-dimensions .tag-list li {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  border-top: 1px solid rgba(139, 105, 20, 0.06);
+  padding-top: 14px;
+}
+
+.about-dimensions .tag-list li:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.about-dimensions .tag-label {
+  justify-self: start;
+  font-weight: 900;
+  color: var(--color-text);
+  padding: 3px 10px;
+  border-radius: 2px;
+  background: rgba(139, 105, 20, 0.06);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.about-dimensions .tag-risk-high {
+  color: #c04040;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.about-dimensions .tag-risk-medium {
+  color: #a97c06;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.about-dimensions .tag-risk-low {
+  color: #2d6b5e;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.about-dimensions .tag-desc {
+  color: var(--color-muted, #8e8e93);
+}
+
+@media (min-width: 1024px) {
+  .about-dimensions .dimension-tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .about-dimensions .tab-card:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-dimensions .tag-list li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}

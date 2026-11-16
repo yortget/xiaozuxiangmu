@@ -1,0 +1,106 @@
+.map-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--color-text);
+}
+
+.map-page::before {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(139, 105, 20, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 105, 20, 0.025) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.7) 50%, transparent 100%);
+  content: '';
+}
+
+.map-page .map-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1440px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(60px, 8vw, 100px) 0 92px;
+}
+
+/* 标题 */
+.map-page .map-header {
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.map-page .map-header h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 900;
+  margin: 0 0 8px;
+  color: #2c2416;
+  letter-spacing: 0.03em;
+}
+
+.map-page .map-header p {
+  font-size: 14px;
+  color: var(--color-muted);
+  margin: 0;
+  font-weight: 600;
+}
+
+/* 地图 + 面板布局 */
+.map-page .map-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: clamp(20px, 2.6vw, 24px);
+  align-items: start;
+}
+
+/* 渐显动效 */
+.map-page .analysis-motion {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate3d(0, 26px, 0) scale(0.99);
+  transition:
+    opacity 0.76s var(--ease-premium),
+    filter 0.76s var(--ease-premium),
+    transform 0.76s var(--ease-premium);
+  will-change: opacity, filter, transform;
+}
+
+.map-page .analysis-motion.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.map-page .reveal-hero {
+  transition-delay: 50ms;
+}
+
+.map-page .reveal-map {
+  transition-delay: 150ms;
+}
+
+.map-page .reveal-panel {
+  transition-delay: 250ms;
+}
+
+@media (max-width: 980px) {
+  .map-page .map-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .map-page .map-shell {
+    width: min(1440px, calc(100% - 32px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-page .analysis-motion {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}

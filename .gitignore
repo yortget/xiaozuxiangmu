@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# 本地缓存与临时目录
+.npm-cache
+.tmp
+.vite
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

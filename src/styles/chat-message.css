@@ -1,0 +1,238 @@
+.chat-message {
+  display: flex;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+/* ── 头像 ── */
+.chat-message .msg-avatar {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+}
+
+.chat-message .avatar-user,
+.chat-message .avatar-ai {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 900;
+  font-family: "Noto Serif SC", serif;
+}
+
+.chat-message .avatar-user {
+  background: var(--color-gold-soft);
+  color: var(--color-gold);
+}
+
+.chat-message .avatar-ai {
+  background: rgba(123, 94, 167, 0.1);
+  color: #7b5ea7;
+}
+
+/* ── 气泡 ── */
+.chat-message .msg-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-message .msg-content {
+  padding: 14px 18px;
+  border-radius: 2px;
+  font-size: 14px;
+  line-height: 1.78;
+  word-break: break-word;
+}
+
+.chat-message.role-user .msg-content {
+  background: rgba(139, 105, 20, 0.07);
+  color: #2c2416;
+}
+
+.chat-message.role-assistant .msg-content {
+  background: #fefcf8;
+  border: 1px solid rgba(139, 105, 20, 0.1);
+  color: #2c2416;
+}
+
+.chat-message.has-error .msg-content {
+  border-color: rgba(184, 64, 64, 0.25);
+  background: rgba(184, 64, 64, 0.03);
+}
+
+/* 流式光标 */
+.chat-message .streaming-cursor {
+  animation: blink 0.8s infinite;
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* ── 错误 ── */
+.chat-message .msg-error {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-message .msg-error p {
+  margin: 0;
+  font-size: 12px;
+  color: #b84040;
+  flex: 1;
+}
+
+.chat-message .msg-error button {
+  padding: 4px 14px;
+  border: 1px solid rgba(184, 64, 64, 0.3);
+  border-radius: 2px;
+  background: transparent;
+  color: #b84040;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chat-message .msg-error button:hover {
+  background: rgba(184, 64, 64, 0.06);
+}
+
+/* ── 来源引用 ── */
+.chat-message .msg-sources {
+  margin-top: 10px;
+}
+
+.chat-message .sources-toggle {
+  background: none;
+  border: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.chat-message .toggle-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+  font-size: 14px;
+}
+
+.chat-message .toggle-arrow.open {
+  transform: rotate(180deg);
+}
+
+.chat-message .sources-list {
+  margin-top: 8px;
+  display: grid;
+  gap: 6px;
+}
+
+.chat-message .source-item {
+  padding: 10px 14px;
+  border-radius: 2px;
+  border-left: 3px solid var(--color-gold);
+  background: rgba(139, 105, 20, 0.03);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chat-message .source-item:hover {
+  background: rgba(139, 105, 20, 0.06);
+}
+
+.chat-message .source-item.risk-高 {
+  border-left-color: #c04040;
+}
+
+.chat-message .source-item.risk-中 {
+  border-left-color: #c8960f;
+}
+
+.chat-message .source-item.risk-低 {
+  border-left-color: #3d7a6b;
+}
+
+.chat-message .source-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.chat-message .source-title {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2c2416;
+}
+
+.chat-message .source-meta {
+  display: flex;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.chat-message .source-type {
+  color: var(--color-muted);
+}
+
+.chat-message .source-risk {
+  padding: 0 5px;
+  border-radius: 2px;
+}
+
+.chat-message .risk-高 .source-risk {
+  background: rgba(192, 64, 64, 0.1);
+  color: #c04040;
+}
+
+.chat-message .risk-中 .source-risk {
+  background: rgba(200, 150, 15, 0.1);
+  color: #c8960f;
+}
+
+.chat-message .risk-低 .source-risk {
+  background: rgba(61, 122, 107, 0.1);
+  color: #3d7a6b;
+}
+
+.chat-message .source-detail {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--color-muted);
+  line-height: 1.7;
+  border-top: 1px solid rgba(139, 105, 20, 0.08);
+  padding-top: 8px;
+}
+
+.chat-message .source-detail p {
+  margin: 0 0 6px;
+}
+
+.chat-message .source-analysis {
+  font-style: italic;
+}
+
+/* ── 时间 ── */
+.chat-message .msg-time {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  color: rgba(44, 36, 22, 0.3);
+  font-weight: 600;
+}

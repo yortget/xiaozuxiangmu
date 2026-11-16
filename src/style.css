@@ -44,7 +44,7 @@ html {
 
 html,
 body,
-#app {
+#root {
   width: 100%;
   min-width: 320px;
   min-height: 100%;
@@ -146,7 +146,7 @@ select {
   margin-right: 0.3em;
 }
 
-/* ---------- 滚动渐显动效 ---------- */
+/* ---------- 滚动渐显动效（由 useReveal 钩子驱动） ---------- */
 .motion-reveal.motion-reveal {
   opacity: 0;
   filter: blur(6px);
@@ -157,6 +157,10 @@ select {
     transform 0.9s var(--ease-premium);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, filter, transform;
+}
+
+.motion-reveal.motion-reveal-soft.motion-reveal-soft {
+  transform: translate3d(0, 22px, 0) scale(0.99);
 }
 
 .motion-reveal.motion-reveal-left {

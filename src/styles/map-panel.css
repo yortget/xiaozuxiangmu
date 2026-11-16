@@ -1,0 +1,245 @@
+.map-panel {
+  position: sticky;
+  top: 100px;
+  min-width: 300px;
+  max-width: 360px;
+  border-radius: 2px;
+  border: 1px solid rgba(139, 105, 20, 0.1);
+  background: #fefcf8;
+  box-shadow: 0 2px 12px rgba(44, 36, 22, 0.05);
+  transition:
+    box-shadow 0.3s var(--ease-premium),
+    border-color 0.3s var(--ease-premium);
+}
+
+.map-panel.is-open {
+  box-shadow: 0 8px 32px rgba(44, 36, 22, 0.1);
+  border-color: rgba(139, 105, 20, 0.25);
+}
+
+/* 面板内容过渡 */
+.map-panel .panel-inner > :first-child:not(.panel-close) {
+  animation: panel-fade-in 0.35s var(--ease-premium);
+}
+
+@keyframes panel-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.map-panel .panel-inner {
+  padding: 28px 24px 24px;
+  position: relative;
+}
+
+.map-panel .panel-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.map-panel .panel-close:hover {
+  background: rgba(139, 105, 20, 0.08);
+}
+
+.map-panel .panel-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.map-panel .panel-region-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 900;
+  color: #2c2416;
+  letter-spacing: 0.04em;
+}
+
+/* 统计 */
+.map-panel .panel-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.map-panel .stat-item {
+  text-align: center;
+  padding: 10px 4px;
+  border-radius: 2px;
+  background: rgba(139, 105, 20, 0.04);
+}
+
+.map-panel .stat-value {
+  display: block;
+  font-size: 22px;
+  font-weight: 900;
+  color: #2c2416;
+  line-height: 1.2;
+}
+
+.map-panel .stat-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+.map-panel .stat-item.risk-high .stat-value {
+  color: #c04040;
+}
+
+.map-panel .stat-item.risk-mid .stat-value {
+  color: #c8960f;
+}
+
+.map-panel .stat-item.risk-low .stat-value {
+  color: #3d7a6b;
+}
+
+/* 风险条 */
+.map-panel .risk-bar-wrap {
+  margin-bottom: 20px;
+}
+
+.map-panel .risk-bar {
+  display: flex;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgba(139, 105, 20, 0.06);
+}
+
+.map-panel .risk-seg.high {
+  background: #c04040;
+}
+
+.map-panel .risk-seg.mid {
+  background: #c8960f;
+}
+
+.map-panel .risk-seg.low {
+  background: #3d7a6b;
+}
+
+/* 关键词 */
+.map-panel .panel-keywords h4,
+.map-panel .panel-docs h4 {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-muted);
+  margin: 0 0 10px;
+  letter-spacing: 0.06em;
+}
+
+.map-panel .keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.map-panel .kw-tag {
+  padding: 3px 10px;
+  border-radius: 2px;
+  background: rgba(139, 105, 20, 0.06);
+  color: var(--color-gold);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 文献 */
+.map-panel .panel-docs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.map-panel .panel-docs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 2px;
+  background: rgba(139, 105, 20, 0.03);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.map-panel .panel-docs a {
+  color: #2c2416;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.map-panel .panel-docs a:hover {
+  color: var(--color-gold);
+}
+
+.map-panel .doc-risk {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+
+.map-panel .doc-risk.risk-高 {
+  background: rgba(192, 64, 64, 0.1);
+  color: #c04040;
+}
+
+.map-panel .doc-risk.risk-中 {
+  background: rgba(200, 150, 15, 0.1);
+  color: #c8960f;
+}
+
+.map-panel .doc-risk.risk-低 {
+  background: rgba(61, 122, 107, 0.1);
+  color: #3d7a6b;
+}
+
+/* 空态 */
+.map-panel .panel-empty {
+  text-align: center;
+  padding: 32px 0 8px;
+  color: var(--color-muted);
+}
+
+.map-panel .panel-empty svg {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  opacity: 0.35;
+}
+
+.map-panel .panel-empty p {
+  font-size: 12px;
+  line-height: 1.7;
+  font-weight: 600;
+  color: rgba(44, 36, 22, 0.35);
+}
