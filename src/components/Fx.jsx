@@ -1,16 +1,6 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 const MotionContext = createContext(null)
-const preferenceKey = 'compliance-motion'
-
-function getPreference() {
-  try {
-    return localStorage.getItem(preferenceKey) !== 'off'
-  } catch {
-    return true
-  }
-}
-
 function useMedia(query) {
   const [matches, setMatches] = useState(() => matchMedia(query).matches)
   useEffect(() => {
@@ -24,11 +14,10 @@ function useMedia(query) {
 }
 
 export function FxProvider({ children }) {
-  const [preference, setPreference] = useState(getPreference)
   const [foreground, setForeground] = useState(() => !document.hidden)
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
   const desktop = useMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
-  const mode = !preference ? 'off' : reduced ? 'reduced' : 'full'
+  const mode = reduced ? 'reduced' : 'full'
   const enabled = mode === 'full'
 
   useEffect(() => {
@@ -42,18 +31,8 @@ export function FxProvider({ children }) {
     document.documentElement.toggleAttribute('data-motion-suspended', !foreground)
   }, [mode, foreground])
 
-  function toggle() {
-    const next = !preference
-    setPreference(next)
-    try {
-      localStorage.setItem(preferenceKey, next ? 'on' : 'off')
-    } catch {
-      // The current tab can still honor the setting when storage is unavailable.
-    }
-  }
-
   return (
-    <MotionContext.Provider value={{ mode, enabled, foreground, desktop, reduced, preference, toggle }}>
+    <MotionContext.Provider value={{ mode, enabled, foreground, desktop, reduced }}>
       {children}
     </MotionContext.Provider>
   )

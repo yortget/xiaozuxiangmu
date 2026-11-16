@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useFirstEntrance } from '../RouteEntrance.jsx'
 import { useFxEnabled } from '../Fx.jsx'
 import Stepper, { Step } from '../reactbits/Stepper.jsx'
 import { SceneFlip } from '../SceneMarks.jsx'
@@ -25,9 +26,10 @@ const PIPELINE = [
 
 export default function AboutStandard() {
   const fx = useFxEnabled()
+  const firstEntrance = useFirstEntrance()
   const [step, setStep] = useState(1)
   return (
-    <section className="about-pipeline" aria-labelledby="pipeline-title">
+    <section className="about-pipeline" data-entrance="board" aria-labelledby="pipeline-title">
       <header className="pipeline-heading">
         <h2 id="pipeline-title">数据采集与清洗标注标准</h2>
         <SceneFlip turned={step % 2 === 0} front={PIPELINE[step - 1].title} back={PIPELINE[step - 1].title} width={124} height={46} />
@@ -43,7 +45,7 @@ export default function AboutStandard() {
           <Step title={item.title} key={item.title}>
             <div className="pipeline-description">
               <h3>{fx && step === index + 1 ? (
-                <ShinyText text={item.title} color="#674a1c" shineColor="#8e6d29" speed={0.76} trigger="view" shineWidth={15} />
+                <ShinyText text={item.title} color="#674a1c" shineColor="#8e6d29" speed={0.76} trigger={firstEntrance ? "view" : "hover"} shineWidth={15} />
               ) : item.title}</h3>
               <p>{item.text}</p>
               {index === PIPELINE.length - 1 && <a href="#schema">查看字段字典 ↓</a>}

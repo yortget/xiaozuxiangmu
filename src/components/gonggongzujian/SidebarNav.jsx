@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import LineSidebar from '../reactbits/LineSidebar.jsx'
 import { useFxEnabled, useFxSettings } from '../Fx.jsx'
@@ -88,12 +88,38 @@ export default function SidebarNav() {
   const navigate = useNavigate()
   const location = useLocation()
   const [open, setOpen] = useState(false)
-  const { desktop, reduced, preference, toggle } = useFxSettings()
-  const motionLabel = !preference ? '动效关' : reduced ? '减弱动效' : '动效开'
+  const { desktop } = useFxSettings()
+  const trackRef = useRef(null)
+  const indicatorRef = useRef(null)
   const fx = useFxEnabled()
   const currentIndex = NAV_ITEMS.findIndex(item => item.to === location.pathname)
 
   useEffect(() => setOpen(false), [location.key])
+
+  useLayoutEffect(() => {
+    const track = trackRef.current
+    const indicator = indicatorRef.current
+    function positionIndicator() {
+      const row = track.querySelector('[aria-current="page"]')?.closest('.line-sidebar__item')
+      if (!row || !row.offsetWidth) {
+        indicator.removeAttribute('data-placed')
+        return
+      }
+
+      const rail = track.getBoundingClientRect()
+      const box = row.getBoundingClientRect()
+      indicator.toggleAttribute('data-moving', indicator.hasAttribute('data-placed'))
+      indicator.style.width = row.offsetWidth + 'px'
+      indicator.style.height = row.offsetHeight + 'px'
+      indicator.style.transform = `translate3d(${box.left - rail.left}px,${box.top - rail.top}px,0)`
+      indicator.setAttribute('data-placed', '')
+    }
+
+    positionIndicator()
+    const resize = new ResizeObserver(positionIndicator)
+    resize.observe(track)
+    return () => resize.disconnect()
+  }, [currentIndex, open])
 
   function submitSearch(event) {
     event.preventDefault()
@@ -104,12 +130,9 @@ export default function SidebarNav() {
   return (
     <header className='site-nav'>
       <NavLink className='site-brand' to='/' end>
-        <span className='seal-stamp' aria-hidden='true'>紫</span>
+        <img className='site-brand-mark' src='/mineral-mark.webp' alt='' width='40' height='40' />
         <span className='site-brand-copy'>三亚紫金矿业<small>跨境合规文本平台</small></span>
       </NavLink>
-      <button className='motion-switch' type='button' aria-label={motionLabel + ' · 界面动效'} aria-pressed={preference} onClick={toggle}>
-        {motionLabel}
-      </button>
       <button className='button site-menu-button' type='button' aria-controls='site-menu' aria-expanded={open} onClick={() => setOpen(value => !value)}>菜单</button>
       <div id='site-menu' className={'site-nav-panel' + (open ? ' is-open' : '')} onKeyDown={event => {
         if (event.key === 'Escape' && open) {
@@ -117,28 +140,31 @@ export default function SidebarNav() {
           event.currentTarget.parentElement.querySelector('.site-menu-button').focus()
         }
       }}>
-        <LineSidebar
-          items={labels}
-          currentIndex={currentIndex}
-          enabled={desktop && fx}
-          showIndex={false}
-          markerLength={9}
-          markerGap={4}
-          maxShift={5}
-          itemGap={4}
-          accentColor='var(--color-gold-ink)'
-          textColor='var(--color-muted)'
-          markerColor='var(--color-gold)'
-          renderItem={(label, index) => {
-            const { to, icon } = NAV_ITEMS[index]
-            return (
-              <NavLink className='site-nav-link' to={to} end={to === '/'}>
-                <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.65' aria-hidden='true'>{icon}</svg>
-                {label}
-              </NavLink>
-            )
-          }}
-        />
+        <div className='site-nav-track' ref={trackRef}>
+          <span className='site-nav-indicator' ref={indicatorRef} aria-hidden='true' />
+          <LineSidebar
+            items={labels}
+            currentIndex={currentIndex}
+            enabled={desktop && fx}
+            showIndex={false}
+            markerLength={9}
+            markerGap={4}
+            maxShift={5}
+            itemGap={4}
+            accentColor='var(--color-gold-ink)'
+            textColor='var(--color-muted)'
+            markerColor='var(--color-gold)'
+            renderItem={(label, index) => {
+              const { to, icon } = NAV_ITEMS[index]
+              return (
+                <NavLink className='site-nav-link' to={to} end={to === '/'} style={{ '--nav-order': index }}>
+                  <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.65' aria-hidden='true'>{icon}</svg>
+                  {label}
+                </NavLink>
+              )
+            }}
+          />
+        </div>
         <div className='site-nav-foot'>
           <form className='site-search' role='search' aria-label='全站检索' onSubmit={submitSearch}>
             <input type='search' name='query' aria-label='全站检索合规文本' placeholder='检索合规文本' />

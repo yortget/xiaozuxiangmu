@@ -1,0 +1,42 @@
+[data-entrance-pass] [data-entrance] {
+  --entrance-y: clamp(40px, 6vw, 94px);
+  --entrance-scale: .94;
+  --entrance-angle: 0deg;
+  --entrance-time: 800ms;
+  transform-origin: 50% 80%;
+}
+[data-entrance-pass] [data-entrance="title"] {
+  --entrance-y: clamp(38px, 6vw, 82px);
+  --entrance-scale: .91;
+  --entrance-angle: -5deg;
+  --entrance-time: 880ms;
+  transform-origin: 0 85%;
+}
+[data-entrance-pass] [data-entrance="small"] {
+  --entrance-y: 36px;
+  --entrance-time: 660ms;
+}
+[data-entrance-pass] [data-entrance="board"] {
+  --entrance-scale: .86;
+  --entrance-angle: -4deg;
+  --entrance-time: 900ms;
+}
+[data-entrance-pass] [data-arrival="queued"] {
+  translate: 0 var(--entrance-y);
+  scale: var(--entrance-scale);
+  rotate: x var(--entrance-angle);
+}
+[data-entrance-pass] [data-arrival="shown"] {
+  animation: route-section-arrival var(--entrance-time) cubic-bezier(.17,.84,.29,1) var(--entrance-delay,0ms) backwards;
+}
+@keyframes route-section-arrival {
+  from {
+    translate: 0 var(--entrance-y);
+    scale: var(--entrance-scale);
+    rotate: x var(--entrance-angle);
+  }
+  to { translate: 0 0; scale: 1; rotate: x 0deg; }
+}
+@media (max-width: 700px) {
+  [data-entrance-pass] [data-entrance="board"] { --entrance-scale: .9; }
+}

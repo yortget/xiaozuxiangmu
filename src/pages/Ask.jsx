@@ -72,16 +72,16 @@ export default function Ask() {
       <div className="page-container page-flow defense-ask">
         <header className="page-heading ask-heading">
           <div>
-            <p className="page-overline">合规文献检索与引用</p>
-            <h1>AI 合规问答</h1>
-            <p>基于 {totalDocs} 篇公开合规文献作答。展开引用，核对原文与分析。</p>
+            <p className="page-overline" data-entrance="small">合规文献检索与引用</p>
+            <h1 data-entrance="title">AI 合规问答</h1>
+            <p data-entrance="rise">基于 {totalDocs} 篇公开合规文献作答。展开引用，核对原文与分析。</p>
           </div>
-          <div className="ask-actions">
+          <div className="ask-actions" data-entrance="small">
             <button className="button" type="button" onClick={() => setShowSettings(true)}><IconGlyph name="settings" /> API 设置</button>
             {messages.length > 0 && <button className="button" type="button" onClick={() => { clearChat(); setSequence(0) }}>清空对话</button>}
           </div>
         </header>
-        <section className="ask-console surface" aria-label="合规问答工作区">
+        <section className="ask-console surface" data-entrance="board" aria-label="合规问答工作区">
           <header className="ask-console-header stage-dark">
             <h2>文献问答</h2>
             {apiKeyConfigured ? <RequestState index={stage} /> : <span className="request-state">等候 API 配置</span>}

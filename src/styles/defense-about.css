@@ -66,9 +66,12 @@
 .tech-sweep i {
   position: absolute; width: 76%; height: 77px; left: 12%; top: 8px; border: 1px solid #6e9a896f;
   background: repeating-linear-gradient(14deg,transparent 0 14px,#68a79329 15px 16px,transparent 17px 22px);
-  animation: tech-enter 700ms var(--ease-scene) both; --tech-offset: -125px;
+  --tech-offset: -125px;
 }
-.tech-sweep i + i { --tech-offset: 125px; top: 34px; animation-delay: 95ms; background: linear-gradient(90deg, transparent,#bf8d5f38,transparent); }
+.tech-sweep i + i { --tech-offset: 125px; top: 34px; --tech-delay: 95ms; background: linear-gradient(90deg, transparent,#bf8d5f38,transparent); }
+[data-entrance-pass] .about-tech[data-arrival="shown"] .tech-sweep i {
+  animation: tech-enter 700ms var(--ease-scene) calc(var(--entrance-delay, 0ms) + var(--tech-delay, 0ms)) both;
+}
 @keyframes tech-enter {
   from { transform: translateX(var(--tech-offset)) translateY(-19px) rotate(7deg); opacity: .05; }
   to { transform: translateX(0) translateY(0); opacity: .74; }

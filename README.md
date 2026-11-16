@@ -21,7 +21,7 @@ node --test tests/deepseek.test.js
 
 | 路由 | 可操作的功能 |
 | --- | --- |
-| `/` | 查看矿芯断面和语料指标；切换三篇真实样本文献；进入文本库、概览、地图和其他功能。 |
+| `/` | 查看三维测绘仪和语料指标；切换三篇真实样本文献；进入文本库、概览、地图和其他功能。 |
 | `/library` | 检索标题和正文，叠加来源分类与最低风险，切换发布时间排序、分页，展开节选、分析和原文。 |
 | `/keywords` | 从词云选择术语，查看关联风险、业务环节、政策主题和文献。 |
 | `/analysis` | 浏览合规主题玫瑰图、业务环节条形图、地域风险雷达和低风险率仪表盘，切换图表／数据视图。 |
@@ -31,9 +31,9 @@ node --test tests/deepseek.test.js
 
 ## 动效与组件
 
-Motion V3 使用 **34 个** React Bits 免费 `JS-CSS` 组件，包括新增的 `Stack`、`TiltedCard`、`FlipCard`、`PixelTransition`、`RotatingText`、`Magnet` 和 `TargetCursor`。导航可关停动效并保存偏好。系统减弱动效保留每条路由一次 140 ms 淡入，关闭循环、视差和三维镜头运动。地图仍可使用静态 3D 地区定位。
+Motion V3 使用 **34 个** React Bits 免费 `JS-CSS` 组件，包括新增的 `Stack`、`TiltedCard`、`FlipCard`、`PixelTransition`、`RotatingText`、`Magnet` 和 `TargetCursor`。同一次打开网站期间，每条路由首次进入时依次展开首屏组件，下方区块进入视口时各播一次。侧栏高亮以同一图层跨条目滑动。系统减弱动效保留每条路由一次 140 ms 淡入及静态 3D 地区定位。标题使用本地 Noto Serif SC。
 
-[动效清单](docs/motion-inventory.md) · [参考调研](docs/motion-references.md) · [基线与验收](docs/motion-audit.md) · [React Bits 组件目录](src/components/reactbits/CATALOG.md) · [Motion V3 截图](docs/screenshots/motion-v3/)
+[动效清单](docs/motion-inventory.md) · [参考调研](docs/motion-references.md) · [基线与验收](docs/motion-audit.md) · [React Bits 组件目录](src/components/reactbits/CATALOG.md) · [本次反馈截图](docs/screenshots/motion-v3/feedback/) · [原版截图](docs/screenshots/motion-v3/)
 
 ## 地图与问答
 

@@ -37,14 +37,14 @@ export default function Keywords() {
     <>
       <div className="page-container page-flow defense-keywords">
         <header className="page-heading">
-          <p className="page-overline">术语与文献关联</p>
-          <h1>合规关键词特征分析</h1>
-          <p>从公开文献的术语出发，查看同一关键词下的风险、业务环节和政策主题。</p>
+          <p className="page-overline" data-entrance="small">术语与文献关联</p>
+          <h1 data-entrance="title">合规关键词特征分析</h1>
+          <p data-entrance="rise">从公开文献的术语出发，查看同一关键词下的风险、业务环节和政策主题。</p>
         </header>
         <dl className="keyword-metrics surface">
-          <div><dt>去重特征词</dt><dd>{keywordList.length}</dd></div>
-          <div><dt>篇均标注词数</dt><dd>{avgKeywordsPerDoc}</dd></div>
-          <div>
+          <div data-entrance="small"><dt>去重特征词</dt><dd>{keywordList.length}</dd></div>
+          <div data-entrance="small"><dt>篇均标注词数</dt><dd>{avgKeywordsPerDoc}</dd></div>
+          <div data-entrance="small">
             <dt>高频词</dt>
             <dd className="keyword-most-used">
               {topKeywords.map(item => (

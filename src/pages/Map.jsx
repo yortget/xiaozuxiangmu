@@ -18,16 +18,18 @@ export default function MapPage() {
     <>
       <div className="page-container page-flow defense-map">
         <header className="page-heading">
-          <p className="page-overline">公开文献地理分布</p>
-          <h1>跨境合规地图</h1>
-          <p>共 {totalDocs} 篇文献，覆盖 {regionData.length} 个地区。选择地图标记或地区按钮查看详情。</p>
+          <p className="page-overline" data-entrance="small">公开文献地理分布</p>
+          <h1 data-entrance="title">跨境合规地图</h1>
+          <p data-entrance="rise">共 {totalDocs} 篇文献，覆盖 {regionData.length} 个地区。选择地图标记或地区按钮查看详情。</p>
         </header>
-        <PillNav
-          items={regions} activeKey={selected?.name || null} enabled={fx} ariaLabel="选择地区" className="region-nav"
-          onItemClick={(_item, index) => setSelected(regionData[index])} collapse="never" layout="joined" size="md"
-          theme="light" surface="solid" hoverEffect="fill" indicator="pill" stretch={0} bounce={0} intro={false}
-          barColor="#faf6ef" textColor="#605343" highlightColor="#eee1c9" highlightTextColor="#624713"
-        />
+        <div data-entrance="small">
+          <PillNav
+            items={regions} activeKey={selected?.name || null} enabled={fx} ariaLabel="选择地区" className="region-nav"
+            onItemClick={(_item, index) => setSelected(regionData[index])} collapse="never" layout="joined" size="md"
+            theme="light" surface="solid" hoverEffect="fill" indicator="pill" stretch={0} bounce={0} intro={false}
+            barColor="#faf6ef" textColor="#605343" highlightColor="#eee1c9" highlightTextColor="#624713"
+          />
+        </div>
         <section className="defense-map-grid" aria-label="地区分布与详情">
           <MapGlobe markers={regionData} selected={selected} onSelect={setSelected} />
           <MapPanel selected={selected} onClose={() => setSelected(null)} />

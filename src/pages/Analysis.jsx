@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { rawDocs, regionData, totalDocs } from '../lib/docs.js'
 import { Fx, useFxEnabled, useFxSettings } from '../components/Fx.jsx'
+import { useFirstEntrance } from '../components/RouteEntrance.jsx'
 import Reveal from '../components/Reveal.jsx'
 import LibraryFooter from '../components/library/LibraryFooter.jsx'
 import AnalysisHero from '../components/analysis/AnalysisHero.jsx'
@@ -43,7 +44,7 @@ function ChartReport({ title, headers, rows, children, dataMode }) {
   )
 
   return (
-    <article className="analysis-chart-frame">
+    <article className="analysis-chart-frame" data-entrance="board">
       <div className="chart-backplate scene-art" aria-hidden="true" />
       <SpotlightCard enabled={enabled && desktop} className="chart-spotlight" spotlightColor="rgba(224, 166, 111, .32)" borderGlow={0.28} intensity={0.16} ambient={false} flare={false}>
         <div hidden={dataMode}>{children}</div>
@@ -60,15 +61,16 @@ function ChartReport({ title, headers, rows, children, dataMode }) {
 export default function Analysis() {
   const [dataMode, setDataMode] = useState(false)
   const controlsRef = useRef(null)
+  const firstEntrance = useFirstEntrance()
   return (
     <>
       <div className="page-container page-flow defense-analysis">
         <AnalysisHero totalDocs={totalDocs} highMediumRatio={highMediumPercentage} totalCategories={categories.length} />
-        <Reveal className="analysis-reveal">
+        <Reveal className="analysis-reveal" enabled={firstEntrance} distance={0}>
           <section className="chart-cabin stage-dark" aria-labelledby="analysis-cabin-title">
             <header className="analysis-cabin-head">
-              <h2 id="analysis-cabin-title">分布与关联</h2>
-              <div className="analysis-controls" ref={controlsRef}>
+              <h2 id="analysis-cabin-title" data-entrance="title">分布与关联</h2>
+              <div className="analysis-controls" data-entrance="small" ref={controlsRef}>
                 <SceneFlip turned={dataMode} front="图表" back="数据" width={88} height={42} />
                 <ScenePixel active={dataMode} />
                 <div role="group" aria-label="分析视图" className="analysis-view-options">

@@ -1,15 +1,17 @@
 import { Suspense, lazy } from 'react'
 import { Fx } from '../Fx.jsx'
+import { useFirstEntrance } from '../RouteEntrance.jsx'
 
 const Topography = lazy(() => import('../reactbits/Topography.jsx'))
 
 export default function Terrain() {
+  const firstEntrance = useFirstEntrance()
   return (
     <Fx desktopOnly className="terrain" aria-hidden="true">
       {({ active }) => (
         <>
           <div className="terrain-poster" />
-          {active && (
+          {active && firstEntrance && (
             <Suspense fallback={null}>
               <Topography
                 className="terrain-live"

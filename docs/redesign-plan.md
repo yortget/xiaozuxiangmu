@@ -4,13 +4,13 @@
 
 ## Motion V3 设计
 
-炭黑舞台承托铜色矿芯与青色测绘坐标，纸面承担文献、图表数据与风险阅读。首页以单张原创矿芯 WebP 做三片材质，以 CSS 图层位移和翻转完成首屏大事件。共享转场、按钮反馈、减少动效与静态 3D 有统一的模式控制。七页各有两处大效果和四处辅助效果，来源和分层见[动效参考](motion-references.md)。
+炭黑舞台承托铜色测绘环与青色空间网格，纸面承担文献、图表数据与风险阅读。首页测绘仪由三维 CSS 图层搭建。环面错开飞入，核心翻转后锁定，首屏标题、入口和数据按序出现。原创矿芯纹理缩为左上角品牌图标。共享转场、按钮反馈、减少动效与静态 3D 有统一的模式控制。七页各有两处大效果和四处辅助效果，来源和分层见[动效参考](motion-references.md)。
 
 默认地图沿用 ECharts 2D，3D 使用异步原生 WebGL2 地球。地区选择、坐标和文献来自同一份数据，两种视图共用地图数据。首页预算仍为 250 KB gzip，最大单块仍为 150 KB gzip。新版命令、组件目录和截图入口见 [README](../README.md)。
 
 ### 首页材质
 
-使用内置 imagegen 生成原创岩石材质，导出为 `public/mineral-core.webp`。分享图 `public/platform-og.webp` 取自首页定帧。
+使用内置 imagegen 生成原创岩石材质，导出为 `public/mineral-core.webp`。本次将同一纹理裁为 112×112 品牌图标 `public/mineral-mark.webp`。分享图 `public/platform-og.webp` 取自首页定帧。
 
 ```text
 Create a landscape 3:2 photoreal macro texture for the hero of a premium editorial website about cross-border mining compliance. Top-down orthographic close-up of a single continuous freshly broken graphite / black basalt and copper-bearing ore surface, framed edge to edge. Deep warm-black charcoal rock, granular authentic mineral texture, layered shallow striations going diagonally and pale warm burnished copper veins running through a main branching fissure across center. Flecks of weathered malachite teal only along some parts of the vein, very restrained. Side raking studio light with glints and rough rock relief, great tonal detail, dark outer edges, no empty backdrop since it is a seamless-looking slab. Real geological specimen, not fantasy lava, no glowing flames or smoke, no lettering, no graphic overlays, no people, no watermark. Cinematically composed and crafted but physically plausible. This is a material plate that will be cropped into three adjacent vertical moving slices in CSS.

@@ -2,6 +2,8 @@ import { lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import Terrain from '../components/home/Terrain.jsx'
 import HomeDeck from '../components/home/HomeDeck.jsx'
+import SurveyInstrument from '../components/home/SurveyInstrument.jsx'
+import { useFirstEntrance } from '../components/RouteEntrance.jsx'
 import { Fx, useFxEnabled, useFxSettings } from '../components/Fx.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 import Magnet from '../components/reactbits/Magnet.jsx'
@@ -38,7 +40,7 @@ const overview = [
 ]
 
 function FeatureLink({ href, ...props }) {
-  return <Link to={href} {...props} />
+  return <Link to={href} data-entrance="board" {...props} />
 }
 
 function HeroTitle({ enabled }) {
@@ -46,11 +48,11 @@ function HeroTitle({ enabled }) {
   return (
     <h1 id="home-title" aria-label={lines.join('')}>
       {lines.map((text, index) => (
-        <span className={'hero-title-line' + (index ? ' hero-title-ink' : '')} key={text}>
+        <span className={'hero-title-line' + (index ? ' hero-title-ink' : '')} data-entrance="title" data-entrance-delay={115 + index * 135} key={text}>
           {enabled ? (
             <SplitText
-              text={text} tag="span" splitType="lines" trigger="load" duration={motionEnter / 1000}
-              ease={easeMotion} from={{ opacity: 0.65, y: 10 }} to={{ opacity: 1, y: 0 }}
+              text={text} tag="span" splitType="lines" trigger="load" textAlign="left" duration={motionEnter / 1000}
+              ease={easeMotion} from={{ opacity: 0.94, y: 5 }} to={{ opacity: 1, y: 0 }}
             />
           ) : text}
         </span>
@@ -60,19 +62,20 @@ function HeroTitle({ enabled }) {
 }
 
 function Overview() {
+  const firstEntrance = useFirstEntrance()
   return (
     <section className="page-container home-section" id="stats" aria-labelledby="overview-title">
       <span className="anchor-target" id="library" />
-      <header className="home-section-heading">
+      <header className="home-section-heading" data-entrance="title">
         <h2 id="overview-title">语料概览</h2>
         <p>依据收录的公开合规文献统计。</p>
       </header>
       <Fx className="home-overview surface">
         {({ active }) => overview.map(({ label, value, unit, risk }) => (
-          <div className={risk ? 'overview-risk' : undefined} key={label}>
+          <div className={risk ? 'overview-risk' : undefined} data-entrance="small" key={label}>
             <span>{label}</span>
             <strong>
-              {active ? <Suspense fallback={value}><CorpusCount value={value} /></Suspense> : value}
+              {active && firstEntrance ? <Suspense fallback={value}><CorpusCount value={value} /></Suspense> : value}
               <small>{unit}</small>
             </strong>
           </div>
@@ -83,15 +86,16 @@ function Overview() {
 }
 
 function RegionPreview() {
+  const firstEntrance = useFirstEntrance()
   return (
     <section id="analysis" className="page-container home-section region-preview" aria-labelledby="region-preview-title">
-      <header className="home-section-heading">
+      <header className="home-section-heading" data-entrance="title">
         <h2 id="region-preview-title">地区风险速览</h2>
         <p>按地区对照文献数量及高、中、低风险分布。</p>
       </header>
-      <Fx className="region-preview-fx">
+      <Fx className="region-preview-fx" data-entrance="board">
         {({ active }) => (
-          <ScrollExpand enabled={active}>
+          <ScrollExpand enabled={active && firstEntrance}>
             <div className="region-ledger surface">
               <table>
                 <caption className="sr-only">地区与文献风险等级</caption>
@@ -113,25 +117,11 @@ function RegionPreview() {
   )
 }
 
-function MineralCore() {
-  return (
-    <figure className="mineral-core scene-art" aria-hidden="true">
-      <img src="/mineral-core.webp" fetchPriority="high" alt="" width="1280" height="853" />
-      <div className="mineral-backplane" />
-      <div className="mineral-plates">
-        <span className="mineral-plate mineral-plate-a" />
-        <span className="mineral-plate mineral-plate-b" />
-        <span className="mineral-plate mineral-plate-c" />
-      </div>
-      <figcaption><span />矿芯断面 · 材质示意</figcaption>
-    </figure>
-  )
-}
 
 function ReadingDeck() {
   return (
     <section className="page-container home-section reading-section" aria-labelledby="reading-title">
-      <header className="home-section-heading">
+      <header className="home-section-heading" data-entrance="title">
         <h2 id="reading-title">从三篇文献开始</h2>
         <p>在政策、国际规则和企业披露之间切换选读样本。</p>
       </header>
@@ -142,48 +132,53 @@ function ReadingDeck() {
 
 export default function Home() {
   const fx = useFxEnabled()
+  const firstEntrance = useFirstEntrance()
   const { desktop } = useFxSettings()
   return (
     <>
       <section className="defense-hero stage-dark" aria-labelledby="home-title">
         <div className="page-container defense-hero-inner">
           <div className="defense-hero-body">
-          <div className="defense-copy">
-            <p className="page-overline">三亚紫金矿业 · 海南自贸港</p>
-            <HeroTitle enabled={fx} />
-            <p className="defense-lede">检索公开政策、企业披露与国际规则，按关键词、地区和风险查找依据。</p>
-            <div className="defense-actions">
-              <Magnet disabled={!fx || !desktop} padding={40} maxOffset={7}>
-              <ClickSpark enabled={fx && desktop} sparkColor="#efb87d" sparkCount={6} sparkRadius={18} sparkSize={9} duration={320} style={{display: 'inline-flex', width: 'auto'}}>
-                <SpecularButton as={Link} to="/library" enabled={fx && desktop} className="button button-primary">
-                  进入文本库 <span aria-hidden="true">↗</span>
-                </SpecularButton>
-              </ClickSpark>
-              </Magnet>
-              <Link className="button button-soft" to="/#stats">浏览数据概览 <span aria-hidden="true">↓</span></Link>
+            <div className="defense-copy">
+              <p className="page-overline" data-entrance="small" data-entrance-delay="25">三亚紫金矿业 · 海南自贸港</p>
+              <HeroTitle enabled={fx && firstEntrance} />
+              <p className="defense-lede" data-entrance="rise" data-entrance-delay="355">检索公开政策、企业披露与国际规则，按关键词、地区和风险查找依据。</p>
+              <div className="defense-actions">
+                <div data-entrance="small" data-entrance-delay="465">
+                  <Magnet disabled={!fx || !desktop} padding={40} maxOffset={7}>
+                    <ClickSpark enabled={fx && desktop} sparkColor="#efb87d" sparkCount={6} sparkRadius={18} sparkSize={9} duration={320} style={{ display: 'inline-flex', width: 'auto' }}>
+                      <SpecularButton as={Link} to="/library" enabled={fx && desktop} className="button button-primary">
+                        进入文本库 <span aria-hidden="true">↗</span>
+                      </SpecularButton>
+                    </ClickSpark>
+                  </Magnet>
+                </div>
+                <Link className="button button-soft" to="/#stats" data-entrance="small" data-entrance-delay="550">
+                  浏览数据概览 <span aria-hidden="true">↓</span>
+                </Link>
+              </div>
+            </div>
+            <div className="defense-art" data-entrance="board" data-entrance-delay="175">
+              <SurveyInstrument />
+              <Link to="/map" className="defense-map-link" data-entrance="small" data-entrance-delay="530">
+                <span className="legend-pin" aria-hidden="true" />
+                合规地图 <span aria-hidden="true">↗</span>
+              </Link>
             </div>
           </div>
-          <div className="defense-art">
-            <MineralCore />
-            <Link to="/map" className="defense-map-link">
-              <span className="legend-pin" aria-hidden="true" />
-              合规地图 <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-        </div>
-        <dl className="defense-metrics">
-          {stats.map(({ label, value, unit, risk }) => (
-            <div key={label} className={risk ? 'overview-risk' : undefined}>
-              <dt>{label}</dt><dd>{value}<small>{unit}</small></dd>
-            </div>
-          ))}
-        </dl>
+          <dl className="defense-metrics">
+            {stats.map(({ label, value, unit, risk }, index) => (
+              <div data-entrance="small" data-entrance-delay={630 + index * 90} key={label} className={risk ? 'overview-risk' : undefined}>
+                <dt>{label}</dt><dd>{value}<small>{unit}</small></dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
       <Overview />
       <ReadingDeck />
       <section className="page-container home-section" aria-labelledby="workflow-title">
-        <header className="home-section-heading">
+        <header className="home-section-heading" data-entrance="title">
           <h2 id="workflow-title">检索、研判与核对</h2>
         </header>
         <Fx className="feature-grid-fx" desktopOnly>
@@ -200,8 +195,8 @@ export default function Home() {
       </section>
       <RegionPreview />
       <section className="page-container terrain-section" aria-labelledby="terrain-title">
-        <header className="home-section-heading"><h2 id="terrain-title">地形剖面</h2><p>地质等高线示意。</p></header>
-        <Terrain />
+        <header className="home-section-heading" data-entrance="title"><h2 id="terrain-title">地形剖面</h2><p>地质等高线示意。</p></header>
+        <div data-entrance="board"><Terrain /></div>
       </section>
       <SiteFooter id="about" />
     </>

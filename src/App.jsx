@@ -2,10 +2,12 @@ import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 're
 import { Link, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import SidebarNav from './components/gonggongzujian/SidebarNav.jsx'
 import RouteFallback from './components/RouteFallback.jsx'
+import RouteEntrance from './components/RouteEntrance.jsx'
 import { FxProvider, useFxSettings } from './components/Fx.jsx'
 import Home from './pages/Home.jsx'
 import './styles/platform.css'
 import './styles/motion-v3.css'
+import './styles/route-entrance.css'
 
 const Library = lazy(() => import('./pages/Library.jsx'))
 const Keywords = lazy(() => import('./pages/Keywords.jsx'))
@@ -15,6 +17,7 @@ const About = lazy(() => import('./pages/About.jsx'))
 const Ask = lazy(() => import('./pages/Ask.jsx'))
 
 const navigationPositions = new Map()
+const introducedPaths = new Set()
 
 function useScrollRestoration() {
   useLayoutEffect(() => {
@@ -61,13 +64,15 @@ function RouteView({ page: Page }) {
     return () => window.removeEventListener('scroll', remember)
   }, [key, pathname, hash, navigationType])
 
-  return <RouteScene key={pathname} home={pathname === '/'}><Page /></RouteScene>
+  return <RouteScene key={pathname} pathname={pathname}><Page /></RouteScene>
 }
 
-function RouteScene({ home, children }) {
+function RouteScene({ pathname, children }) {
   const { mode } = useFxSettings()
-  const [entryMode, setEntryMode] = useState(mode)
-  const playMode = entryMode === mode ? mode : 'off'
+  const [entryMode, setEntryMode] = useState(() => introducedPaths.has(pathname) ? null : mode)
+  const playMode = entryMode === mode ? mode : null
+
+  useLayoutEffect(() => { introducedPaths.add(pathname) }, [pathname])
 
   useEffect(() => {
     if (entryMode && entryMode !== mode) setEntryMode(null)
@@ -75,10 +80,10 @@ function RouteScene({ home, children }) {
 
   return (
     <div className="route-scene">
-      {playMode === 'full' && !home && (
+      {playMode === 'full' && pathname !== '/' && (
         <div className="route-sweep" aria-hidden="true"><span /><span /></div>
       )}
-      <div className={playMode === 'reduced' ? 'route-content route-content-reduced' : 'route-content'}>{children}</div>
+      <RouteEntrance mode={playMode}>{children}</RouteEntrance>
     </div>
   )
 }

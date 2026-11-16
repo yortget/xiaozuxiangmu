@@ -41,8 +41,7 @@
 .analysis-chart-frame:nth-child(even) { --chart-throw: 132px; }
 .chart-backplate { position: absolute; z-index: -1; inset: 5px 0 0 5px; border-radius: var(--radius-card); border: 1px solid #78b5a6; background: #416c65; }
 .analysis-chart-frame:nth-child(even) .chart-backplate { border-color: #b98d68; background: #6a4f3c; }
-html[data-motion="full"] .chart-backplate { animation: chart-skate 660ms var(--ease-scene) both; }
-html[data-motion="full"] .analysis-chart-frame:nth-child(n+3) .chart-backplate { animation-delay: 75ms; }
+[data-entrance-pass] .analysis-chart-frame[data-arrival="shown"] .chart-backplate { animation: chart-skate 660ms var(--ease-scene) var(--entrance-delay,0ms) both; }
 @keyframes chart-skate {
   from { transform: translateX(var(--chart-throw)); opacity: .14; }
   to { transform: translateX(0); opacity: 1; }

@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react'
 import echarts from '../lib/echarts.js'
 import { canvasDpr, easeMotion, motionEnter } from '../lib/motion.js'
+import { useFirstEntrance } from '../components/RouteEntrance.jsx'
 import { useFxEnabled } from '../components/Fx.jsx'
 
 export function useEchart(option) {
   const containerRef = useRef(null)
   const chartRef = useRef(null)
   const fx = useFxEnabled()
+  const firstEntrance = useFirstEntrance()
 
   useEffect(() => {
     const element = containerRef.current
@@ -27,13 +29,13 @@ export function useEchart(option) {
   useEffect(() => {
     chartRef.current?.setOption({
       ...option,
-      animation: fx,
+      animation: fx && firstEntrance,
       animationDuration: motionEnter,
       animationDurationUpdate: motionEnter,
       animationEasing: easeMotion,
       animationEasingUpdate: easeMotion,
     })
-  }, [option, fx])
+  }, [option, fx, firstEntrance])
 
   return containerRef
 }

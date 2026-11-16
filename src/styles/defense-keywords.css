@@ -50,12 +50,14 @@
 .word-wall-decor i {
   position: absolute; left: 0; top: 0; width: 100%; height: 112px;
   background: linear-gradient(122deg, #a76d4a2d, transparent 68%); opacity: .48;
-  animation: word-wall-enter 640ms var(--ease-scene) both;
   --wall-travel: -128px;
 }
 .word-wall-decor i + i {
   background: repeating-linear-gradient(122deg,transparent 0 20px,#4f8a7a26 21px 22px,transparent 23px 34px);
-  --wall-travel: 128px; animation-delay: 85ms; opacity: .7;
+  --wall-travel: 128px; --wall-delay: 85ms; opacity: .7;
+}
+[data-entrance-pass] .word-cloud[data-arrival="shown"] .word-wall-decor i {
+  animation: word-wall-enter 640ms var(--ease-scene) calc(var(--entrance-delay, 0ms) + var(--wall-delay, 0ms)) both;
 }
 @keyframes word-wall-enter {
   from { transform: translateX(var(--wall-travel)) translateY(-17px); opacity: .05; }

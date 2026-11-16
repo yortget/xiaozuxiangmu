@@ -65,12 +65,12 @@ export default function AboutDimensions({ className = '' }) {
   const [focus, setFocus] = useState({ key: 'risk', stamp: false })
   return (
     <section className={`about-dimensions ${className}`.trim()}>
-      <div className="section-title-area">
+      <div className="section-title-area" data-entrance="title">
         <h2>合规标注分类评估体系</h2>
         <p>为实现多视角的数据检索与深入剖析，平台对每条合规文献打上了三个维度的核心标签：</p>
       </div>
 
-      <div className="dimension-controls" role="group" aria-label="聚焦标注维度">
+      <div className="dimension-controls" data-entrance="small" role="group" aria-label="聚焦标注维度">
         {TABS.map(tab => (
           <button className="button" type="button" key={tab.key} aria-pressed={focus.key === tab.key}
             onClick={() => setFocus(current => current.key === tab.key ? current : { key: tab.key, stamp: !current.stamp })}>
@@ -81,7 +81,7 @@ export default function AboutDimensions({ className = '' }) {
       </div>
       <div className="dimension-tabs">
         {TABS.map((tab) => (
-          <div className={'tab-card' + (focus.key === tab.key ? ' is-dimension-active' : '')} key={tab.key}>
+          <div data-entrance="board" className={'tab-card' + (focus.key === tab.key ? ' is-dimension-active' : '')} key={tab.key}>
             <div className="tab-card-header">
               <span className="dimension-icon" aria-hidden="true">{tab.icon}</span>
               <h3>{tab.title}</h3>

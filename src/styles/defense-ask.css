@@ -13,6 +13,7 @@
 .message-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; font-size: .84rem; color: var(--color-muted); font-weight: 700; }
 .message-meta span { color: var(--color-gold-ink); border: 1px solid var(--color-line); border-radius: 4px; padding: 2px 4px; }
 .message-text p { margin: 0 0 6px; white-space: pre-wrap; }
+.message-assistant .message-text { font-family: var(--font-title); font-size: 1.04rem; line-height: 1.76; }
 .stream-state { color: var(--color-muted); font-size: .87rem; }
 .message-error { color: var(--color-risk-ink); }
 .message-error p { margin-bottom: 7px; }

@@ -1,0 +1,122 @@
+/* The instrument is built from transformable layers so the opening stays independent of image decoding. */
+.survey-art {
+  position: absolute; inset: 0; margin: 0; isolation: isolate; overflow: clip;
+  border: 1px solid #5e887d; border-radius: 13px;
+  background: radial-gradient(ellipse at 50% 40%, #324c47, #1a2b2d 49%, #10191c 83%);
+}
+.survey-art::after {
+  content: ""; position: absolute; z-index: 1; inset: 12px; border: 1px solid #a3c7b644; border-radius: 6px;
+  background: linear-gradient(#db9e69, #db9e69) left top / 23px 1px no-repeat,
+    linear-gradient(#db9e69, #db9e69) left top / 1px 23px no-repeat,
+    linear-gradient(#79bda9, #79bda9) right bottom / 23px 1px no-repeat,
+    linear-gradient(#79bda9, #79bda9) right bottom / 1px 23px no-repeat;
+}
+.survey-field, .survey-machine { position: absolute; inset: 0; }
+.survey-field {
+  background: repeating-linear-gradient(0deg,#75bbae19 0 1px,transparent 1px 27px),
+    repeating-linear-gradient(90deg,#75bbae19 0 1px,transparent 1px 27px);
+}
+.survey-floor {
+  position: absolute; inset: 19% 7% 3%;
+  transform: perspective(510px) rotateX(58deg) scale(1.16);
+  border-radius: 50%;
+  border: 1px solid #93ccb16e;
+  background: repeating-radial-gradient(ellipse at 50% 52%,transparent 0 19px,#90b7a334 20px 21px,transparent 22px 34px),
+    radial-gradient(ellipse at 47% 51%,#81c0a739, transparent 71%);
+}
+.survey-machine { display: grid; place-items: center; perspective: 980px; }
+.survey-dial {
+  position: relative; width: min(75%, calc(27vw + 16px), 438px); aspect-ratio: 1; margin-top: 4%;
+  transform-style: preserve-3d;
+}
+.survey-ring {
+  --rim-tint: #85bfa9;
+  --rim-hot: #ecaf78;
+  position: absolute; inset: 3%; border: 1px solid var(--rim-tint); border-radius: 50%;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+  box-shadow: 0 0 19px #c5834a38, inset 0 0 22px #92b9a353;
+}
+.survey-ring::before {
+  content: ""; position: absolute; inset: 3%; border-radius: 50%;
+  background: repeating-conic-gradient(from 1deg,var(--rim-hot) 0deg 1deg,transparent 1.3deg 6deg);
+  mask: radial-gradient(farthest-side, transparent 87%, #000 88% 95%, transparent 96%);
+  opacity: .85;
+}
+.survey-ring::after {
+  content: ""; position: absolute; inset: 10%; border-radius: 50%;
+  border: 1px dashed #b8d9bc80;
+}
+.survey-ring-outer { --rx: 59deg; --ry: -13deg; --rz: 23deg; --throw: -162px; --swing: -123deg; --rim-delay: 110ms; }
+.survey-ring-inner { inset: 13%; --rim-tint: #d79a62; --rim-hot: #f2ca9a; --rx: 20deg; --ry: 47deg; --rz: -24deg; --throw: 174px; --swing: 111deg; --rim-delay: 205ms; }
+.survey-ring-cross { inset: 21%; --rim-tint: #7ed7bf; --rim-hot: #aee2c9; --rx: 36deg; --ry: -47deg; --rz: -39deg; --throw: -141px; --swing: 92deg; --rim-delay: 295ms; }
+.survey-beacon {
+  position: absolute; inset: 17% 31% 14%; transform: translateZ(28px) rotateZ(9deg);
+}
+.survey-face { position: absolute; inset: 0; }
+.survey-face-left {
+  background: linear-gradient(136deg, #a8e1c5 8%, #428c7f 39%, #20534f 64%, #152d35 87%);
+  clip-path: polygon(51% 0, 52% 70%, 8% 59%, 17% 37%);
+}
+.survey-face-right {
+  background: linear-gradient(148deg,#fff1c5 3%,#e4b187 28%,#916145 58%,#33363b 82%,#263839);
+  clip-path: polygon(51% 0, 87% 38%, 95% 63%, 52% 70%);
+}
+.survey-face-base {
+  background: linear-gradient(150deg,#d7b28a,#4d6c65 35%,#214d46 63%,#82a28c 95%);
+  clip-path: polygon(8% 59%, 52% 70%, 95% 63%, 50% 100%);
+}
+.survey-spine {
+  position: absolute; inset: 1% 47% 2% auto; width: 7%;
+  background: linear-gradient(180deg, #f9dba6 0 6%, #fff4db 42%, #80d9c1 68%, transparent 97%);
+  clip-path: polygon(36% 0, 100% 68%, 14% 100%, 8% 68%);
+}
+.survey-pin {
+  position: absolute; z-index: 1; width: 8px; height: 8px; border: 1px solid #f1d4b0;
+  color: #f0bd8a; background: currentColor; border-radius: 50%;
+  box-shadow: 0 0 0 5px #d9a77b48, 0 0 15px currentColor;
+}
+.survey-pin-left { top: 52%; left: 7%; }
+.survey-pin-right { top: 35%; right: 13%; color: #8fe0c8; }
+.survey-art figcaption {
+  position: absolute; z-index: 2; inset: 16px auto auto 20px;
+  display: flex; align-items: center; gap: 7px; color: #d8eee6;
+  padding: 3px 7px; border-radius: 4px; background: #17272a;
+  font: 600 .74rem/1.6 var(--font-body);
+}
+.survey-art figcaption i { width: 5px; height: 5px; background: #98e4cc; transform: rotate(45deg); }
+.survey-scan {
+  position: absolute; z-index: 2; inset: 13px auto 13px -18%; width: 24%; opacity: 0;
+  background: linear-gradient(90deg,transparent,#65d2b51c 58%,#f2ca90b5 94%,transparent 98%);
+  transform: skewX(-14deg);
+}
+[data-entrance-pass] .defense-art[data-arrival="shown"] .survey-ring {
+  animation: survey-rim-lock 980ms var(--ease-scene) calc(var(--entrance-delay) + var(--rim-delay)) backwards;
+}
+[data-entrance-pass] .defense-art[data-arrival="shown"] .survey-beacon {
+  animation: survey-beacon-lock 1010ms cubic-bezier(.22,.77,.27,1) calc(var(--entrance-delay) + 115ms) backwards;
+}
+[data-entrance-pass] .defense-art[data-arrival="shown"] .survey-scan {
+  animation: survey-field-scan 950ms var(--ease-scene) calc(var(--entrance-delay) + 360ms) both;
+}
+@keyframes survey-rim-lock {
+  from { transform: translate3d(var(--throw), 125px, -112px) rotateX(calc(var(--rx) + 65deg)) rotateY(var(--swing)) rotateZ(-82deg) scale(.44); opacity: .13; }
+  69% { transform: translate3d(9px,-8px,0) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(calc(var(--rz) + 20deg)) scale(1.045); opacity: 1; }
+  to { transform: rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)); opacity: 1; }
+}
+@keyframes survey-beacon-lock {
+  from { transform: translate3d(-44px,176px,-110px) rotateY(-122deg) rotateZ(-39deg) scale(.49); opacity: .18; }
+  69% { transform: translate3d(0,-15px,38px) rotateY(13deg) rotateZ(15deg) scale(1.08); opacity: 1; }
+  to { transform: translateZ(28px) rotateZ(9deg); opacity: 1; }
+}
+@keyframes survey-field-scan {
+  from { transform: translateX(0) skewX(-14deg); opacity: 0; }
+  30% { opacity: .74; }
+  to { transform: translateX(600%) skewX(-14deg); opacity: 0; }
+}
+@media (max-width: 760px) {
+  .survey-dial { width: min(58%, 210px); }
+  .survey-ring-outer { --throw: -97px; }
+  .survey-ring-inner { --throw: 97px; }
+  .survey-ring-cross { --throw: -82px; }
+  .survey-art figcaption { font-size: .66rem; }
+}

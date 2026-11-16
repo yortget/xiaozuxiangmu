@@ -1,4 +1,5 @@
 import { Fx, useFxEnabled } from '../Fx.jsx'
+import { useFirstEntrance } from '../RouteEntrance.jsx'
 import ScrollStack, { ScrollStackItem } from '../reactbits/ScrollStack.jsx'
 import LoopStrip from '../LoopStrip.jsx'
 
@@ -64,24 +65,23 @@ const techLabels = TECH.map(item => item.name)
 
 export default function AboutStack() {
   const foregroundMotion = useFxEnabled()
+  const firstEntrance = useFirstEntrance()
   return (
     <section className='about-stack-section' aria-labelledby='about-stack-title'>
-      <header className='about-stack-header'><h2 id='about-stack-title'>技术选型与数据字典</h2><p>同一份结构化 JSON 支撑文本库、关键词、图表、地图和问答引用。</p></header>
-      <div className='about-tech surface'>
-        <Fx className='tech-sweep scene-art' aria-hidden='true'>
-          {({ active }) => active && <><i /><i /></>}
-        </Fx>
+      <header className='about-stack-header' data-entrance='title'><h2 id='about-stack-title'>技术选型与数据字典</h2><p>同一份结构化 JSON 支撑文本库、关键词、图表、地图和问答引用。</p></header>
+      <div className='about-tech surface' data-entrance='board'>
+        <div className='tech-sweep scene-art' aria-hidden='true'><i /><i /></div>
         <h3>技术框架选型</h3>
         <LoopStrip label='技术栈' items={techLabels} />
         <Fx desktopOnly className='tech-stack'>
           {({ eligible }) => (
-            <ScrollStack enabled={eligible && foregroundMotion} useWindowScroll smoothScroll={false} snap={false} itemDistance={12} itemStackDistance={11} stackPosition='28%' baseScale={.96} itemScale={.01} holdDistance={55} dimAmount={.08}>
+            <ScrollStack enabled={eligible && foregroundMotion && firstEntrance} useWindowScroll smoothScroll={false} snap={false} itemDistance={12} itemStackDistance={11} stackPosition='28%' baseScale={.96} itemScale={.01} holdDistance={55} dimAmount={.08}>
               {TECH.map(item => <ScrollStackItem key={item.name}><strong>{item.name}</strong><p>{item.desc}</p></ScrollStackItem>)}
             </ScrollStack>
           )}
         </Fx>
       </div>
-      <section className='schema-card surface motion-heavy' id='schema' aria-labelledby='schema-title'>
+      <section className='schema-card surface motion-heavy' data-entrance='board' id='schema' aria-labelledby='schema-title'>
         <h3 id='schema-title'>合规文献 JSON 字段词典</h3>
         <dl className='schema-list'>
           {DICTIONARY.map(field => <div key={field.key}><dt><code>{field.key}</code><small>{field.type}</small></dt><dd>{field.desc}</dd></div>)}

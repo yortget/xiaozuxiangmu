@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("/fonts/noto-serif-sc.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+
 :root {
   --color-bg: #f4f0e8;
   --color-bg-soft: #e8e0d2;
@@ -16,8 +24,8 @@
   --color-jade-soft: #e0ece5;
   --color-dark: #172024;
   --color-dark-text: #f5eddf;
-  --font-title: "Songti SC", "Noto Serif CJK SC", "Microsoft YaHei UI", "PingFang SC", sans-serif;
-  --font-body: system-ui, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  --font-title: "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+  --font-body: system-ui, "PingFang SC", "Microsoft YaHei UI", sans-serif;
   --font-data: ui-monospace, "Cascadia Mono", Consolas, monospace;
   --radius-sm: 7px;
   --radius-card: 14px;
@@ -34,7 +42,6 @@
   --motion-press: 110ms;
   --motion-mode: 360ms;
   --motion-beam: 440ms;
-  --motion-hero: 720ms;
   --motion-reduced: 140ms;
   --ease-press: cubic-bezier(.42, 0, .72, .6);
   --ease-scene: cubic-bezier(.64, .05, .28, 1);
@@ -48,7 +55,7 @@
   font-synthesis: none;
   color: var(--color-text);
   background: var(--color-bg);
-  line-height: 1.6;
+  line-height: 1.66;
   text-rendering: optimizeLegibility;
   font-variant-numeric: tabular-nums;
 }
@@ -64,7 +71,8 @@ button:not(:disabled), summary { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 h1, h2, h3, p { margin-block-start: 0; }
 h1, h2 { font-family: var(--font-title); }
-h1 { line-height: 1.18; }
+h1 { line-height: 1.24; }
+h2 { font-weight: 650; }
 svg, img { max-width: 100%; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid #835618; outline-offset: 4px; }
@@ -102,12 +110,6 @@ svg, img { max-width: 100%; }
 
 .seal-stamp.gold { color: var(--color-gold-ink); }
 
-html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after {
-  animation-duration: 0s !important;
-  animation-delay: 0s !important;
-  transition-duration: 0s !important;
-  scroll-behavior: auto !important;
-}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

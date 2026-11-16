@@ -6,7 +6,7 @@ import '../../styles/library-card.css'
 export default function LibraryCard({ doc, expanded = false, onToggleDetail }) {
   const detailId = useId()
   return (
-    <article className={`document-card tone-${doc.tone}${expanded ? ' is-expanded' : ''}`}>
+    <article data-entrance="board" className={`document-card tone-${doc.tone}${expanded ? ' is-expanded' : ''}`}>
       <div className="card-main">
         <div className="document-body">
           <div className="document-meta">

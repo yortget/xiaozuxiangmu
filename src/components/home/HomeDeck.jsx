@@ -25,8 +25,8 @@ export default function HomeDeck() {
   const doc = samples[sampleIndex]
   const poster = <SampleCard doc={doc} />
   return (
-    <div className="reading-layout motion-heavy">
-      <div className="sample-deck-text">
+    <div className="reading-layout">
+      <div className="sample-deck-text" data-entrance="rise">
         <div className="sample-selector" role="group" aria-label="切换文献样本">
           {samples.map((sample, index) => (
             <button className="button" type="button" key={sample.id} aria-pressed={index === sampleIndex} onClick={() => {
@@ -40,13 +40,15 @@ export default function HomeDeck() {
         <p>{doc.summary}</p>
         <Link className="button" to={'/library?search=' + encodeURIComponent(doc.title)}>打开当前文献 <span aria-hidden="true">↗</span></Link>
       </div>
-      <Fx className="sample-deck-view">
+      <Fx desktopOnly className="sample-deck-view" data-entrance="board">
         {({ active }) => (
           <>
-            <div className="sample-deck-sweep scene-art" key={doc.id} aria-hidden="true" />
+            <div className="sample-deck-ornament scene-art" aria-hidden="true">
+              <div className="sample-deck-sweep" key={doc.id} />
+            </div>
             {active ? (
               <Suspense fallback={poster}>
-                <Stack key={stackStart} className="sample-stack" cards={cards} visible={3} spread={1.2} depth={0.9}
+                <Stack key={stackStart} className="sample-stack" cards={cards} visible={3} spread={0.95} depth={0.9}
                   tilt={32} shadow={false} sendToBackOnClick onChange={index => setSampleIndex(order[index])} autoplay={false} />
               </Suspense>
             ) : poster}

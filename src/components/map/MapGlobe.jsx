@@ -192,7 +192,7 @@ export default function MapGlobe({ markers, selected, onSelect }) {
   }
 
   return (
-    <Fx as="section" desktopOnly className="sea-cabin stage-dark" aria-label="世界地图和地区标记">
+    <Fx as="section" desktopOnly className="sea-cabin stage-dark" data-entrance="board" aria-label="世界地图和地区标记">
       {({ active }) => (
         <>
           <header className="sea-tools">
