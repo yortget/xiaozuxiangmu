@@ -1,7 +1,7 @@
-
 import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useFxEnabled } from '../Fx.jsx'
+import { SceneFlip } from '../SceneMarks.jsx'
 import BorderGlow from '../reactbits/BorderGlow.jsx'
 import DecryptedText from '../reactbits/DecryptedText.jsx'
 
@@ -66,9 +66,12 @@ export default function ChatMessage({ message, onRetry }) {
       )}
       {Boolean(sources?.length) && !isStreaming && !error && (
         <div className="answer-sources">
-          <button className="button" type="button" aria-expanded={open} aria-controls={citationId} onClick={() => setOpen(value => !value)}>
-            参考了 {sources.length} 篇文献 <span aria-hidden="true">{open ? '↑' : '↓'}</span>
-          </button>
+          <div className="citation-controls">
+            <SceneFlip turned={open} front="引文" back="来源" width={58} height={34} />
+            <button className="button" type="button" aria-expanded={open} aria-controls={citationId} onClick={() => setOpen(value => !value)}>
+              参考了 {sources.length} 篇文献 <span aria-hidden="true">{open ? '↑' : '↓'}</span>
+            </button>
+          </div>
           <ul id={citationId} className="citation-list" hidden={!open}>
             {sources.map(({ doc }) => <li key={doc.id}><Citation doc={doc} /></li>)}
           </ul>

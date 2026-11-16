@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { totalDocs } from '../lib/docs.js'
@@ -8,8 +7,10 @@ import LibraryFooter from '../components/library/LibraryFooter.jsx'
 import ChatMessage from '../components/ask/ChatMessage.jsx'
 import ChatInput from '../components/ask/ChatInput.jsx'
 import SettingsDialog from '../components/ask/SettingsDialog.jsx'
+import RotatingText from '../components/reactbits/RotatingText.jsx'
 import BubbleMenu from '../components/reactbits/BubbleMenu.jsx'
 import IconGlyph from '../components/library/IconGlyph.jsx'
+import { motionEase, motionHover } from '../lib/motion.js'
 import '../styles/defense-ask.css'
 
 const SUGGESTED_QUESTIONS = [
@@ -21,13 +22,38 @@ const SUGGESTED_QUESTIONS = [
   'AEO认证对矿业供应链有什么帮助？',
 ]
 
+const states = ['可以提问', '检索文献', '生成回答', '回答完成', '回答中断']
+
+function RequestState({ index }) {
+  const visualRef = useRef(null)
+  const fx = useFxEnabled()
+  useEffect(() => { visualRef.current?.jumpTo(index) }, [index, fx])
+  return (
+    <div className="request-state" role="status">
+      <i aria-hidden="true" />
+      {fx ? (
+        <>
+          <span className="sr-only">{states[index]}</span>
+          <span className="request-state-visual" aria-hidden="true">
+            <RotatingText ref={visualRef} texts={states} auto={false} loop={false} blur={0} splitBy="words"
+              animatePresenceMode="sync" transition={{ type: 'tween', duration: motionHover / 1000, ease: motionEase }} />
+          </span>
+        </>
+      ) : states[index]}
+    </div>
+  )
+}
+
 export default function Ask() {
   const scrollRef = useRef(null)
   const followRef = useRef(true)
   const [showSettings, setShowSettings] = useState(false)
+  const [sequence, setSequence] = useState(0)
   const fx = useFxEnabled()
   const { messages, isLoading, apiKeyConfigured, sendMessage, clearChat, retryLast, refreshApiKey } = useChat()
-  const lastContent = messages.at(-1)?.content
+  const last = messages.at(-1)
+  const lastContent = last?.content
+  const stage = !last ? 0 : last.error ? 4 : last.isStreaming ? (lastContent ? 2 : 1) : 3
 
   useEffect(() => {
     const element = scrollRef.current
@@ -35,7 +61,9 @@ export default function Ask() {
   }, [messages.length, lastContent])
 
   function send(text) {
+    if (isLoading || !text.trim()) return
     followRef.current = true
+    setSequence(value => value + 1)
     sendMessage(text)
   }
 
@@ -50,16 +78,21 @@ export default function Ask() {
           </div>
           <div className="ask-actions">
             <button className="button" type="button" onClick={() => setShowSettings(true)}><IconGlyph name="settings" /> API 设置</button>
-            {messages.length > 0 && <button className="button" type="button" onClick={clearChat}>清空对话</button>}
+            {messages.length > 0 && <button className="button" type="button" onClick={() => { clearChat(); setSequence(0) }}>清空对话</button>}
           </div>
         </header>
         <section className="ask-console surface" aria-label="合规问答工作区">
+          <header className="ask-console-header stage-dark">
+            <h2>文献问答</h2>
+            {apiKeyConfigured ? <RequestState index={stage} /> : <span className="request-state">等候 API 配置</span>}
+          </header>
+          {sequence > 0 && <div className="ask-submit-beam scene-art" key={sequence} aria-hidden="true"><span /></div>}
           {messages.length > 0 ? (
             <div className="chat-transcript" ref={scrollRef} onScroll={event => {
               const el = event.currentTarget
               followRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 56
             }}>
-              {messages.map(message => <ChatMessage message={message} key={message.id} onRetry={retryLast} />)}
+              {messages.map(message => <ChatMessage message={message} key={message.id} onRetry={() => { setSequence(value => value + 1); retryLast() }} />)}
             </div>
           ) : (
             <div className="ask-welcome">
