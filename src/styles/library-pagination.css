@@ -22,10 +22,7 @@
   cursor: pointer;
   font-size: 14px;
   font-weight: 700;
-  transition:
-    background 0.3s var(--ease-premium),
-    color 0.3s var(--ease-premium),
-    transform 0.3s var(--ease-premium);
+  transition: transform 0.3s var(--ease-premium);
 }
 
 .pagination button:hover:not(:disabled),

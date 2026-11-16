@@ -33,7 +33,7 @@
 | [ShinyText](https://www.reactbits.dev/text-animations/shiny-text) | JS-CSS | React | 关于当前步骤 | 基线组件，短时扫光与暖铜文本 | `bbfad744e11b` |
 | [Stack](https://www.reactbits.dev/components/stack) | JS-CSS | motion | 首页语料选读 | 三篇真实文献的可操作卡叠 | `5371e3eac061` |
 | [TiltedCard](https://www.reactbits.dev/components/tilted-card) | JS-CSS | React | 文献详情、选词标牌 | 控制翻面与局部透视，装饰与可读内容分层 | `748a7ebb6d16` |
-| [FlipCard](https://www.reactbits.dev/components/flip-card) | JS-CSS | motion | 分析、问答、关于 | 由模式、引文展开和步骤驱动的受控翻面 | `670cb3b3933c` |
+| [FlipCard](https://www.reactbits.dev/micro/flip-card) | JS-CSS | motion | 分析、问答、关于 | 由模式、引文展开和步骤驱动的受控翻面 | `670cb3b3933c` |
 | [PixelTransition](https://www.reactbits.dev/animations/pixel-transition) | JS-CSS | React | 分析、关键词、关于 | 一次性的结果标记，DPR 受限 | `b66d1464a734` |
 | [RotatingText](https://www.reactbits.dev/text-animations/rotating-text) | JS-CSS | motion | 问答 | 用请求状态驱动整词切换 | `3434afdd5ed6` |
 | [Magnet](https://www.reactbits.dev/animations/magnet) | JS-CSS | React | 首页查阅入口 | 精细指针邻近时小幅变换 | `d63fcb2926f6` |

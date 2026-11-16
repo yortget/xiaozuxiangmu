@@ -1,4 +1,4 @@
-import { Suspense, lazy, useLayoutEffect, useRef } from 'react'
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import SidebarNav from './components/gonggongzujian/SidebarNav.jsx'
 import RouteFallback from './components/RouteFallback.jsx'
@@ -30,7 +30,6 @@ function useScrollRestoration() {
 function RouteView({ page: Page }) {
   const { key, pathname, hash } = useLocation()
   const navigationType = useNavigationType()
-  const { mode } = useFxSettings()
   const lastPath = useRef(null)
 
   useLayoutEffect(() => {
@@ -62,14 +61,24 @@ function RouteView({ page: Page }) {
     return () => window.removeEventListener('scroll', remember)
   }, [key, pathname, hash, navigationType])
 
+  return <RouteScene key={pathname} home={pathname === '/'}><Page /></RouteScene>
+}
+
+function RouteScene({ home, children }) {
+  const { mode } = useFxSettings()
+  const [entryMode, setEntryMode] = useState(mode)
+  const playMode = entryMode === mode ? mode : 'off'
+
+  useEffect(() => {
+    if (entryMode && entryMode !== mode) setEntryMode(null)
+  }, [entryMode, mode])
+
   return (
-    <div className="route-scene" key={pathname}>
-      {mode === 'full' && pathname !== '/' && (
+    <div className="route-scene">
+      {playMode === 'full' && !home && (
         <div className="route-sweep" aria-hidden="true"><span /><span /></div>
       )}
-      <div className={mode === 'reduced' ? 'route-content route-content-reduced' : 'route-content'}>
-        <Page />
-      </div>
+      <div className={playMode === 'reduced' ? 'route-content route-content-reduced' : 'route-content'}>{children}</div>
     </div>
   )
 }

@@ -14,7 +14,7 @@
 .library-sidebar h2 {
   margin: 0 0 22px;
   color: #2c2416;
-  font-family: "Noto Serif SC", serif;
+  font-family: var(--font-title);
   font-size: 28px;
   font-weight: 700;
   line-height: 1.14;
@@ -41,11 +41,7 @@
   color: #5a4e38;
   cursor: pointer;
   text-align: left;
-  transition:
-    color 0.3s var(--ease-premium),
-    border-color 0.3s var(--ease-premium),
-    background 0.3s var(--ease-premium),
-    transform 0.3s var(--ease-premium);
+  transition: transform 0.3s var(--ease-premium);
 }
 
 .library-sidebar .category-button span {
@@ -65,9 +61,7 @@
   font-size: 17px;
   opacity: 0;
   transform: translateX(-4px);
-  transition:
-    opacity 0.3s var(--ease-premium),
-    transform 0.3s var(--ease-premium);
+  transition: opacity 0.3s var(--ease-premium), transform 0.3s var(--ease-premium);
 }
 
 .library-sidebar .category-button:hover,
@@ -163,7 +157,7 @@
     max-width: 100%;
     overflow-x: auto;
     padding-bottom: 6px;
-    scroll-snap-type: x proximity;
+
     scrollbar-width: none;
   }
   .library-sidebar .category-list::-webkit-scrollbar {
@@ -172,7 +166,7 @@
   .library-sidebar .category-button {
     width: auto;
     min-width: max-content;
-    scroll-snap-align: start;
+
   }
   .library-sidebar .category-button:hover,
   .library-sidebar .category-button.is-active {

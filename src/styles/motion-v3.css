@@ -63,13 +63,15 @@ html:not([data-motion="full"]) :is(.button, .site-nav-link, .motion-switch):is(:
 .archive-mark-face.is-open { color: #ffe4c2; background-color: #684632; border-color: #af825c; }
 .detail-panel { position: relative; isolation: isolate; overflow: clip; }
 .detail-cover { position: absolute; top: 12px; right: 12px; perspective: 640px; opacity: .9; }
-.detail-panel:has(.detail-cover) { padding-inline-end: 152px; }
+.document-card .detail-panel:has(> .detail-cover) { padding-inline-end: 152px; }
 html[data-motion="full"] .detail-cover { animation: cover-slide var(--motion-route) var(--ease-scene) both; }
 @keyframes cover-slide {
   from { transform: translateX(132px) rotateY(-28deg); opacity: .2; }
   to { transform: translateX(0) rotateY(0); opacity: .9; }
 }
 @media (max-width: 640px) {
-  .detail-panel:has(.detail-cover) { padding-inline-end: 12px; }
+  .document-card .detail-panel:has(> .detail-cover) { padding-inline-end: 12px; }
   .detail-cover { display: none; }
 }
+
+html:not([data-motion="full"]) :is(.document-card, .category-button, .pagination button, .document-card .keyword-area button, .word-cloud-tag):is(:hover, :active) { transform: none; }

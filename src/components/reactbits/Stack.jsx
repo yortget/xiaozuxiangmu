@@ -104,6 +104,7 @@ export default function Stack({
   const valuesRef = useRef(new Map());
   const elementsRef = useRef(new Map());
   const flyingRef = useRef(new Map());
+  const flightTasksRef = useRef(new Set());
   const dragRef = useRef(null);
   const aliveRef = useRef(true);
   const mountedRef = useRef(false);
@@ -293,9 +294,16 @@ export default function Stack({
       }
       return true;
     };
+    let frame = 0;
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(fallback);
+      flightTasksRef.current.delete(stop);
+    };
+    flightTasksRef.current.add(stop);
     const watch = () => {
       if (!aliveRef.current || (flight.turned && landed)) {
-        clearTimeout(fallback);
+        stop();
         return;
       }
       const x = values.x.get();
@@ -303,9 +311,9 @@ export default function Stack({
       const outward = values.x.getVelocity() * dx + values.y.getVelocity() * dy;
       if (!flight.turned && (Math.hypot(out[0] - x, out[1] - y) <= span * 0.06 || outward < 0)) turn();
       if (!landed && (clearOfPile() || (flight.turned && outward < 0))) land();
-      requestAnimationFrame(watch);
+      frame = requestAnimationFrame(watch);
     };
-    requestAnimationFrame(watch);
+    frame = requestAnimationFrame(watch);
   };
 
   const lean = drag => {
@@ -470,9 +478,11 @@ export default function Stack({
   useEffect(() => {
     aliveRef.current = true;
     const values = valuesRef.current;
+    const flightTasks = flightTasksRef.current;
     const listeners = listenersRef.current;
     return () => {
       aliveRef.current = false;
+      flightTasks.forEach(stop => stop());
       if (dragRef.current) clearTimeout(dragRef.current.idle);
       window.removeEventListener('pointermove', listeners.move);
       window.removeEventListener('pointerup', listeners.up);

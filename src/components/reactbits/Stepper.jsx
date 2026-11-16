@@ -288,7 +288,7 @@ export default function Stepper({
       if (!segment) return;
       const spring = ease();
       glider.style.transition = animate
-        ? `transform 560ms ${spring}, width 560ms ${spring}, height 560ms ${spring}, opacity 200ms ease`
+        ? `transform 560ms ${spring}, opacity 200ms ease`
         : 'opacity 200ms ease';
       glider.style.transform = `translate3d(${segment.offsetLeft}px, ${segment.offsetTop}px, 0)`;
       glider.style.width = `${segment.offsetWidth}px`;
@@ -411,7 +411,7 @@ export default function Stepper({
               type="button"
               className="stepper__segment"
               data-status={status}
-              aria-label={typeof title === 'string' ? `第 ${number} 步 · ${title}` : `第 ${number} 步`}
+              aria-label={text ? undefined : typeof title === 'string' ? `第 ${number} 步 · ${title}` : `第 ${number} 步`}
               aria-current={number === current ? 'step' : undefined}
               disabled={!reachable(number)}
               onClick={() => go(number)}

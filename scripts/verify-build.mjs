@@ -30,9 +30,15 @@ const sizes = new Map(readdirSync(assets).filter(name => name.endsWith('.js')).m
 const sum = files => files.reduce((total, file) => total + sizes.get(file), 0)
 const index = Object.keys(manifest).find(key => manifest[key].isEntry)
 const firstViewport = staticJavaScript([index])
-const home = sum(firstViewport)
-const deferred = /(?:Globe3D|Topography|HomeDeck|CorpusCount)/
+const counter = 'src/components/home/CorpusCount.jsx'
+const globe = 'src/components/map/Globe3D.jsx'
+const map2d = 'src/pages/Map.jsx'
+const home = sum(staticJavaScript([index, counter]))
+const deferred = /(?:Globe3D|Topography|Stack|CorpusCount)/
 if (firstViewport.some(file => deferred.test(file))) throw new Error('A deferred scene is in the home entry graph')
+if (!manifest[globe]?.isDynamicEntry || staticJavaScript([index, map2d]).includes(manifest[globe].file)) {
+  throw new Error('3D must be a separate entry loaded by the map mode switch')
+}
 const routeNames = ['Library', 'Keywords', 'Analysis', 'Map', 'Ask', 'About']
 const routes = routeNames.map(name => ({
   route: '/' + name.toLowerCase(),
@@ -41,7 +47,9 @@ const routes = routeNames.map(name => ({
 
 const biggest = [...sizes].sort((left, right) => right[1] - left[1])
 const world = readdirSync(assets).find(name => /^world-.+\.json$/.test(name))
-console.log('Home first viewport JS entry graph:', home, 'bytes gzip')
+console.log('Home static entry:', sum(firstViewport), 'bytes gzip')
+console.log('Home with the viewport counter:', home, 'bytes gzip')
+console.log('On-demand 3D module:', gzipBytes(manifest[globe].file), 'bytes gzip')
 console.log('Largest chunk:', biggest[0][0], biggest[0][1], 'bytes gzip')
 console.table(routes)
 console.log('World GeoJSON:', gzipBytes('assets/' + world), 'bytes gzip')
