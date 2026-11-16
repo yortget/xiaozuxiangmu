@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import IconGlyph from './IconGlyph.jsx'
 import '../../styles/library-sidebar.css'
 
@@ -13,6 +14,7 @@ export default function LibrarySidebar({ className = '', categories, activeCateg
                 key={category.key}
                 type="button"
                 className={`category-button${category.key === activeCategory ? ' is-active' : ''}`}
+                aria-pressed={category.key === activeCategory}
                 onClick={() => onSelectCategory(category.key)}
               >
                 <span>{category.label}</span>
@@ -25,15 +27,15 @@ export default function LibrarySidebar({ className = '', categories, activeCateg
 
         <section className="insight-card">
           <div className="insight-copy">
-            <h3>合规动态看板</h3>
+            <h3>语料概览</h3>
             <p>
               {insight.total} 条公开文本，覆盖 {insight.sourceTypes} 类资料来源；高风险样本{' '}
               {insight.highRisk} 条。
             </p>
-            <a href="#keyword-analysis">
+            <Link to="/keywords">
               了解更多
               <IconGlyph name="arrow-right" />
-            </a>
+            </Link>
           </div>
           <div className="insight-visual" aria-hidden="true">
             <IconGlyph name="analytics" />

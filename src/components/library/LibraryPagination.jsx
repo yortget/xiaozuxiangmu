@@ -7,11 +7,11 @@ export default function LibraryPagination({ className = '', currentPage, totalPa
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1)
 
   return (
-    <nav className={`pagination ${className}`.trim()} aria-label="Document pagination">
+    <nav className={`pagination ${className}`.trim()} aria-label="文献分页">
       <button
         type="button"
         disabled={currentPage === 1}
-        aria-label="Previous page"
+        aria-label="上一页"
         onClick={() => onChange(currentPage - 1)}
       >
         <IconGlyph name="chevron-left" />
@@ -20,6 +20,7 @@ export default function LibraryPagination({ className = '', currentPage, totalPa
         <button
           key={page}
           type="button"
+          aria-current={page === currentPage ? 'page' : undefined}
           className={page === currentPage ? 'is-active' : ''}
           onClick={() => onChange(page)}
         >
@@ -29,7 +30,7 @@ export default function LibraryPagination({ className = '', currentPage, totalPa
       <button
         type="button"
         disabled={currentPage === totalPages}
-        aria-label="Next page"
+        aria-label="下一页"
         onClick={() => onChange(currentPage + 1)}
       >
         <IconGlyph name="chevron-right" />

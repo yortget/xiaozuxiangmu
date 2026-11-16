@@ -1,177 +1,148 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+
+import { useEffect, useMemo, useState } from 'react'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import { docs, getCategory, libraryCategories, libraryInsight } from '../lib/docs.js'
-import { useRevealClass } from '../hooks/useReveal.js'
-import SubpageBgVideo from '../components/gonggongzujian/SubpageBgVideo.jsx'
+import { Fx, useFxEnabled } from '../components/Fx.jsx'
 import LibrarySidebar from '../components/library/LibrarySidebar.jsx'
-import LibraryToolbar from '../components/library/LibraryToolbar.jsx'
-import LibraryCard from '../components/library/LibraryCard.jsx'
+import DocumentList from '../components/library/DocumentList.jsx'
 import LibraryPagination from '../components/library/LibraryPagination.jsx'
 import LibraryFooter from '../components/library/LibraryFooter.jsx'
-import '../styles/library-page.css'
+import GlideSelect from '../components/reactbits/GlideSelect.jsx'
+import ElasticSlider from '../components/reactbits/ElasticSlider.jsx'
+import PixelCard from '../components/reactbits/PixelCard.jsx'
+import '../styles/defense-library.css'
 
 const PAGE_SIZE = 3
-const BG_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260325_094440_a3592600-bd1e-49e5-9bce-a73662061d83.mp4'
+const SORT = [{ value: 'desc', label: '最新发布' }, { value: 'asc', label: '最早发布' }]
+const RISK = { 低: 0, 中: 1, 高: 2 }
+const RISK_LABELS = ['全部', '中及高', '仅高']
+const formatRisk = value => RISK_LABELS[value]
 
 export default function Library() {
-  const [searchParams] = useSearchParams()
-  const querySearch = searchParams.get('search') || ''
-
-  const [search, setSearch] = useState(querySearch)
-  const [activeCategory, setActiveCategory] = useState('all')
-  const [sortOrder, setSortOrder] = useState('desc')
-  const [currentPage, setCurrentPage] = useState(1)
+  const { key } = useLocation()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const initialQuery = searchParams.get('search') || ''
+  const [search, setSearch] = useState(initialQuery)
+  const [category, setCategory] = useState('all')
+  const [sort, setSort] = useState('desc')
+  const [risk, setRisk] = useState(0)
+  const [page, setPage] = useState(1)
   const [expandedId, setExpandedId] = useState(null)
-  const rootRef = useRef(null)
+  const fx = useFxEnabled()
 
-  // 侧边栏搜索框跳转时同步 URL 查询参数
-  useEffect(() => {
-    setSearch(querySearch)
-    setCurrentPage(1)
+  function clearPageAndDetail() {
+    setPage(1)
     setExpandedId(null)
-  }, [querySearch])
+  }
 
-  const activeCategoryConfig = getCategory(activeCategory)
+  useEffect(() => {
+    setSearch(initialQuery)
+    clearPageAndDetail()
+  }, [initialQuery, key])
 
-  const filteredDocs = useMemo(() => {
-    const query = search.trim().toLowerCase()
+  const selectedCategory = getCategory(category)
+  const filtered = useMemo(() => {
+    const term = search.trim().toLowerCase()
     return docs
-      .filter((doc) => activeCategoryConfig.match(doc))
-      .filter((doc) => !query || doc.searchableText.includes(query))
+      .filter(selectedCategory.match)
+      .filter(doc => !risk || RISK[doc.riskLevel] >= risk)
+      .filter(doc => !term || doc.searchableText.includes(term))
       .sort((left, right) => {
-        const leftTime = new Date(left.publishDate).getTime()
-        const rightTime = new Date(right.publishDate).getTime()
-        return sortOrder === 'desc' ? rightTime - leftTime : leftTime - rightTime
+        const difference = new Date(left.publishDate).getTime() - new Date(right.publishDate).getTime()
+        return sort === 'asc' ? difference : -difference
       })
-  }, [search, activeCategoryConfig, sortOrder])
-
-  const totalPages = Math.max(1, Math.ceil(filteredDocs.length / PAGE_SIZE))
-
-  const pagedDocs = useMemo(() => {
-    const start = (currentPage - 1) * PAGE_SIZE
-    return filteredDocs.slice(start, start + PAGE_SIZE)
-  }, [filteredDocs, currentPage])
-
-  const listMotionKey = [activeCategory, sortOrder, currentPage, search.trim()].join('|')
-
-  useEffect(() => {
-    if (currentPage > totalPages) setCurrentPage(totalPages)
-  }, [currentPage, totalPages])
-
-  useRevealClass(rootRef, '.library-page .library-motion', {
-    threshold: 0.12,
-    rootMargin: '80px 0px 80px 0px',
-    deps: [listMotionKey, pagedDocs.length],
-  })
-
-  function selectCategory(categoryKey) {
-    setActiveCategory(categoryKey)
-    setCurrentPage(1)
-    setExpandedId(null)
-  }
-
-  function toggleSort() {
-    setSortOrder((value) => (value === 'desc' ? 'asc' : 'desc'))
-    setCurrentPage(1)
-    setExpandedId(null)
-  }
+  }, [search, selectedCategory, risk, sort])
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+  const currentPage = Math.min(page, totalPages)
+  const results = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
 
   function resetFilters() {
-    setActiveCategory('all')
     setSearch('')
-    setCurrentPage(1)
-    setExpandedId(null)
+    setCategory('all')
+    setRisk(0)
+    setSort('desc')
+    clearPageAndDetail()
+    if (searchParams.has('search')) {
+      const next = new URLSearchParams(searchParams)
+      next.delete('search')
+      setSearchParams(next, { replace: true })
+    }
   }
 
-  function handleSearchInput(event) {
-    setSearch(event.target.value)
-    setCurrentPage(1)
+  function changePage(next) {
+    setPage(Math.min(Math.max(next, 1), totalPages))
     setExpandedId(null)
-  }
-
-  function setPage(page) {
-    setCurrentPage(Math.min(Math.max(page, 1), totalPages))
-    setExpandedId(null)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  function toggleDetail(id) {
-    setExpandedId((value) => (value === id ? null : id))
+    document.getElementById('library-results')?.scrollIntoView({ block: 'start' })
   }
 
   return (
-    <div className="library-page" ref={rootRef}>
-      <SubpageBgVideo src={BG_VIDEO} />
+    <>
+      <div className="page-container page-flow defense-library">
+        <header className="page-heading">
+          <p className="page-overline">公开文献检索</p>
+          <h1>合规文献资料库</h1>
+          <p>检索公开政策、国际规则与企业披露，展开查看节选、合规分析与原文出处。</p>
+        </header>
 
-      <section className="library-shell">
-        <LibrarySidebar
-          className="library-motion reveal-sidebar"
-          categories={libraryCategories}
-          activeCategory={activeCategory}
-          insight={libraryInsight}
-          onSelectCategory={selectCategory}
-        />
-
-        <section className="library-content library-motion reveal-content" aria-label="合规文献列表">
-          <LibraryToolbar
-            className="library-motion reveal-toolbar"
-            total={docs.length}
-            filteredTotal={filteredDocs.length}
-            activeLabel={activeCategoryConfig.label}
-            sortOrder={sortOrder}
-            onReset={resetFilters}
-            onToggleSort={toggleSort}
-          />
-
-          <label className="mobile-search library-motion reveal-mobile-search">
+        <section className="library-controls surface" aria-label="筛选与排序">
+          <label className="library-filter-search">
             <span>搜索合规文本</span>
-            <input
-              type="search"
-              placeholder="搜索标题、关键词、地区或风险..."
-              value={search}
-              onChange={handleSearchInput}
-            />
+            <input className="control-input" type="search" value={search} placeholder="标题、关键词、地区或风险"
+              onChange={event => { setSearch(event.target.value); clearPageAndDetail() }} />
           </label>
-
-          {pagedDocs.length ? (
-            <div className="document-list" key={`list-${listMotionKey}`}>
-              {pagedDocs.map((doc, index) => (
-                <div
-                  key={doc.id}
-                  className="document-motion-item library-motion reveal-document"
-                  style={{ '--library-delay': `${Math.min(index * 92, 260)}ms` }}
-                >
-                  <LibraryCard
-                    doc={doc}
-                    expanded={expandedId === doc.id}
-                    onToggleDetail={toggleDetail}
-                  />
-                </div>
-              ))}
-            </div>
-          ) : (
-            <section className="empty-state library-motion reveal-document" key={`empty-${listMotionKey}`}>
-              <h2>没有找到匹配文本</h2>
-              <p>可以换一个关键词，或者点击 Filter 回到全部资料。</p>
-              <button type="button" onClick={resetFilters}>
-                查看全部资料
-              </button>
-            </section>
-          )}
-
-          <LibraryPagination
-            className="library-motion reveal-pagination"
-            currentPage={currentPage}
-            totalPages={totalPages}
-            onChange={setPage}
-          />
+          <div className="library-filter-sort">
+            <span>发布日期</span>
+            <GlideSelect ariaLabel="按发布日期排序" value={sort} options={SORT} onChange={value => { setSort(value); clearPageAndDetail() }}
+              size="lg" radius={7} showTags={false} placement="bottom" menuWidth={145}
+              popDuration={fx ? 180 : 0} glideDuration={fx ? 180 : 0}
+              surfaceColor="#fefcf8" highlightColor="#eee1c9" textColor="#2c2416" accentColor="#745416" />
+          </div>
+          <div className="library-risk-control">
+            <span>最低风险等级</span>
+            <ElasticSlider
+              value={risk} startingValue={0} maxValue={2} stepSize={1} isStepped
+              onChange={value => { setRisk(value); clearPageAndDetail() }}
+              ariaLabel="最低风险等级" formatValue={formatRisk}
+              growOnHover={fx} thickness={6} activeThickness={6} maxStretch={fx ? 9 : 0} bounce={0}
+              leftIcon={null} rightIcon={null} thumb ticks valuePosition="top" intro={false}
+              thumbColor="#fefcf8" rangeColor="#8b6914" trackColor="#d8c9b2" contentColor="#605343"
+            />
+          </div>
+          <button type="button" className="button" onClick={resetFilters}>重置筛选</button>
         </section>
-      </section>
 
-      <span id="classification" className="anchor-target" />
-      <span id="keyword-analysis" className="anchor-target" />
+        <div className="defense-library-grid">
+          <div id="classification">
+            <LibrarySidebar categories={libraryCategories} activeCategory={category} insight={libraryInsight}
+              onSelectCategory={value => { setCategory(value); clearPageAndDetail() }} />
+          </div>
+          <section className="library-results" id="library-results" aria-label="合规文献列表">
+            <p className="results-note" role="status">{selectedCategory.label} · 找到 <strong>{filtered.length}</strong> 篇，共 {docs.length} 篇</p>
+            {results.length ? (
+              <DocumentList
+                key={results.map(doc => doc.id).join(',')} docs={results} expandedId={expandedId}
+                onToggleDetail={id => setExpandedId(current => current === id ? null : id)} glare
+              />
+            ) : (
+              <Fx desktopOnly className="library-empty">
+                {({ active }) => (
+                  <PixelCard enabled={active} variant="default" theme="light" colors="#bd914a,#ded0ad,#a4864b"
+                    opacity={0.4} gap={9} glow={0} clickPulse={false} noFocus intro={false} radius={14}>
+                    <div className="empty-results-content">
+                      <h2>没有找到匹配文本</h2>
+                      <p>换一个关键词，或清除分类和风险筛选。</p>
+                      <button type="button" className="button" onClick={resetFilters}>查看全部资料</button>
+                    </div>
+                  </PixelCard>
+                )}
+              </Fx>
+            )}
+            <LibraryPagination currentPage={currentPage} totalPages={totalPages} onChange={changePage} />
+          </section>
+        </div>
+        <span className="anchor-target" id="keyword-analysis" />
+      </div>
       <LibraryFooter />
-    </div>
+    </>
   )
 }

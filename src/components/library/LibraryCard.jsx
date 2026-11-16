@@ -1,7 +1,9 @@
+import { useId } from 'react'
 import IconGlyph from './IconGlyph.jsx'
 import '../../styles/library-card.css'
 
 export default function LibraryCard({ doc, expanded = false, onToggleDetail }) {
+  const detailId = useId()
   return (
     <article className={`document-card tone-${doc.tone}${expanded ? ' is-expanded' : ''}`}>
       <div className="card-main">
@@ -28,7 +30,7 @@ export default function LibraryCard({ doc, expanded = false, onToggleDetail }) {
             <p>核心高频词</p>
             <strong>{doc.keywordPreview}</strong>
           </div>
-          <button type="button" onClick={() => onToggleDetail(doc.id)}>
+          <button type="button" aria-expanded={expanded} aria-controls={expanded ? detailId : undefined} onClick={() => onToggleDetail(doc.id)}>
             {expanded ? '收起详情' : '查看详情'}
             <IconGlyph name="external" />
           </button>
@@ -36,7 +38,7 @@ export default function LibraryCard({ doc, expanded = false, onToggleDetail }) {
       </div>
 
       {expanded ? (
-        <div className="detail-panel">
+        <div className="detail-panel" id={detailId}>
           <div>
             <span>文本节选</span>
             <p>{doc.excerpt}</p>

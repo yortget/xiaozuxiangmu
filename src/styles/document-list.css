@@ -1,0 +1,14 @@
+
+.document-stream { width: 100%; color: var(--color-text); }
+.document-stream .animated-list__viewport { overflow: visible; outline: none; }
+.document-stream .animated-list__track { min-width: 0; }
+.document-stream .animated-list__item { display: block; min-width: 0; padding: 0; background: transparent; color: inherit; border: none; }
+.document-stream .animated-list__rim, .document-stream .animated-list__indicator { display: none; }
+.document-card { min-width: 0; overflow-wrap: anywhere; }
+.document-card .detail-panel { animation: none; }
+.document-card .keyword-area button { min-height: 44px; }
+.document-card .risk-高 { color: var(--color-risk-ink); }
+.document-card .risk-中 { color: var(--color-gold-ink); }
+.document-card .risk-低 { color: var(--color-jade); }
+.document-card .document-body h2 { font-size: clamp(1.06rem, 2vw, 1.24rem); }
+.document-card .summary { color: var(--color-muted); }

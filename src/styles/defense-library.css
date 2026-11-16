@@ -1,0 +1,51 @@
+
+.library-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) auto minmax(130px, .9fr) auto;
+  gap: 16px;
+  align-items: end;
+  padding: 16px;
+  margin-bottom: 23px;
+  position: relative;
+  z-index: 2;
+}
+.library-controls :is(.library-filter-search, .library-filter-sort, .library-risk-control) > span { display: block; margin-bottom: 4px; color: var(--color-muted); font-size: .84rem; font-weight: 650; }
+.library-filter-search, .library-filter-sort, .library-risk-control { min-width: 0; }
+.library-risk-control { align-self: stretch; display: grid; align-content: end; }
+.library-risk-control .elastic-slider { min-width: 0; width: 100%; }
+.library-controls .glide-select__trigger { min-width: 116px; }
+.library-controls .button { white-space: nowrap; }
+.defense-library-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 222px) minmax(0, 1fr);
+  gap: clamp(16px, 2.1vw, 29px);
+  align-items: start;
+}
+.defense-library-grid .library-sidebar { width: auto; min-width: 0; }
+.defense-library-grid .sidebar-sticky { position: static; }
+.defense-library-grid .insight-card { background: var(--color-gold-soft); color: var(--color-text); }
+.defense-library-grid .insight-card a { color: var(--color-gold-ink); }
+.library-results { min-width: 0; }
+.results-note { margin: 0 0 14px; color: var(--color-muted); font-size: .92rem; }
+.empty-results-content { padding: 36px 19px; text-align: center; }
+.empty-results-content h2 { margin-bottom: 8px; font-size: 1.55rem; }
+.empty-results-content p { color: var(--color-muted); }
+.library-empty .pixel-card { min-height: 220px; background: var(--color-surface); border: 1px solid var(--color-line); color: var(--color-text); }
+.library-results .pagination { flex-wrap: wrap; }
+@media (max-width: 1120px) {
+  .library-controls { grid-template-columns: minmax(0, 1.3fr) auto; }
+}
+@media (max-width: 720px) {
+  .defense-library-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .defense-library-grid .category-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .defense-library-grid .category-button { min-height: 36px; width: auto; padding: 4px 7px; gap: 5px; font-size: .8rem; }
+  .defense-library-grid .category-button svg { display: none; }
+  .defense-library-grid .category-panel { padding: 12px; }
+  .defense-library-grid .insight-card { display: none; }
+}
+@media (max-width: 400px) {
+  .library-controls { gap: 10px; padding: 12px; }
+  .library-filter-search { grid-column: 1 / -1; }
+  .library-risk-control { grid-column: 1; grid-row: 3; }
+  .library-controls .glide-select__trigger { min-width: 102px; }
+}
