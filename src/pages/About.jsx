@@ -1,34 +1,24 @@
-import { useRef } from 'react'
-import { useRevealClass } from '../hooks/useReveal.js'
-import SubpageBgVideo from '../components/gonggongzujian/SubpageBgVideo.jsx'
+
 import LibraryFooter from '../components/library/LibraryFooter.jsx'
-import AboutHero from '../components/about/AboutHero.jsx'
 import AboutStandard from '../components/about/AboutStandard.jsx'
 import AboutDimensions from '../components/about/AboutDimensions.jsx'
 import AboutStack from '../components/about/AboutStack.jsx'
-import '../styles/about-page.css'
-
-const BG_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260422_112520_ee819691-f2e8-4c54-bb77-3fb72c84eaa5.mp4'
+import '../styles/defense-about.css'
 
 export default function About() {
-  const rootRef = useRef(null)
-
-  useRevealClass(rootRef, '.about-page .about-motion', {
-    threshold: 0.08,
-    rootMargin: '100px 0px 100px 0px',
-  })
-
   return (
-    <div className="about-page" ref={rootRef}>
-      <SubpageBgVideo src={BG_VIDEO} />
-      <div className="about-shell">
-        <AboutHero className="about-motion reveal-hero" />
-        <AboutStandard className="about-motion reveal-standard" />
-        <AboutDimensions className="about-motion reveal-dimensions" />
-        <AboutStack className="about-motion reveal-stack" />
+    <>
+      <div className="page-container page-flow defense-about">
+        <header className="page-heading">
+          <p className="page-overline">课程研究项目</p>
+          <h1>关于本平台与学术背景</h1>
+          <p>以三亚紫金矿业跨境业务为模拟场景，将公开政策、行业新闻与企业公告整理为可检索、分析和查证的合规文本语料。</p>
+        </header>
+        <AboutStandard />
+        <AboutDimensions />
+        <AboutStack />
       </div>
       <LibraryFooter />
-    </div>
+    </>
   )
 }
