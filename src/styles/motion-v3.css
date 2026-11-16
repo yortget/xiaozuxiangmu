@@ -38,3 +38,15 @@ html[data-motion-suspended] *, html[data-motion-suspended] *::before, html[data-
 }
 .site-nav-link:active, .motion-switch:active { transform: scale(.97); transition-duration: var(--motion-press); transition-timing-function: var(--ease-press); }
 html:not([data-motion="full"]) :is(.button, .site-nav-link, .motion-switch):is(:hover, :active) { transform: none; }
+
+.scene-flip { flex: none; display: grid; place-items: stretch; }
+.scene-flip-face {
+  display: grid; place-items: center; height: 100%; width: 100%; min-height: 26px;
+  border: 1px solid #527c74; background: linear-gradient(148deg, #2b4846, #182a2c); color: #c6ebdf;
+  border-radius: 6px; font: 700 .77rem/1.1 var(--font-body); letter-spacing: .06em;
+}
+.scene-flip-face.is-reverse { background: linear-gradient(145deg, #513422, #35271f); border-color: #976747; color: #ffdbad; }
+.scene-pixel { --stamp-side: 29px; width: var(--stamp-side); height: var(--stamp-side); flex: none; }
+.scene-pixel .pixelated-image-card { border-radius: 5px; height: 100%; }
+.scene-pixel-fill { display: grid; place-items: center; width: 100%; height: 100%; background: #315d54; color: #e7f5ed; border-radius: 5px; font: 750 .96rem/1 var(--font-data); }
+.scene-pixel-fill.is-active { background: #9b613b; color: #fff4e8; }

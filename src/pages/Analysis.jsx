@@ -1,6 +1,6 @@
-
+import { useRef, useState } from 'react'
 import { rawDocs, regionData, totalDocs } from '../lib/docs.js'
-import { useFxEnabled, useFxSettings } from '../components/Fx.jsx'
+import { Fx, useFxEnabled, useFxSettings } from '../components/Fx.jsx'
 import Reveal from '../components/Reveal.jsx'
 import LibraryFooter from '../components/library/LibraryFooter.jsx'
 import AnalysisHero from '../components/analysis/AnalysisHero.jsx'
@@ -8,6 +8,8 @@ import AnalysisCategoryPie from '../components/analysis/AnalysisCategoryPie.jsx'
 import AnalysisStageBar from '../components/analysis/AnalysisStageBar.jsx'
 import AnalysisRiskRadar from '../components/analysis/AnalysisRiskRadar.jsx'
 import AnalysisGauge from '../components/analysis/AnalysisGauge.jsx'
+import { SceneFlip, ScenePixel } from '../components/SceneMarks.jsx'
+import TargetCursor from '../components/reactbits/TargetCursor.jsx'
 import SpotlightCard from '../components/reactbits/SpotlightCard.jsx'
 import '../styles/defense-analysis.css'
 
@@ -28,44 +30,70 @@ const low = rawDocs.filter(doc => doc.riskLevel === '低').length
 const lowPercentage = totalDocs ? Math.round(low * 100 / totalDocs) : 0
 const highMediumPercentage = totalDocs ? Math.round(highMedium * 100 / totalDocs) : 0
 
-function ChartReport({ title, headers, rows, children }) {
+function ChartReport({ title, headers, rows, children, dataMode }) {
   const enabled = useFxEnabled()
   const { desktop } = useFxSettings()
+  const table = (
+    <table aria-label={title}>
+      <thead><tr>{headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead>
+      <tbody>{rows.map(([label, ...values]) => (
+        <tr key={label}><th scope="row">{label}</th>{values.map((value, index) => <td key={headers[index + 1]}>{value}</td>)}</tr>
+      ))}</tbody>
+    </table>
+  )
+
   return (
-    <SpotlightCard enabled={enabled && desktop} className="chart-spotlight" spotlightColor="rgba(217, 181, 100, .32)" borderGlow={0.28} intensity={0.16} ambient={false} flare={false}>
-      {children}
-      <details className="chart-report">
-        <summary>查看{title}数据</summary>
-        <table>
-          <thead><tr>{headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead>
-          <tbody>{rows.map(([label, ...values]) => (
-            <tr key={label}><th scope="row">{label}</th>{values.map((value, index) => <td key={headers[index + 1]}>{value}</td>)}</tr>
-          ))}</tbody>
-        </table>
-      </details>
-    </SpotlightCard>
+    <article className="analysis-chart-frame">
+      <div className="chart-backplate scene-art" aria-hidden="true" />
+      <SpotlightCard enabled={enabled && desktop} className="chart-spotlight" spotlightColor="rgba(224, 166, 111, .32)" borderGlow={0.28} intensity={0.16} ambient={false} flare={false}>
+        <div hidden={dataMode}>{children}</div>
+        {dataMode ? (
+          <div className="chart-report chart-report-table"><h3>{title}</h3>{table}</div>
+        ) : (
+          <details className="chart-report"><summary>查看{title}数据</summary>{table}</details>
+        )}
+      </SpotlightCard>
+    </article>
   )
 }
 
 export default function Analysis() {
+  const [dataMode, setDataMode] = useState(false)
+  const controlsRef = useRef(null)
   return (
     <>
       <div className="page-container page-flow defense-analysis">
         <AnalysisHero totalDocs={totalDocs} highMediumRatio={highMediumPercentage} totalCategories={categories.length} />
         <Reveal className="analysis-reveal">
-          <section className="chart-cabin" aria-labelledby="analysis-cabin-title">
-            <h2 id="analysis-cabin-title">分布与关联</h2>
+          <section className="chart-cabin stage-dark" aria-labelledby="analysis-cabin-title">
+            <header className="analysis-cabin-head">
+              <h2 id="analysis-cabin-title">分布与关联</h2>
+              <div className="analysis-controls" ref={controlsRef}>
+                <SceneFlip turned={dataMode} front="图表" back="数据" width={88} height={42} />
+                <ScenePixel active={dataMode} />
+                <div role="group" aria-label="分析视图" className="analysis-view-options">
+                  <button className="button analysis-mode-target" type="button" aria-pressed={!dataMode} onClick={() => setDataMode(false)}>图表</button>
+                  <button className="button analysis-mode-target" type="button" aria-pressed={dataMode} onClick={() => setDataMode(true)}>数据</button>
+                </div>
+                <Fx desktopOnly className="analysis-cursor scene-art" aria-hidden="true">
+                  {({ active }) => active && (
+                    <TargetCursor container={controlsRef} targetSelector=".analysis-mode-target" hideDefaultCursor={false}
+                      spinDuration={0} showLabel={false} parallaxOn={false} cursorColor="#e9ae78" blendMode="normal" hoverDuration={0.2} />
+                  )}
+                </Fx>
+              </div>
+            </header>
             <div className="analysis-chart-grid">
-              <ChartReport title="合规主题" headers={['主题', '文献']} rows={categories.map(item => [item.name, item.value])}>
+              <ChartReport dataMode={dataMode} title="合规主题" headers={['主题', '文献']} rows={categories.map(item => [item.name, item.value])}>
                 <AnalysisCategoryPie data={categories} />
               </ChartReport>
-              <ChartReport title="业务环节" headers={['业务环节', '文献']} rows={stages.map(item => [item.name, item.value])}>
+              <ChartReport dataMode={dataMode} title="业务环节" headers={['业务环节', '文献']} rows={stages.map(item => [item.name, item.value])}>
                 <AnalysisStageBar data={stages} />
               </ChartReport>
-              <ChartReport title="地域风险" headers={['地区', '高', '中', '低']} rows={radar.map(item => [item.name, item.high, item.medium, item.low])}>
+              <ChartReport dataMode={dataMode} title="地域风险" headers={['地区', '高', '中', '低']} rows={radar.map(item => [item.name, item.high, item.medium, item.low])}>
                 <AnalysisRiskRadar data={radar} />
               </ChartReport>
-              <ChartReport title="低风险率" headers={['风险等级', '文献', '占比']} rows={[[ '低风险', low, lowPercentage + '%' ]]}>
+              <ChartReport dataMode={dataMode} title="低风险率" headers={['风险等级', '文献', '占比']} rows={[[ '低风险', low, lowPercentage + '%' ]]}>
                 <AnalysisGauge value={lowPercentage} />
               </ChartReport>
             </div>

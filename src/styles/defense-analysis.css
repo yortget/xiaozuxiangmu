@@ -1,4 +1,3 @@
-
 .analysis-metrics { margin-bottom: 21px; }
 .analysis-metrics dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 17px; margin: 0; }
 .analysis-metrics dl > div { padding-inline: clamp(10px, 3vw, 29px); min-width: 0; }
@@ -28,4 +27,30 @@
 .chart-report :focus-visible { outline-color: #ecd6a1; }
 @media (max-width: 940px) {
   .analysis-chart-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.analysis-cabin-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 15px; margin-bottom: 17px; }
+.analysis-cabin-head h2 { margin: 0; }
+.analysis-controls { position: relative; display: flex; align-items: center; gap: 9px; }
+.analysis-controls .analysis-cursor { position: absolute; inset: 0; }
+.analysis-view-options { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.analysis-view-options .button { min-height: 40px; padding: 6px 12px; background: #202d31; border-color: #657875; color: #e6eee6; }
+.analysis-view-options .button[aria-pressed="true"] { background: #ecc59b; border-color: #ecc59b; color: #2b221a; }
+.analysis-chart-grid { overflow: clip; padding: 2px 0 7px; }
+.analysis-chart-frame { --chart-throw: -132px; position: relative; isolation: isolate; padding: 0 5px 6px 0; min-width: 0; }
+.analysis-chart-frame:nth-child(even) { --chart-throw: 132px; }
+.chart-backplate { position: absolute; z-index: -1; inset: 5px 0 0 5px; border-radius: var(--radius-card); border: 1px solid #78b5a6; background: #416c65; }
+.analysis-chart-frame:nth-child(even) .chart-backplate { border-color: #b98d68; background: #6a4f3c; }
+html[data-motion="full"] .chart-backplate { animation: chart-skate 660ms var(--ease-scene) both; }
+html[data-motion="full"] .analysis-chart-frame:nth-child(n+3) .chart-backplate { animation-delay: 75ms; }
+@keyframes chart-skate {
+  from { transform: translateX(var(--chart-throw)); opacity: .14; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.chart-report-table { margin-top: 0; min-height: 170px; }
+.chart-report-table h3 { margin: 0 0 6px; }
+@media (max-width: 520px) {
+  .analysis-controls .scene-flip { display: none; }
+  .analysis-chart-frame { --chart-throw: -80px; }
+  .analysis-chart-frame:nth-child(even) { --chart-throw: 80px; }
 }

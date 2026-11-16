@@ -1,7 +1,6 @@
-
 import { useEffect, useRef } from 'react'
 import echarts from '../lib/echarts.js'
-import { easeMotion, motionEnter } from '../lib/motion.js'
+import { canvasDpr, easeMotion, motionEnter } from '../lib/motion.js'
 import { useFxEnabled } from '../components/Fx.jsx'
 
 export function useEchart(option) {
@@ -12,7 +11,7 @@ export function useEchart(option) {
   useEffect(() => {
     const element = containerRef.current
     if (!element) return undefined
-    const chart = echarts.init(element)
+    const chart = echarts.init(element, null, { devicePixelRatio: canvasDpr() })
     chartRef.current = chart
     const observer = new ResizeObserver(() => {
       if (element.clientWidth && element.clientHeight) chart.resize()
