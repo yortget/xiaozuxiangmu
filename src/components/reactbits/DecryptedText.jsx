@@ -41,7 +41,7 @@ const styles = {
 const FADE_FLOOR = 0.16;
 const FADE_PEAK = 0.62;
 const FADE_LEAD = 6;
-const SETTLE = 'color 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
+const SETTLE = 'opacity var(--motion-enter) var(--ease-premium)';
 
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
@@ -455,12 +455,12 @@ export default function DecryptedText({
       if (!revealed) {
         node.animate(flipFrames(58 + Math.random() * 26, 0.3), {
           duration: Math.min(step * 0.92, 240),
-          easing: 'cubic-bezier(0.3, 0.7, 0.4, 1)'
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
         });
       } else if (previous.revealed[index] === false) {
         node.animate(flipFrames(90, 0), {
           duration: Math.min(Math.max(step * 7, 360), 760),
-          easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)'
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
         });
       }
     });

@@ -573,7 +573,7 @@ const PillNav = ({
           { opacity: 0, transform: 'scale(0.6)' },
           { opacity: 1, transform: 'scale(1)' }
         ],
-        { duration: 700, delay, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)', fill: 'backwards' }
+        { duration: 700, delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
       );
     const reveal = element => {
       if (!element) return;
@@ -644,7 +644,7 @@ const PillNav = ({
       }
       const morph = panel.animate([{ clipPath: end }, { clipPath: start }], {
         duration: 380,
-        easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
         fill: 'forwards'
       });
       morph.onfinish = () => setPanelShown(false);
@@ -687,7 +687,7 @@ const PillNav = ({
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     mark.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], {
       duration: 900,
-      easing: 'cubic-bezier(0.65, 0, 0.25, 1)'
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
     });
   };
 

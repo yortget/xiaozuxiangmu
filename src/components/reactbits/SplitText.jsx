@@ -231,6 +231,7 @@ const SplitText = ({
 
       const splitInstance = new GSAPSplitText(el, {
         type: splitType,
+        aria: "none",
         smartWrap: true,
         autoSplit: splitType === 'lines',
         mask: mask ? unit : undefined,

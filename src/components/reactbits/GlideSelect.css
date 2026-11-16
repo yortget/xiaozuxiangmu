@@ -13,7 +13,7 @@
   --gs-pop-out: 120ms;
   --gs-glide: 220ms;
   --gs-origin: top left;
-  --gs-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --gs-ease-out: var(--ease-premium);
 
   position: relative;
   display: inline-block;

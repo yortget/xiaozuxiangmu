@@ -234,7 +234,7 @@
   0% {
     transform: rotateX(0deg);
     filter: brightness(var(--split-flap-front-from, 1.08));
-    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    animation-timing-function: var(--ease-premium);
   }
 
   50%,
@@ -249,7 +249,7 @@
   50% {
     transform: rotateX(90deg);
     filter: brightness(var(--split-flap-back-from, 0.58));
-    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    animation-timing-function: var(--ease-premium);
   }
 
   100% {
@@ -273,7 +273,7 @@
 @keyframes split-flap-shade-bottom {
   0% {
     opacity: 0;
-    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    animation-timing-function: var(--ease-premium);
   }
 
   50%,

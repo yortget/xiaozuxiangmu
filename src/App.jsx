@@ -50,7 +50,7 @@ function RouteView({ page: Page }) {
     } else {
       window.scrollTo(0, 0)
     }
-    if (navigationType !== 'POP' || lastPath.current !== pathname) {
+    if (lastPath.current !== null && lastPath.current !== pathname) {
       const active = document.activeElement
       if (!active || active === document.body || active.closest('.site-nav')) {
         document.getElementById('main-content')?.focus({ preventScroll: true })

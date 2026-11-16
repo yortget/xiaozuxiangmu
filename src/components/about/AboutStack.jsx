@@ -1,4 +1,4 @@
-import { Fx } from '../Fx.jsx'
+import { Fx, useFxEnabled } from '../Fx.jsx'
 import ScrollStack, { ScrollStackItem } from '../reactbits/ScrollStack.jsx'
 import LoopStrip from '../LoopStrip.jsx'
 
@@ -63,6 +63,7 @@ const DICTIONARY = [
 const techLabels = TECH.map(item => item.name)
 
 export default function AboutStack() {
+  const foregroundMotion = useFxEnabled()
   return (
     <section className='about-stack-section' aria-labelledby='about-stack-title'>
       <header className='about-stack-header'><h2 id='about-stack-title'>技术选型与数据字典</h2><p>同一份结构化 JSON 支撑文本库、关键词、图表、地图和问答引用。</p></header>
@@ -70,8 +71,8 @@ export default function AboutStack() {
         <h3>技术框架选型</h3>
         <LoopStrip label='技术栈' items={techLabels} />
         <Fx desktopOnly className='tech-stack'>
-          {({ active }) => (
-            <ScrollStack enabled={active} useWindowScroll smoothScroll={false} snap={false} itemDistance={12} itemStackDistance={11} stackPosition='28%' baseScale={.96} itemScale={.01} holdDistance={55} dimAmount={.08}>
+          {({ eligible }) => (
+            <ScrollStack enabled={eligible && foregroundMotion} useWindowScroll smoothScroll={false} snap={false} itemDistance={12} itemStackDistance={11} stackPosition='28%' baseScale={.96} itemScale={.01} holdDistance={55} dimAmount={.08}>
               {TECH.map(item => <ScrollStackItem key={item.name}><strong>{item.name}</strong><p>{item.desc}</p></ScrollStackItem>)}
             </ScrollStack>
           )}

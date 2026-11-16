@@ -1,5 +1,5 @@
 .magic-bento {
-  --mb-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --mb-spring: var(--ease-premium);
   position: relative;
   box-sizing: border-box;
   display: grid;
@@ -62,7 +62,7 @@
   opacity: 1;
   transform: none;
   transition:
-    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--mb-delay),
+    opacity 420ms var(--ease-premium) var(--mb-delay),
     transform 760ms var(--mb-spring) var(--mb-delay);
 }
 
@@ -844,7 +844,7 @@
 
 .magic-bento[data-motion] .magic-bento__chart-line {
   stroke-dasharray: 1;
-  animation: magic-bento-draw 1100ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--mb-delay) + 220ms) both paused;
+  animation: magic-bento-draw 1100ms var(--ease-premium) calc(var(--mb-delay) + 220ms) both paused;
 }
 
 .magic-bento[data-motion] .magic-bento__chart-area {
@@ -862,7 +862,7 @@
 }
 
 .magic-bento[data-motion] .magic-bento__selection {
-  animation: magic-bento-select 900ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--mb-delay) + 760ms) both paused;
+  animation: magic-bento-select 900ms var(--ease-premium) calc(var(--mb-delay) + 760ms) both paused;
 }
 
 .magic-bento[data-motion] .magic-bento__caret {
@@ -897,11 +897,11 @@
 
 .magic-bento[data-motion] .magic-bento__hub-links line {
   stroke-dasharray: 1;
-  animation: magic-bento-draw 700ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--mb-delay) + 360ms) both paused;
+  animation: magic-bento-draw 700ms var(--ease-premium) calc(var(--mb-delay) + 360ms) both paused;
 }
 
 .magic-bento[data-motion] .magic-bento__card[data-active] .magic-bento__packet {
-  animation: magic-bento-packet 1.8s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--i) * 0.45s) infinite;
+  animation: magic-bento-packet 1.8s var(--ease-premium) calc(var(--i) * 0.45s) infinite;
 }
 
 .magic-bento[data-motion] .magic-bento__switch {

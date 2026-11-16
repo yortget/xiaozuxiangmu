@@ -43,7 +43,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  transition: opacity 0.25s ease-out;
+  transition: opacity var(--motion-hover) var(--ease-premium);
   z-index: -1;
 }
 
@@ -51,7 +51,7 @@
 .border-glow-card:not(:hover):not(.sweep-active)::after,
 .border-glow-card:not(:hover):not(.sweep-active) > .edge-light {
   opacity: 0;
-  transition: opacity 0.75s ease-in-out;
+  transition: opacity var(--motion-hover) var(--ease-premium);
 }
 
 /* colored mesh-gradient border */

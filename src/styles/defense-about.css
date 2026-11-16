@@ -36,3 +36,5 @@
   .tech-stack .scroll-stack--static .scroll-stack__inner { grid-template-columns: minmax(0, 1fr); }
   .defense-stepper .pipeline-description { min-height: 140px; }
 }
+
+.defense-about .tag-risk-medium { color: var(--color-gold-ink); }

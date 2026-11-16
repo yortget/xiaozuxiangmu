@@ -180,7 +180,8 @@ function ElasticSlider({
     if (!track || !range) return;
     const thick = s.thickness + (s.activeThickness - s.thickness) * m.a;
     track.style.width = s.vertical ? `${thick.toFixed(2)}px` : '';
-    track.style.height = s.vertical ? '' : `${thick.toFixed(2)}px`;
+    const height = s.vertical ? '' : thick.toFixed(2) + 'px';
+    if (track.style.height !== height) track.style.height = height;
     track.style.setProperty('--elastic-slider-reveal', clamp((thick - 14) / 10, 0, 1).toFixed(3));
     const length = Math.max(1, m.length);
     const along = 1 + m.s / length;
@@ -315,7 +316,7 @@ function ElasticSlider({
     if (!icon || prefersReduced()) return;
     icon.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], {
       duration: 280,
-      easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)'
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
     });
   };
 

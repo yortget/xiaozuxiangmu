@@ -15,7 +15,7 @@ export const coordinates = {
 
 let world
 function riskColor(region) {
-  if (region.high > region.low && region.high > region.medium) return '#d98377'
+  if (region.high > region.low) return '#d98377'
   if (region.medium > region.low) return '#d7af67'
   return '#7bb6a0'
 }
@@ -163,7 +163,7 @@ export default function MapGlobe({ markers, selected, onSelect }) {
   }, [attempt])
 
   return (
-    <Fx desktopOnly className="sea-cabin" aria-label="世界地图和地区标记">
+    <Fx as="section" desktopOnly className="sea-cabin" aria-label="世界地图和地区标记">
       {({ active }) => data ? <MapCanvas data={data} markers={markers} selected={selected} onSelect={onSelect} active={active} /> : (
         <div className="map-resource-status">
           <p role="status">{failed ? '地图底图加载失败，仍可通过地区按钮查看文献。' : '正在载入世界地图…'}</p>

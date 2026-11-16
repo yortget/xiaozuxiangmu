@@ -1,16 +1,23 @@
 
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { Fx } from '../Fx.jsx'
+import { motionEnter } from '../../lib/motion.js'
 
 const Topography = lazy(() => import('../reactbits/Topography.jsx'))
 
 export default function Terrain() {
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    const timer = setTimeout(() => setReady(true), motionEnter)
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
     <Fx desktopOnly className="terrain" aria-hidden="true">
       {({ active }) => (
         <>
           <div className="terrain-poster" />
-          {active && (
+          {active && ready && (
             <Suspense fallback={null}>
               <Topography
                 className="terrain-live"

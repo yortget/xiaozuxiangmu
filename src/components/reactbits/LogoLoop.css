@@ -115,7 +115,7 @@
 
 .logoloop__node,
 .logoloop__item img {
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform var(--motion-hover) var(--ease-premium);
 }
 
 .logoloop--scale-hover .logoloop__item:hover img,
