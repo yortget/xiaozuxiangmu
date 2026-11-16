@@ -1,10 +1,13 @@
+import { useState } from 'react'
+import { ScenePixel } from '../SceneMarks.jsx'
 import '../../styles/about-dimensions.css'
 
 const TABS = [
   {
     key: 'risk',
     title: '风险等级划分 (Risk Levels)',
-    icon: '🚨',
+    icon: '险',
+    label: '风险等级',
     desc: '基于政策约束力、行政处罚严重程度及跨国声誉受损度，划分三个定性评级：',
     tags: [
       {
@@ -27,7 +30,8 @@ const TABS = [
   {
     key: 'stage',
     title: '跨境业务环节 (Business Stages)',
-    icon: '⚡',
+    icon: '序',
+    label: '业务环节',
     desc: '对应矿业集团在海外扩张及海南三亚总部运营的八个核心阶段节点：',
     tags: [
       { name: '总部布局 / 投资设立', desc: '解释三亚国际运营平台的定位、注册登记及实质性运营要素。' },
@@ -45,7 +49,8 @@ const TABS = [
   {
     key: 'category',
     title: '合规分类主题 (Compliance Categories)',
-    icon: '📁',
+    icon: '类',
+    label: '合规主题',
     desc: '针对文献涉及的内容范围，划分了七个具体的合规政策学科类别：',
     tags: [
       { name: '自贸港政策 / 税收政策', desc: '零关税、15%所得税等政策背景。' },
@@ -57,6 +62,7 @@ const TABS = [
 ]
 
 export default function AboutDimensions({ className = '' }) {
+  const [focus, setFocus] = useState({ key: 'risk', stamp: false })
   return (
     <section className={`about-dimensions ${className}`.trim()}>
       <div className="section-title-area">
@@ -64,11 +70,20 @@ export default function AboutDimensions({ className = '' }) {
         <p>为实现多视角的数据检索与深入剖析，平台对每条合规文献打上了三个维度的核心标签：</p>
       </div>
 
+      <div className="dimension-controls" role="group" aria-label="聚焦标注维度">
+        {TABS.map(tab => (
+          <button className="button" type="button" key={tab.key} aria-pressed={focus.key === tab.key}
+            onClick={() => setFocus(current => current.key === tab.key ? current : { key: tab.key, stamp: !current.stamp })}>
+            {tab.label}
+          </button>
+        ))}
+        <ScenePixel active={focus.stamp} />
+      </div>
       <div className="dimension-tabs">
         {TABS.map((tab) => (
-          <div className="tab-card" key={tab.key}>
+          <div className={'tab-card' + (focus.key === tab.key ? ' is-dimension-active' : '')} key={tab.key}>
             <div className="tab-card-header">
-              <span className="dimension-icon">{tab.icon}</span>
+              <span className="dimension-icon" aria-hidden="true">{tab.icon}</span>
               <h3>{tab.title}</h3>
             </div>
             <p className="tab-description">{tab.desc}</p>

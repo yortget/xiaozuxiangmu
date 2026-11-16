@@ -1,7 +1,7 @@
-
 import { useState } from 'react'
 import { useFxEnabled } from '../Fx.jsx'
 import Stepper, { Step } from '../reactbits/Stepper.jsx'
+import { SceneFlip } from '../SceneMarks.jsx'
 import ShinyText from '../reactbits/ShinyText.jsx'
 
 const PIPELINE = [
@@ -28,7 +28,10 @@ export default function AboutStandard() {
   const [step, setStep] = useState(1)
   return (
     <section className="about-pipeline" aria-labelledby="pipeline-title">
-      <h2 id="pipeline-title">数据采集与清洗标注标准</h2>
+      <header className="pipeline-heading">
+        <h2 id="pipeline-title">数据采集与清洗标注标准</h2>
+        <SceneFlip turned={step % 2 === 0} front={PIPELINE[step - 1].title} back={PIPELINE[step - 1].title} width={124} height={46} />
+      </header>
       <Stepper
         step={step} onStepChange={setStep} onFinalStepCompleted={() => setStep(PIPELINE.length)}
         transition={fx ? 'slide' : 'none'} theme="light" width="100%" radius={14} accentColor="#745416"

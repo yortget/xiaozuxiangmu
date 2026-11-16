@@ -1,4 +1,3 @@
-
 import LibraryFooter from '../components/library/LibraryFooter.jsx'
 import AboutStandard from '../components/about/AboutStandard.jsx'
 import AboutDimensions from '../components/about/AboutDimensions.jsx'
@@ -9,7 +8,7 @@ export default function About() {
   return (
     <>
       <div className="page-container page-flow defense-about">
-        <header className="page-heading">
+        <header className="page-heading about-opening stage-dark">
           <p className="page-overline">课程研究项目</p>
           <h1>关于本平台与学术背景</h1>
           <p>以三亚紫金矿业跨境业务为模拟场景，将公开政策、行业新闻与企业公告整理为可检索、分析和查证的合规文本语料。</p>
