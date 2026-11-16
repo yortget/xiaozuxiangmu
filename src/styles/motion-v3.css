@@ -1,0 +1,40 @@
+/* Shared scene layers sit behind the interactive page. */
+.route-scene { position: relative; isolation: isolate; min-height: 100dvh; }
+.route-content { position: relative; z-index: 1; }
+.route-sweep { position: absolute; inset: 0 0 auto; height: min(86vh, 780px); overflow: clip; pointer-events: none; }
+.route-sweep span {
+  position: absolute; inset-inline: 0; height: 42%;
+  opacity: 0; transform: translateX(-102%) skewY(-5deg);
+  background: linear-gradient(90deg, transparent, #a5673d3d, transparent);
+  animation: route-sweep var(--motion-route) var(--ease-scene) both;
+}
+.route-sweep span:last-child { inset-block-start: 29%; background: linear-gradient(90deg, transparent, #398d792b, transparent); animation-direction: reverse; }
+@keyframes route-sweep {
+  0% { transform: translateX(-102%) skewY(-5deg); opacity: 0; }
+  45% { opacity: .85; }
+  100% { transform: translateX(102%) skewY(-5deg); opacity: 0; }
+}
+@keyframes route-read { from { opacity: .94; } to { opacity: 1; } }
+html[data-motion="reduced"] .route-content-reduced {
+  animation: route-read var(--motion-reduced) var(--ease-premium) both;
+  animation-duration: var(--motion-reduced) !important;
+}
+html[data-motion-suspended] *, html[data-motion-suspended] *::before, html[data-motion-suspended] *::after { animation-play-state: paused !important; }
+.motion-heavy { content-visibility: auto; contain-intrinsic-size: auto var(--scene-reserve, 430px); }
+.scene-art { pointer-events: none; user-select: none; }
+.site-nav { background: #1a2326; color: #f6eddf; border-color: #334142; }
+.site-nav .site-brand { color: #f6eddf; }
+.site-nav .site-brand .seal-stamp { color: #e5ab78; }
+.site-brand-copy small, .site-nav-link, .motion-switch { color: #c4ceca; }
+.site-nav-link, .motion-switch { transition: transform var(--motion-hover) var(--ease-premium); }
+.site-nav-link[aria-current="page"] { color: #ffdab4; background: #382c25; }
+.site-nav-panel .line-sidebar__text { color: inherit !important; }
+.site-nav-foot { border-color: #415151; }
+.site-nav :focus-visible, .stage-dark :focus-visible { outline-color: #ffd09c; }
+.site-nav .motion-switch[aria-pressed="true"]::before { background: #75d2ba; }
+@media (hover: hover) {
+  .site-nav-link:hover { transform: translateX(3px); }
+  .motion-switch:hover { transform: translateY(-2px); }
+}
+.site-nav-link:active, .motion-switch:active { transform: scale(.97); transition-duration: var(--motion-press); transition-timing-function: var(--ease-press); }
+html:not([data-motion="full"]) :is(.button, .site-nav-link, .motion-switch):is(:hover, :active) { transform: none; }

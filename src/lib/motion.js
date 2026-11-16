@@ -1,20 +1,19 @@
-
 export const motionEase = [0.22, 1, 0.36, 1]
 export const motionEnter = 760
-export const motionHover = 180
-export const motionRoute = 240
+export const motionHover = 200
+export const motionRoute = 420
+export const orbitDuration = 520
+export const canvasDpr = (limit = 1.5) => Math.min(window.devicePixelRatio || 1, limit)
 
-// GSAP accepts an easing function, Motion accepts the control points and CSS uses the equivalent tuple.
 export function easeMotion(progress) {
   const [x1, y1, x2, y2] = motionEase
-  let start = 0
-  let end = 1
-  let t = progress
-  const sample = (v1, v2) => 3 * (1 - t) ** 2 * t * v1 + 3 * (1 - t) * t ** 2 * v2 + t ** 3
+  let low = 0
+  let high = 1
+  const sample = (t, a, b) => 3 * (1 - t) ** 2 * t * a + 3 * (1 - t) * t ** 2 * b + t ** 3
   for (let i = 0; i < 12; i += 1) {
-    if (sample(x1, x2) < progress) start = t
-    else end = t
-    t = (start + end) / 2
+    const t = (low + high) / 2
+    if (sample(t, x1, x2) < progress) low = t
+    else high = t
   }
-  return sample(y1, y2)
+  return sample((low + high) / 2, y1, y2)
 }

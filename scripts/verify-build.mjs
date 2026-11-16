@@ -1,5 +1,4 @@
-
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { join } from 'node:path'
 
@@ -30,8 +29,10 @@ const sizes = new Map(readdirSync(assets).filter(name => name.endsWith('.js')).m
 }))
 const sum = files => files.reduce((total, file) => total + sizes.get(file), 0)
 const index = Object.keys(manifest).find(key => manifest[key].isEntry)
-const terrain = Object.keys(manifest).find(key => key.endsWith('/Topography.jsx'))
-const home = sum(staticJavaScript([index, terrain]))
+const firstViewport = staticJavaScript([index])
+const home = sum(firstViewport)
+const deferred = /(?:Globe3D|Topography|HomeDeck|CorpusCount)/
+if (firstViewport.some(file => deferred.test(file))) throw new Error('A deferred scene is in the home entry graph')
 const routeNames = ['Library', 'Keywords', 'Analysis', 'Map', 'Ask', 'About']
 const routes = routeNames.map(name => ({
   route: '/' + name.toLowerCase(),
@@ -40,11 +41,10 @@ const routes = routeNames.map(name => ({
 
 const biggest = [...sizes].sort((left, right) => right[1] - left[1])
 const world = readdirSync(assets).find(name => /^world-.+\.json$/.test(name))
-console.log('Home first viewport (including WebGL asset):', home, 'bytes gzip')
+console.log('Home first viewport JS entry graph:', home, 'bytes gzip')
 console.log('Largest chunk:', biggest[0][0], biggest[0][1], 'bytes gzip')
 console.table(routes)
 console.log('World GeoJSON:', gzipBytes('assets/' + world), 'bytes gzip')
-console.log('Title font:', statSync(join(dist, 'fonts/noto-serif-sc.woff2')).size, 'bytes WOFF2')
 if (home > budget.home || biggest.some(([, size]) => size > budget.chunk)) {
   throw new Error('JavaScript gzip budget exceeded')
 }

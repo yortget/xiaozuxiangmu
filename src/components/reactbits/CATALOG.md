@@ -1,15 +1,15 @@
 # React Bits 组件目录
 
-平台接入 27 个去重组件，全部来自免费 JS-CSS 注册表条目。上游版权和许可随应用保留在 [LICENSE.md](LICENSE.md)。五个标明“基线组件”的版本延续原有适配。下表指纹记录本次核对的注册表响应 SHA-256 前 12 位。
+平台接入 34 个去重组件，全部来自免费 JS-CSS 注册表条目。上游版权和许可随应用保留在 [LICENSE.md](LICENSE.md)。五个标明“基线组件”的版本延续原有适配。下表指纹记录本次核对的注册表响应 SHA-256 前 12 位。
 
 | 组件与官网 | 变体 | 注册表依赖 | 落位 | 适配 | 源指纹 |
 | --- | --- | --- | --- | --- | --- |
 | [LineSidebar](https://www.reactbits.dev/components/line-sidebar) | JS-CSS | React | 全局导航 | 保留邻近衰减，接入 NavLink 和全局开关 | `9d8877a490ca` |
-| [AnimatedContent](https://www.reactbits.dev/animations/animated-content) | JS-CSS | gsap | 路由、分析图表组 | 正文首帧可读，使用统一缓动和 GSAP 清理 | `2f07597b8ba2` |
+| [AnimatedContent](https://www.reactbits.dev/animations/animated-content) | JS-CSS | gsap | 分析图表组 | 正文首帧可读，使用统一缓动和 GSAP 清理 | `2f07597b8ba2` |
 | [SplitFlapText](https://www.reactbits.dev/text-animations/split-flap-text) | JS-CSS | React | 路由等待 | 暖石色中文翻牌，单次播放 | `0fc06dfd0690` |
 | [ClickSpark](https://www.reactbits.dev/animations/click-spark) | JS-CSS | React | 首页主要按钮 | 基线组件，限定到符合偏好的鼠标主操作 | `1e88798cd233` |
 | [LogoLoop](https://www.reactbits.dev/animations/logo-loop) | JS-CSS | React | 共同页脚、关于技术栈 | 文字信源与技术清单，视口异步加载，移入时暂停 | `645e546513b3` |
-| [Topography](https://www.reactbits.dev/backgrounds/topography) | JS-CSS | React | 首页视觉 | 原生 WebGL2 异步加载，暖铜配色与静态地形回退 | `572fe7f132b3` |
+| [Topography](https://www.reactbits.dev/backgrounds/topography) | JS-CSS | React | 首页后续地形剖面 | 原生 WebGL2 异步加载，暖铜配色与静态地形回退 | `572fe7f132b3` |
 | [SplitText](https://www.reactbits.dev/text-animations/split-text) | JS-CSS | gsap、@gsap/react | 首页标题 | 基线组件，按行入场并保留单一可读标题 | `959579f354cc` |
 | [CountUp](https://www.reactbits.dev/text-animations/count-up) | JS-CSS | motion | 首页数据概览 | 基线组件，使用语料真实值和等宽数字 | `aad5fe28effd` |
 | [MagicBento](https://www.reactbits.dev/components/magic-bento) | JS-CSS | @hugeicons/react、@hugeicons/core-free-icons | 首页功能入口 | 替换示例图标和数据，真实链接与轻量聚光 | `24c1b2c2f38d` |
@@ -31,6 +31,13 @@
 | [Stepper](https://www.reactbits.dev/components/stepper) | JS-CSS | @hugeicons/react、@hugeicons/core-free-icons | 关于数据管线 | 四个可达步骤，取消内容高度插值 | `2494fd764b35` |
 | [ScrollStack](https://www.reactbits.dev/components/scroll-stack) | JS-CSS | React | 关于技术说明 | 桌面随页面滚动，触屏与减弱动效为静态阅读顺序 | `b6c6e69f53bd` |
 | [ShinyText](https://www.reactbits.dev/text-animations/shiny-text) | JS-CSS | React | 关于当前步骤 | 基线组件，短时扫光与暖铜文本 | `bbfad744e11b` |
+| [Stack](https://www.reactbits.dev/components/stack) | JS-CSS | motion | 首页语料选读 | 三篇真实文献的可操作卡叠 | `5371e3eac061` |
+| [TiltedCard](https://www.reactbits.dev/components/tilted-card) | JS-CSS | React | 文献详情、选词标牌 | 控制翻面与局部透视，装饰与可读内容分层 | `748a7ebb6d16` |
+| [FlipCard](https://www.reactbits.dev/components/flip-card) | JS-CSS | motion | 分析、问答、关于 | 由模式、引文展开和步骤驱动的受控翻面 | `670cb3b3933c` |
+| [PixelTransition](https://www.reactbits.dev/animations/pixel-transition) | JS-CSS | React | 分析、关键词、关于 | 一次性的结果标记，DPR 受限 | `b66d1464a734` |
+| [RotatingText](https://www.reactbits.dev/text-animations/rotating-text) | JS-CSS | motion | 问答 | 用请求状态驱动整词切换 | `3434afdd5ed6` |
+| [Magnet](https://www.reactbits.dev/animations/magnet) | JS-CSS | React | 首页查阅入口 | 精细指针邻近时小幅变换 | `d63fcb2926f6` |
+| [TargetCursor](https://www.reactbits.dev/animations/target-cursor) | JS-CSS | react-dom | 分析 | 仅限数据控制，保留系统光标与静止角标 | `973d76664e56` |
 
 注册表需要的 GSAP、@gsap/react 和 Motion 均为已有依赖。Hugeicons 示例图标以项目现有图标替换，新增 npm 运行依赖为 0。SpecularButton、ScrollExpand、VariableProximity 与 BubbleMenu 保留对应上游视觉行为，适配为适合本站语义、可访问性与帧预算的实现。
 

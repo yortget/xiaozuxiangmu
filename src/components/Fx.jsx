@@ -1,5 +1,4 @@
-
-import { createContext, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 const MotionContext = createContext(null)
 const preferenceKey = 'compliance-motion'
@@ -29,7 +28,8 @@ export function FxProvider({ children }) {
   const [foreground, setForeground] = useState(() => !document.hidden)
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
   const desktop = useMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
-  const enabled = preference && !reduced
+  const mode = !preference ? 'off' : reduced ? 'reduced' : 'full'
+  const enabled = mode === 'full'
 
   useEffect(() => {
     const update = () => setForeground(!document.hidden)
@@ -37,9 +37,10 @@ export function FxProvider({ children }) {
     return () => document.removeEventListener('visibilitychange', update)
   }, [])
 
-  useEffect(() => {
-    document.documentElement.dataset.motion = enabled && foreground ? 'on' : 'off'
-  }, [enabled, foreground])
+  useLayoutEffect(() => {
+    document.documentElement.dataset.motion = mode
+    document.documentElement.toggleAttribute('data-motion-suspended', !foreground)
+  }, [mode, foreground])
 
   function toggle() {
     const next = !preference
@@ -52,7 +53,7 @@ export function FxProvider({ children }) {
   }
 
   return (
-    <MotionContext.Provider value={{ enabled, foreground, desktop, reduced, toggle }}>
+    <MotionContext.Provider value={{ mode, enabled, foreground, desktop, reduced, preference, toggle }}>
       {children}
     </MotionContext.Provider>
   )

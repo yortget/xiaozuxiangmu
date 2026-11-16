@@ -1,4 +1,3 @@
-
 .site-shell {
   --rail-width: 212px;
   --page-gutter: clamp(20px, 4.4vw, 76px);
@@ -34,14 +33,14 @@
   color: var(--color-text);
   text-decoration: none;
   font-weight: 650;
-  transition: transform var(--motion-hover) var(--ease-premium), filter var(--motion-hover) var(--ease-premium);
+  transition: transform var(--motion-hover) var(--ease-premium);
 }
 .button-primary { background: var(--color-gold-ink); border-color: var(--color-gold-ink); color: #fff9ed; }
 .button-soft { background: transparent; }
 @media (hover: hover) {
-  .button:hover { transform: translateY(-2px); filter: brightness(1.055); }
+  .button:hover { transform: translateY(-2px); }
 }
-.button:active { transform: translateY(0) scale(.985); }
+.button:active { transform: translateY(0) scale(.978); transition-duration: var(--motion-press); transition-timing-function: var(--ease-press); }
 .route-status, .not-found { padding-block: 56px; }
 .route-status { padding-inline: var(--page-gutter); color: var(--color-muted); }
 .skip-link { position: fixed; z-index: 60; inset: 8px auto auto 8px; padding: 10px 16px; transform: translateY(-150%); background: var(--color-surface); border-radius: var(--radius-sm); }

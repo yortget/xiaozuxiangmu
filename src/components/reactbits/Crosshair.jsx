@@ -96,7 +96,7 @@ const Crosshair = ({
     let resizePending = false;
     const applyResize = () => {
       const rect = canvas.getBoundingClientRect();
-      size.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      size.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       size.w = rect.width;
       size.h = rect.height;
       canvas.width = Math.max(1, Math.round(rect.width * size.dpr));

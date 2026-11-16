@@ -88,7 +88,7 @@ export default function SidebarNav() {
   const navigate = useNavigate()
   const location = useLocation()
   const [open, setOpen] = useState(false)
-  const { enabled, desktop, reduced, toggle } = useFxSettings()
+  const { desktop, reduced, preference, toggle } = useFxSettings()
   const fx = useFxEnabled()
   const currentIndex = NAV_ITEMS.findIndex(item => item.to === location.pathname)
 
@@ -106,8 +106,8 @@ export default function SidebarNav() {
         <span className='seal-stamp' aria-hidden='true'>紫</span>
         <span className='site-brand-copy'>三亚紫金矿业<small>跨境合规文本平台</small></span>
       </NavLink>
-      <button className='motion-switch' type='button' aria-label='界面动效' aria-pressed={enabled} disabled={reduced} onClick={toggle}>
-        {reduced ? '减弱动效' : enabled ? '动效开' : '动效关'}
+      <button className='motion-switch' type='button' aria-label='界面动效' aria-pressed={preference} onClick={toggle}>
+        {!preference ? '动效关' : reduced ? '减弱动效' : '动效开'}
       </button>
       <button className='button site-menu-button' type='button' aria-controls='site-menu' aria-expanded={open} onClick={() => setOpen(value => !value)}>菜单</button>
       <div id='site-menu' className={'site-nav-panel' + (open ? ' is-open' : '')} onKeyDown={event => {

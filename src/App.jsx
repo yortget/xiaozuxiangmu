@@ -1,12 +1,11 @@
-
 import { Suspense, lazy, useLayoutEffect, useRef } from 'react'
 import { Link, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import SidebarNav from './components/gonggongzujian/SidebarNav.jsx'
-import Reveal from './components/Reveal.jsx'
 import RouteFallback from './components/RouteFallback.jsx'
-import { FxProvider } from './components/Fx.jsx'
+import { FxProvider, useFxSettings } from './components/Fx.jsx'
 import Home from './pages/Home.jsx'
 import './styles/platform.css'
+import './styles/motion-v3.css'
 
 const Library = lazy(() => import('./pages/Library.jsx'))
 const Keywords = lazy(() => import('./pages/Keywords.jsx'))
@@ -31,6 +30,7 @@ function useScrollRestoration() {
 function RouteView({ page: Page }) {
   const { key, pathname, hash } = useLocation()
   const navigationType = useNavigationType()
+  const { mode } = useFxSettings()
   const lastPath = useRef(null)
 
   useLayoutEffect(() => {
@@ -62,7 +62,16 @@ function RouteView({ page: Page }) {
     return () => window.removeEventListener('scroll', remember)
   }, [key, pathname, hash, navigationType])
 
-  return <Reveal route key={pathname}><Page /></Reveal>
+  return (
+    <div className="route-scene" key={pathname}>
+      {mode === 'full' && pathname !== '/' && (
+        <div className="route-sweep" aria-hidden="true"><span /><span /></div>
+      )}
+      <div className={mode === 'reduced' ? 'route-content route-content-reduced' : 'route-content'}>
+        <Page />
+      </div>
+    </div>
+  )
 }
 
 function NotFound() {
