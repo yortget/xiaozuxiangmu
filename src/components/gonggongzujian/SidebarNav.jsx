@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
-import { NavLink, useNavigate } from 'react-router-dom'
-import '../../styles/sidebar-nav.css'
+import { useEffect, useState } from 'react'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
+import LineSidebar from '../reactbits/LineSidebar.jsx'
+import { useFxEnabled, useFxSettings } from '../Fx.jsx'
 
 const NAV_ITEMS = [
   {
@@ -80,101 +81,70 @@ const NAV_ITEMS = [
   },
 ]
 
+
+const labels = NAV_ITEMS.map(item => item.label)
+
 export default function SidebarNav() {
   const navigate = useNavigate()
-  const [expanded, setExpanded] = useState(false)
-  const [searchOpen, setSearchOpen] = useState(false)
-  const [searchQuery, setSearchQuery] = useState('')
-  const searchInputRef = useRef(null)
+  const location = useLocation()
+  const [open, setOpen] = useState(false)
+  const { enabled, desktop, reduced, toggle } = useFxSettings()
+  const fx = useFxEnabled()
+  const currentIndex = NAV_ITEMS.findIndex(item => item.to === location.pathname)
 
-  useEffect(() => {
-    if (searchOpen) searchInputRef.current?.focus()
-  }, [searchOpen])
+  useEffect(() => setOpen(false), [location.key])
 
-  function closeSearch() {
-    setSearchOpen(false)
-    setSearchQuery('')
-  }
-
-  function toggleSearch() {
-    if (searchOpen) {
-      closeSearch()
-      return
-    }
-    setSearchOpen(true)
-  }
-
-  function onSearchBlur() {
-    if (!searchQuery.trim()) closeSearch()
-  }
-
-  function doSearch(event) {
+  function submitSearch(event) {
     event.preventDefault()
-    const query = searchQuery.trim()
-    if (!query) return
-    closeSearch()
-    navigate({ pathname: '/library', search: `?search=${encodeURIComponent(query)}` })
+    const query = new FormData(event.currentTarget).get('query').trim()
+    if (query) navigate('/library?search=' + encodeURIComponent(query))
   }
 
   return (
-    <nav
-      className={`sidebar${expanded ? ' is-expanded' : ''}`}
-      onMouseEnter={() => setExpanded(true)}
-      onMouseLeave={() => setExpanded(false)}
-    >
-      <div className="sidebar-inner">
-        <NavLink className="sidebar-brand" to="/">
-          <span className="brand-icon">紫</span>
-          <span className="brand-text">
-            紫金矿业
-            <br />
-            合规平台
-          </span>
-        </NavLink>
-
-        <div className="sidebar-nav">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) => `nav-item${isActive ? ' is-active' : ''}`}
-              title={item.title}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                {item.icon}
-              </svg>
-              <span>{item.label}</span>
-            </NavLink>
-          ))}
-        </div>
-
-        <div className="sidebar-bottom">
-          <div className={`search-area${searchOpen ? ' is-active' : ''}`}>
-            <form className="search-form" onSubmit={doSearch}>
-              <input
-                ref={searchInputRef}
-                type="search"
-                className="search-input"
-                placeholder="搜索合规文本…"
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                onBlur={onSearchBlur}
-                onKeyDown={(event) => {
-                  if (event.key === 'Escape') closeSearch()
-                }}
-              />
-            </form>
-            <button type="button" className="nav-item" title="搜索" onClick={toggleSearch}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-              <span>搜索</span>
-            </button>
-          </div>
+    <header className='site-nav'>
+      <NavLink className='site-brand' to='/' end>
+        <span className='seal-stamp' aria-hidden='true'>紫</span>
+        <span className='site-brand-copy'>三亚紫金矿业<small>跨境合规文本平台</small></span>
+      </NavLink>
+      <button className='motion-switch' type='button' aria-label='界面动效' aria-pressed={enabled} disabled={reduced} onClick={toggle}>
+        {reduced ? '减弱动效' : enabled ? '动效开' : '动效关'}
+      </button>
+      <button className='button site-menu-button' type='button' aria-controls='site-menu' aria-expanded={open} onClick={() => setOpen(value => !value)}>菜单</button>
+      <div id='site-menu' className={'site-nav-panel' + (open ? ' is-open' : '')} onKeyDown={event => {
+        if (event.key === 'Escape' && open) {
+          setOpen(false)
+          event.currentTarget.parentElement.querySelector('.site-menu-button').focus()
+        }
+      }}>
+        <LineSidebar
+          items={labels}
+          currentIndex={currentIndex}
+          enabled={desktop && fx}
+          showIndex={false}
+          markerLength={9}
+          markerGap={4}
+          maxShift={5}
+          itemGap={4}
+          accentColor='var(--color-gold-ink)'
+          textColor='var(--color-muted)'
+          markerColor='var(--color-gold)'
+          renderItem={(label, index) => {
+            const { to, icon } = NAV_ITEMS[index]
+            return (
+              <NavLink className='site-nav-link' to={to} end={to === '/'}>
+                <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.65' aria-hidden='true'>{icon}</svg>
+                {label}
+              </NavLink>
+            )
+          }}
+        />
+        <div className='site-nav-foot'>
+          <form className='site-search' role='search' aria-label='全站检索' onSubmit={submitSearch}>
+            <input type='search' name='query' aria-label='全站检索合规文本' placeholder='检索合规文本' />
+            <button type='submit' className='button'>搜索</button>
+          </form>
         </div>
       </div>
-    </nav>
+    </header>
   )
 }

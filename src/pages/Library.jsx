@@ -101,7 +101,7 @@ export default function Library() {
   }
 
   return (
-    <main className="library-page" ref={rootRef}>
+    <div className="library-page" ref={rootRef}>
       <SubpageBgVideo src={BG_VIDEO} />
 
       <section className="library-shell">
@@ -172,6 +172,6 @@ export default function Library() {
       <span id="classification" className="anchor-target" />
       <span id="keyword-analysis" className="anchor-target" />
       <LibraryFooter />
-    </main>
+    </div>
   )
 }

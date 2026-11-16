@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { rawDocs } from '../lib/docs.js'
 import { useReveal } from '../hooks/useReveal.js'
-import HeroCrystals from '../components/home/HeroCrystals.jsx'
+import Terrain from '../components/home/Terrain.jsx'
 import HeroCenter from '../components/home/HeroCenter.jsx'
 import HomeStatsSection from '../components/home/HomeStatsSection.jsx'
 import HomeVisualSection from '../components/home/HomeVisualSection.jsx'
@@ -61,9 +61,9 @@ export default function Home() {
 
   return (
     <div ref={rootRef}>
-      <main>
+      <div>
         <section className="home-page">
-          <HeroCrystals />
+          <Terrain />
           <HeroCenter />
         </section>
 
@@ -71,7 +71,7 @@ export default function Home() {
         <HomeVisualSection id="analysis" />
         <HomeCtaSection />
         <HomeFooter id="about" />
-      </main>
+      </div>
     </div>
   )
 }

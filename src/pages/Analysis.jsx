@@ -62,7 +62,7 @@ export default function Analysis() {
   })
 
   return (
-    <main className="analysis-page" ref={rootRef}>
+    <div className="analysis-page" ref={rootRef}>
       <SubpageBgVideo src={BG_VIDEO} />
       <div className="analysis-shell">
         <AnalysisHero
@@ -79,6 +79,6 @@ export default function Analysis() {
         </div>
       </div>
       <LibraryFooter />
-    </main>
+    </div>
   )
 }

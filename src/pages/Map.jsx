@@ -20,7 +20,7 @@ export default function MapPage() {
   })
 
   return (
-    <main className="map-page" ref={rootRef}>
+    <div className="map-page" ref={rootRef}>
       <SubpageBgVideo src={BG_VIDEO} />
 
       <section className="map-shell">
@@ -42,6 +42,6 @@ export default function MapPage() {
       </section>
 
       <LibraryFooter />
-    </main>
+    </div>
   )
 }

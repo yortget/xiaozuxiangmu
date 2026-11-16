@@ -58,7 +58,7 @@ export default function Keywords() {
   })
 
   return (
-    <main className="keywords-page" ref={rootRef}>
+    <div className="keywords-page" ref={rootRef}>
       <SubpageBgVideo src={BG_VIDEO} />
       <div className="keywords-shell">
         <KeywordHeader
@@ -88,6 +88,6 @@ export default function Keywords() {
         />
       </div>
       <LibraryFooter />
-    </main>
+    </div>
   )
 }

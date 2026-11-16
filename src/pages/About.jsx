@@ -20,7 +20,7 @@ export default function About() {
   })
 
   return (
-    <main className="about-page" ref={rootRef}>
+    <div className="about-page" ref={rootRef}>
       <SubpageBgVideo src={BG_VIDEO} />
       <div className="about-shell">
         <AboutHero className="about-motion reveal-hero" />
@@ -29,6 +29,6 @@ export default function About() {
         <AboutStack className="about-motion reveal-stack" />
       </div>
       <LibraryFooter />
-    </main>
+    </div>
   )
 }

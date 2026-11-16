@@ -1,11 +1,12 @@
-import { Suspense, lazy, useLayoutEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
-import SidebarNav from './components/gonggongzujian/SidebarNav.jsx'
-import ClickSpark from './components/reactbits/ClickSpark.jsx'
-import Home from './pages/Home.jsx'
-import './styles/app-shell.css'
 
-// 除首页外按路由拆分，避免 ECharts / 世界地图 JSON 进入首屏包体
+import { Suspense, lazy, useLayoutEffect, useRef } from 'react'
+import { Link, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
+import SidebarNav from './components/gonggongzujian/SidebarNav.jsx'
+import Reveal from './components/Reveal.jsx'
+import { FxProvider } from './components/Fx.jsx'
+import Home from './pages/Home.jsx'
+import './styles/platform.css'
+
 const Library = lazy(() => import('./pages/Library.jsx'))
 const Keywords = lazy(() => import('./pages/Keywords.jsx'))
 const Analysis = lazy(() => import('./pages/Analysis.jsx'))
@@ -13,63 +14,92 @@ const MapPage = lazy(() => import('./pages/Map.jsx'))
 const About = lazy(() => import('./pages/About.jsx'))
 const Ask = lazy(() => import('./pages/Ask.jsx'))
 
-/** 等价于 vue-router 的 scrollBehavior：hash 平滑定位，其余回到顶部 */
-function ScrollManager() {
-  const { pathname, hash } = useLocation()
+const navigationPositions = new Map()
+
+function useScrollRestoration() {
+  useLayoutEffect(() => {
+    const previous = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+    return () => {
+      window.history.scrollRestoration = previous
+      navigationPositions.clear()
+    }
+  }, [])
+}
+
+function RouteView({ page: Page }) {
+  const { key, pathname, hash } = useLocation()
+  const navigationType = useNavigationType()
+  const lastPath = useRef(null)
 
   useLayoutEffect(() => {
+    const previousPosition = navigationPositions.get(key)
+    let anchor
     if (hash) {
-      const target = document.querySelector(hash)
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        return
+      try {
+        anchor = document.getElementById(decodeURIComponent(hash.slice(1)))
+      } catch {
+        anchor = null
       }
     }
-    window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [pathname, hash])
+    if (navigationType === 'POP' && previousPosition !== undefined) {
+      window.scrollTo(0, previousPosition)
+    } else if (anchor) {
+      anchor.scrollIntoView({ block: 'start' })
+    } else {
+      window.scrollTo(0, 0)
+    }
+    if (navigationType !== 'POP' || lastPath.current !== pathname) {
+      const active = document.activeElement
+      if (!active || active === document.body || active.closest('.site-nav')) {
+        document.getElementById('main-content')?.focus({ preventScroll: true })
+      }
+    }
+    lastPath.current = pathname
+    const remember = () => navigationPositions.set(key, window.scrollY)
+    window.addEventListener('scroll', remember, { passive: true })
+    return () => window.removeEventListener('scroll', remember)
+  }, [key, pathname, hash, navigationType])
 
-  return null
+  return <Reveal route key={pathname}><Page /></Reveal>
 }
 
 function RouteFallback() {
+  return <div className="route-status" role="status">正在载入页面</div>
+}
+
+function NotFound() {
   return (
-    <div className="route-fallback">
-      <span className="route-fallback-dot" />
-      页面加载中…
-    </div>
+    <section className="page-container not-found">
+      <h1>页面未找到</h1>
+      <p>请检查地址，或从首页进入需要的功能。</p>
+      <Link className="button button-primary" to="/">返回首页</Link>
+    </section>
   )
 }
 
 export default function App() {
+  useScrollRestoration()
   return (
-    <ClickSpark
-      sparkColor={['#8b6914', '#c8960f', '#2d6b5e']}
-      sparkSize={13}
-      sparkRadius={26}
-      sparkCount={9}
-      sparkWidth={1.8}
-      duration={620}
-      glow={0.45}
-      style={{ height: 'auto', minHeight: '100vh' }}
-    >
-      <ScrollManager />
-      <div className="app-shell">
+    <FxProvider>
+      <a className="skip-link" href="#main-content">跳到主要内容</a>
+      <div className="site-shell">
         <SidebarNav />
-        <main className="app-main">
+        <main className="site-main" id="main-content" tabIndex={-1}>
           <Suspense fallback={<RouteFallback />}>
             <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/library" element={<Library />} />
-              <Route path="/keywords" element={<Keywords />} />
-              <Route path="/map" element={<MapPage />} />
-              <Route path="/ask" element={<Ask />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/analysis" element={<Analysis />} />
-              <Route path="*" element={<Home />} />
+              <Route path="/" element={<RouteView page={Home} />} />
+              <Route path="/library" element={<RouteView page={Library} />} />
+              <Route path="/keywords" element={<RouteView page={Keywords} />} />
+              <Route path="/analysis" element={<RouteView page={Analysis} />} />
+              <Route path="/map" element={<RouteView page={MapPage} />} />
+              <Route path="/ask" element={<RouteView page={Ask} />} />
+              <Route path="/about" element={<RouteView page={About} />} />
+              <Route path="*" element={<RouteView page={NotFound} />} />
             </Routes>
           </Suspense>
         </main>
       </div>
-    </ClickSpark>
+    </FxProvider>
   )
 }

@@ -56,7 +56,7 @@ export default function Ask() {
   )
 
   return (
-    <main className="ask-page" ref={rootRef}>
+    <div className="ask-page" ref={rootRef}>
       <SubpageBgVideo src={BG_VIDEO} />
 
       <div className="ask-shell">
@@ -162,6 +162,6 @@ export default function Ask() {
         onSaved={refreshApiKey}
       />
       <LibraryFooter />
-    </main>
+    </div>
   )
 }
