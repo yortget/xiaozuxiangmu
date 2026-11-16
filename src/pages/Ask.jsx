@@ -76,13 +76,13 @@ export default function Ask() {
             <h1 data-entrance="title">AI 合规问答</h1>
             <p data-entrance="rise">基于 {totalDocs} 篇公开合规文献作答。展开引用，核对原文与分析。</p>
           </div>
-          <div className="ask-actions" data-entrance="small">
+          <div className="ask-actions" data-entrance="drop">
             <button className="button" type="button" onClick={() => setShowSettings(true)}><IconGlyph name="settings" /> API 设置</button>
             {messages.length > 0 && <button className="button" type="button" onClick={() => { clearChat(); setSequence(0) }}>清空对话</button>}
           </div>
         </header>
-        <section className="ask-console surface" data-entrance="board" aria-label="合规问答工作区">
-          <header className="ask-console-header stage-dark">
+        <section className="ask-console surface" data-entrance="unroll" aria-label="合规问答工作区">
+          <header className="ask-console-header stage-dark" data-entrance="slide">
             <h2>文献问答</h2>
             {apiKeyConfigured ? <RequestState index={stage} /> : <span className="request-state">等候 API 配置</span>}
           </header>
@@ -96,11 +96,11 @@ export default function Ask() {
             </div>
           ) : (
             <div className="ask-welcome">
-              <span className="seal-stamp gold" aria-hidden="true">问</span>
-              <h2>{apiKeyConfigured ? '从一个合规问题开始' : '配置 DeepSeek 后开始提问'}</h2>
-              <p>{apiKeyConfigured ? '可询问海南自贸港、跨境投资、国际规则或 ESG，参考文献会随回答呈现。' : '问答调用需要 API Key。公开文献与分析仍可直接浏览。'}</p>
+              <span className="seal-stamp gold" data-entrance="small" aria-hidden="true">问</span>
+              <h2 data-entrance="title">{apiKeyConfigured ? '从一个合规问题开始' : '配置 DeepSeek 后开始提问'}</h2>
+              <p data-entrance="rise">{apiKeyConfigured ? '可询问海南自贸港、跨境投资、国际规则或 ESG，参考文献会随回答呈现。' : '问答调用需要 API Key。公开文献与分析仍可直接浏览。'}</p>
               {!apiKeyConfigured && (
-                <div className="ask-welcome-actions">
+                <div className="ask-welcome-actions" data-entrance="drop">
                   <button className="button button-primary" type="button" onClick={() => setShowSettings(true)}>配置 API Key</button>
                   <Link className="button" to="/library">浏览文本库</Link>
                 </div>
@@ -108,7 +108,7 @@ export default function Ask() {
             </div>
           )}
           {apiKeyConfigured && (
-            <div className="ask-command">
+            <div className="ask-command" data-entrance="unroll">
               <BubbleMenu items={SUGGESTED_QUESTIONS} enabled={fx} onItemClick={send} disabled={isLoading} />
               <ChatInput disabled={isLoading} onSend={send} />
             </div>

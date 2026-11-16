@@ -31,7 +31,7 @@ export default function AboutStandard() {
   return (
     <section className="about-pipeline" data-entrance="board" aria-labelledby="pipeline-title">
       <header className="pipeline-heading">
-        <h2 id="pipeline-title">数据采集与清洗标注标准</h2>
+        <h2 id="pipeline-title" data-entrance="title">数据采集与清洗标注标准</h2>
         <SceneFlip turned={step % 2 === 0} front={PIPELINE[step - 1].title} back={PIPELINE[step - 1].title} width={124} height={46} />
       </header>
       <Stepper

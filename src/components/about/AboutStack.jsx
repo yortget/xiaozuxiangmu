@@ -81,7 +81,7 @@ export default function AboutStack() {
           )}
         </Fx>
       </div>
-      <section className='schema-card surface motion-heavy' data-entrance='board' id='schema' aria-labelledby='schema-title'>
+      <section className='schema-card surface motion-heavy' data-entrance='unroll' id='schema' aria-labelledby='schema-title'>
         <h3 id='schema-title'>合规文献 JSON 字段词典</h3>
         <dl className='schema-list'>
           {DICTIONARY.map(field => <div key={field.key}><dt><code>{field.key}</code><small>{field.type}</small></dt><dd>{field.desc}</dd></div>)}

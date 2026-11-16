@@ -31,7 +31,7 @@ const low = rawDocs.filter(doc => doc.riskLevel === '低').length
 const lowPercentage = totalDocs ? Math.round(low * 100 / totalDocs) : 0
 const highMediumPercentage = totalDocs ? Math.round(highMedium * 100 / totalDocs) : 0
 
-function ChartReport({ title, headers, rows, children, dataMode }) {
+function ChartReport({ title, headers, rows, children, dataMode, entrance = 'board' }) {
   const enabled = useFxEnabled()
   const { desktop } = useFxSettings()
   const table = (
@@ -44,7 +44,7 @@ function ChartReport({ title, headers, rows, children, dataMode }) {
   )
 
   return (
-    <article className="analysis-chart-frame" data-entrance="board">
+    <article className="analysis-chart-frame" data-entrance={entrance}>
       <div className="chart-backplate scene-art" aria-hidden="true" />
       <SpotlightCard enabled={enabled && desktop} className="chart-spotlight" spotlightColor="rgba(224, 166, 111, .32)" borderGlow={0.28} intensity={0.16} ambient={false} flare={false}>
         <div hidden={dataMode}>{children}</div>
@@ -67,10 +67,10 @@ export default function Analysis() {
       <div className="page-container page-flow defense-analysis">
         <AnalysisHero totalDocs={totalDocs} highMediumRatio={highMediumPercentage} totalCategories={categories.length} />
         <Reveal className="analysis-reveal" enabled={firstEntrance} distance={0}>
-          <section className="chart-cabin stage-dark" aria-labelledby="analysis-cabin-title">
+          <section className="chart-cabin stage-dark" data-entrance="unroll" aria-labelledby="analysis-cabin-title">
             <header className="analysis-cabin-head">
               <h2 id="analysis-cabin-title" data-entrance="title">分布与关联</h2>
-              <div className="analysis-controls" data-entrance="small" ref={controlsRef}>
+              <div className="analysis-controls" data-entrance="drop" ref={controlsRef}>
                 <SceneFlip turned={dataMode} front="图表" back="数据" width={88} height={42} />
                 <ScenePixel active={dataMode} />
                 <div role="group" aria-label="分析视图" className="analysis-view-options">
@@ -89,13 +89,13 @@ export default function Analysis() {
               <ChartReport dataMode={dataMode} title="合规主题" headers={['主题', '文献']} rows={categories.map(item => [item.name, item.value])}>
                 <AnalysisCategoryPie data={categories} />
               </ChartReport>
-              <ChartReport dataMode={dataMode} title="业务环节" headers={['业务环节', '文献']} rows={stages.map(item => [item.name, item.value])}>
+              <ChartReport dataMode={dataMode} title="业务环节" entrance="slide" headers={['业务环节', '文献']} rows={stages.map(item => [item.name, item.value])}>
                 <AnalysisStageBar data={stages} />
               </ChartReport>
-              <ChartReport dataMode={dataMode} title="地域风险" headers={['地区', '高', '中', '低']} rows={radar.map(item => [item.name, item.high, item.medium, item.low])}>
+              <ChartReport dataMode={dataMode} title="地域风险" entrance="fan" headers={['地区', '高', '中', '低']} rows={radar.map(item => [item.name, item.high, item.medium, item.low])}>
                 <AnalysisRiskRadar data={radar} />
               </ChartReport>
-              <ChartReport dataMode={dataMode} title="低风险率" headers={['风险等级', '文献', '占比']} rows={[[ '低风险', low, lowPercentage + '%' ]]}>
+              <ChartReport dataMode={dataMode} title="低风险率" entrance="drop" headers={['风险等级', '文献', '占比']} rows={[[ '低风险', low, lowPercentage + '%' ]]}>
                 <AnalysisGauge value={lowPercentage} />
               </ChartReport>
             </div>

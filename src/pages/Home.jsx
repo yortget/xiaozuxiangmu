@@ -40,7 +40,7 @@ const overview = [
 ]
 
 function FeatureLink({ href, ...props }) {
-  return <Link to={href} data-entrance="board" {...props} />
+  return <Link to={href} data-entrance="fan" {...props} />
 }
 
 function HeroTitle({ enabled }) {
@@ -70,7 +70,7 @@ function Overview() {
         <h2 id="overview-title">语料概览</h2>
         <p>依据收录的公开合规文献统计。</p>
       </header>
-      <Fx className="home-overview surface">
+      <Fx className="home-overview surface" data-entrance="unroll">
         {({ active }) => overview.map(({ label, value, unit, risk }) => (
           <div className={risk ? 'overview-risk' : undefined} data-entrance="small" key={label}>
             <span>{label}</span>
@@ -93,7 +93,7 @@ function RegionPreview() {
         <h2 id="region-preview-title">地区风险速览</h2>
         <p>按地区对照文献数量及高、中、低风险分布。</p>
       </header>
-      <Fx className="region-preview-fx" data-entrance="board">
+      <Fx className="region-preview-fx" data-entrance="unroll">
         {({ active }) => (
           <ScrollExpand enabled={active && firstEntrance}>
             <div className="region-ledger surface">
@@ -144,7 +144,7 @@ export default function Home() {
               <HeroTitle enabled={fx && firstEntrance} />
               <p className="defense-lede" data-entrance="rise" data-entrance-delay="355">检索公开政策、企业披露与国际规则，按关键词、地区和风险查找依据。</p>
               <div className="defense-actions">
-                <div data-entrance="small" data-entrance-delay="465">
+                <div data-entrance="drop" data-entrance-delay="465">
                   <Magnet disabled={!fx || !desktop} padding={40} maxOffset={7}>
                     <ClickSpark enabled={fx && desktop} sparkColor="#efb87d" sparkCount={6} sparkRadius={18} sparkSize={9} duration={320} style={{ display: 'inline-flex', width: 'auto' }}>
                       <SpecularButton as={Link} to="/library" enabled={fx && desktop} className="button button-primary">
@@ -166,9 +166,9 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <dl className="defense-metrics">
+          <dl className="defense-metrics" data-entrance="unroll" data-entrance-delay="570">
             {stats.map(({ label, value, unit, risk }, index) => (
-              <div data-entrance="small" data-entrance-delay={630 + index * 90} key={label} className={risk ? 'overview-risk' : undefined}>
+              <div data-entrance="drop" data-entrance-delay={630 + index * 90} key={label} className={risk ? 'overview-risk' : undefined}>
                 <dt>{label}</dt><dd>{value}<small>{unit}</small></dd>
               </div>
             ))}

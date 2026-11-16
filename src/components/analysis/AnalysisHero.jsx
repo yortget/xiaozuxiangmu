@@ -17,11 +17,11 @@ export default function AnalysisHero({ totalDocs, highMediumRatio, totalCategori
         <h1 data-entrance="title">合规数据可视化驾驶舱</h1>
         <p data-entrance="rise">对照文献主题、业务环节和地区风险，以公开语料了解分布和关联。</p>
       </header>
-      <Fx className="analysis-metrics surface">
+      <Fx className="analysis-metrics surface" data-entrance="unroll">
         {({ active }) => (
           <dl>
             {metrics.map(({ name, value, suffix }) => (
-              <div key={name} data-entrance="small">
+              <div key={name} data-entrance="drop">
                 <dt>{name}</dt>
                 <dd>
                   {active && firstEntrance ? (

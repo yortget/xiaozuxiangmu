@@ -31,9 +31,9 @@ node --test tests/deepseek.test.js
 
 ## 动效与组件
 
-Motion V3 使用 **34 个** React Bits 免费 `JS-CSS` 组件，包括新增的 `Stack`、`TiltedCard`、`FlipCard`、`PixelTransition`、`RotatingText`、`Magnet` 和 `TargetCursor`。同一次打开网站期间，每条路由首次进入时依次展开首屏组件，下方区块进入视口时各播一次。侧栏高亮以同一图层跨条目滑动。系统减弱动效保留每条路由一次 140 ms 淡入及静态 3D 地区定位。标题使用本地 Noto Serif SC。
+Motion V3 使用 **34 个** React Bits 免费 `JS-CSS` 组件，包括新增的 `Stack`、`TiltedCard`、`FlipCard`、`PixelTransition`、`RotatingText`、`Magnet` 和 `TargetCursor`。同一次打开网站期间，每条路由首次进入时按节拍从空场出现，向下滚动会触发各区块的首次入场。标题翻起，短标签弹入，卡片扇开，整块面板沿轴展开。首页测绘仪组装后播放 12 秒轨道循环，离屏或切到后台时暂停。侧栏高亮沿同一图层滑动。系统减弱动效保留每条路由一次 140 ms 淡入及静态 3D 地区定位。标题使用本地 Noto Serif SC。
 
-[动效清单](docs/motion-inventory.md) · [参考调研](docs/motion-references.md) · [基线与验收](docs/motion-audit.md) · [React Bits 组件目录](src/components/reactbits/CATALOG.md) · [本次反馈截图](docs/screenshots/motion-v3/feedback/) · [原版截图](docs/screenshots/motion-v3/)
+[动效清单](docs/motion-inventory.md) · [参考调研](docs/motion-references.md) · [基线与验收](docs/motion-audit.md) · [React Bits 组件目录](src/components/reactbits/CATALOG.md) · [首页开场回放](docs/screenshots/motion-v3/feedback/home-opening.gif) · [测绘仪循环回放](docs/screenshots/motion-v3/feedback/survey-loop.webp) · [截图](docs/screenshots/motion-v3/)
 
 ## 地图与问答
 

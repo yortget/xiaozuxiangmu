@@ -160,13 +160,33 @@
   .site-nav-foot { padding-block: 10px 1px; }
 }
 @media (min-width: 1024px) {
-  html[data-motion="full"] .site-brand { animation: rail-in 760ms var(--ease-premium) backwards; }
   html[data-motion="full"] .site-nav-link {
     animation: rail-in 650ms var(--ease-premium) calc(90ms + var(--nav-order, 0) * 57ms) backwards;
   }
+  html[data-motion="full"] .site-nav-indicator { animation: rail-marker-in 620ms var(--ease-premium) 160ms backwards; }
+  html[data-motion="full"] .site-nav-panel .line-sidebar__marker,
+  html[data-motion="full"] .site-nav-panel .line-sidebar--markers .line-sidebar__item::after {
+    animation: rail-ticks-in 640ms var(--ease-premium) 110ms backwards;
+  }
   html[data-motion="full"] .site-nav-foot { animation: rail-in 650ms var(--ease-premium) 460ms backwards; }
 }
+html[data-motion="full"] .site-brand { animation: rail-in 740ms var(--ease-premium) 60ms backwards; }
+@media (max-width: 1023px) {
+  html[data-motion="full"] .site-menu-button { animation: rail-in 620ms var(--ease-premium) 155ms backwards; }
+}
+html[data-motion="full"] :is(.site-brand, .site-nav-link, .site-menu-button):focus-visible,
+html[data-motion="full"] .site-nav-foot:has(:focus-visible) { animation: none; }
+@keyframes rail-ticks-in {
+  from { opacity: 0; translate: -9px 0; }
+  to { translate: 0 0; }
+}
 @keyframes rail-in {
-  from { translate: -25px 10px; opacity: .42; }
-  to { translate: 0 0; opacity: 1; }
+  0% { translate: -28px 14px; scale: .83; opacity: 0; }
+  32% { opacity: 1; }
+  66% { translate: 4px -2px; scale: 1.025; }
+  100% { translate: 0 0; scale: 1; opacity: 1; }
+}
+@keyframes rail-marker-in {
+  from { scale: .40 .66; opacity: 0; }
+  to { scale: 1; }
 }

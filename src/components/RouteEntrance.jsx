@@ -19,10 +19,10 @@ export default function RouteEntrance({ mode, children }) {
       const batch = entries
         .filter(entry => entry.isIntersecting && entry.target.dataset.arrival === 'queued')
         .sort((a, b) => order.get(a.target) - order.get(b.target))
-      const step = Math.min(95, 490 / Math.max(1, batch.length - 1))
+      const step = Math.min(110, 560 / Math.max(1, batch.length - 1))
 
       batch.forEach(({ target }, index) => {
-        const delay = target.dataset.entranceDelay ?? index * step
+        const delay = target.dataset.entranceDelay ?? (50 + index * step)
         target.style.setProperty('--entrance-delay', delay + 'ms')
         target.dataset.arrival = 'shown'
         observer.unobserve(target)

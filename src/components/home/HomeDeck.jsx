@@ -25,8 +25,8 @@ export default function HomeDeck() {
   const doc = samples[sampleIndex]
   const poster = <SampleCard doc={doc} />
   return (
-    <div className="reading-layout">
-      <div className="sample-deck-text" data-entrance="rise">
+    <div className="reading-layout" data-entrance="unroll">
+      <div className="sample-deck-text" data-entrance="slide">
         <div className="sample-selector" role="group" aria-label="切换文献样本">
           {samples.map((sample, index) => (
             <button className="button" type="button" key={sample.id} aria-pressed={index === sampleIndex} onClick={() => {
@@ -40,7 +40,7 @@ export default function HomeDeck() {
         <p>{doc.summary}</p>
         <Link className="button" to={'/library?search=' + encodeURIComponent(doc.title)}>打开当前文献 <span aria-hidden="true">↗</span></Link>
       </div>
-      <Fx desktopOnly className="sample-deck-view" data-entrance="board">
+      <Fx desktopOnly className="sample-deck-view" data-entrance="swing">
         {({ active }) => (
           <>
             <div className="sample-deck-ornament scene-art" aria-hidden="true">

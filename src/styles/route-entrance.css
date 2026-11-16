@@ -1,42 +1,96 @@
 [data-entrance-pass] [data-entrance] {
-  --entrance-y: clamp(40px, 6vw, 94px);
-  --entrance-scale: .94;
-  --entrance-angle: 0deg;
-  --entrance-time: 800ms;
-  transform-origin: 50% 80%;
+  --arrival-motion: arrive-rise;
+  --arrival-time: 770ms;
+  --arrival-ease: cubic-bezier(.18,.76,.27,1);
+  --arrival-lift: clamp(46px, 7vw, 100px);
 }
-[data-entrance-pass] [data-entrance="title"] {
-  --entrance-y: clamp(38px, 6vw, 82px);
-  --entrance-scale: .91;
-  --entrance-angle: -5deg;
-  --entrance-time: 880ms;
-  transform-origin: 0 85%;
-}
-[data-entrance-pass] [data-entrance="small"] {
-  --entrance-y: 36px;
-  --entrance-time: 660ms;
-}
-[data-entrance-pass] [data-entrance="board"] {
-  --entrance-scale: .86;
-  --entrance-angle: -4deg;
-  --entrance-time: 900ms;
-}
-[data-entrance-pass] [data-arrival="queued"] {
-  translate: 0 var(--entrance-y);
-  scale: var(--entrance-scale);
-  rotate: x var(--entrance-angle);
-}
+
+[data-entrance-pass] [data-entrance="title"] { --arrival-motion: arrive-title; --arrival-time: 940ms; width: fit-content; max-width: 100%; transform-origin: 0 75%; }
+[data-entrance-pass] [data-entrance="small"] { --arrival-motion: arrive-snap; --arrival-time: 660ms; transform-origin: 15% 50%; }
+[data-entrance-pass] :is(.page-overline, .results-note)[data-entrance="small"] { width: fit-content; max-width: 100%; }
+[data-entrance-pass] [data-entrance="board"] { --arrival-motion: arrive-hinge; --arrival-time: 960ms; transform-origin: 50% 82%; }
+[data-entrance-pass] [data-entrance="drop"] { --arrival-motion: arrive-drop; --arrival-time: 790ms; }
+[data-entrance-pass] [data-entrance="slide"] { --arrival-motion: arrive-slide; --arrival-time: 845ms; transform-origin: 40% 50%; }
+[data-entrance-pass] [data-entrance="swing"] { --arrival-motion: arrive-swing; --arrival-time: 960ms; transform-origin: 50% 7%; }
+[data-entrance-pass] [data-entrance="fan"] { --arrival-motion: arrive-fan; --arrival-time: 870ms; transform-origin: 20% 88%; }
+[data-entrance-pass] [data-entrance="unroll"] { --arrival-motion: arrive-unroll; --arrival-time: 860ms; transform-origin: 50% 0; }
+
+[data-entrance-pass] [data-arrival="queued"] { opacity: 0; }
 [data-entrance-pass] [data-arrival="shown"] {
-  animation: route-section-arrival var(--entrance-time) cubic-bezier(.17,.84,.29,1) var(--entrance-delay,0ms) backwards;
+  animation: var(--arrival-motion) var(--arrival-time) var(--arrival-ease) var(--entrance-delay, 0ms) backwards;
 }
-@keyframes route-section-arrival {
-  from {
-    translate: 0 var(--entrance-y);
-    scale: var(--entrance-scale);
-    rotate: x var(--entrance-angle);
+
+@keyframes arrive-title {
+  0% {
+    opacity: 0;
+    transform: perspective(940px) translate3d(0, calc(var(--arrival-lift) * .82), -96px)
+      rotateX(-69deg) rotateY(10deg) rotateZ(-5deg);
   }
-  to { translate: 0 0; scale: 1; rotate: x 0deg; }
+  28% { opacity: 1; }
+  67% { transform: perspective(940px) translate3d(0, -10px, 0) rotateX(9deg) rotateY(1deg) rotateZ(.6deg); }
+  84% { transform: perspective(940px) translate3d(0, 3px, 0) rotateX(-3deg) rotateY(0) rotateZ(-.2deg); }
+  100% { opacity: 1; transform: perspective(940px) translate3d(0, 0, 0) rotateX(0) rotateY(0) rotateZ(0); }
 }
+@keyframes arrive-rise {
+  0% { opacity: 0; translate: 0 var(--arrival-lift); scale: .96; }
+  29% { opacity: 1; }
+  75% { translate: 0 -6px; scale: 1.008; }
+  100% { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes arrive-snap {
+  0% { opacity: 0; translate: -16px 17px; scale: .34; }
+  24% { opacity: 1; }
+  60% { translate: 3px -4px; scale: 1.15; }
+  80% { translate: -1px 1px; scale: .95; }
+  100% { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes arrive-hinge {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) translate3d(0, var(--arrival-lift), -122px)
+      rotateX(-52deg) rotateY(8deg) scale(.84);
+  }
+  33% { opacity: 1; }
+  65% { transform: perspective(1400px) translate3d(0, -12px, 0) rotateX(7deg) rotateY(0) scale(1.009); }
+  82% { transform: perspective(1400px) translate3d(0, 4px, 0) rotateX(-2deg) rotateY(0) scale(.995); }
+  100% { opacity: 1; transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0) rotateY(0) scale(1); }
+}
+@keyframes arrive-drop {
+  0% { opacity: 0; translate: 0 -52px; scale: 1 .73; }
+  26% { opacity: 1; }
+  55% { translate: 0 10px; scale: 1 .92; }
+  74% { translate: 0 -5px; scale: 1 1.06; }
+  100% { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes arrive-slide {
+  0% { opacity: 0; translate: clamp(-62px, -5vw, -24px) 23px; scale: .92; }
+  31% { opacity: 1; }
+  70% { translate: 5px 0; scale: 1.008; }
+  100% { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes arrive-swing {
+  0% { opacity: 0; translate: 0 -40px; rotate: z -16deg; scale: .75; }
+  28% { opacity: 1; }
+  61% { translate: 0 6px; rotate: z 4deg; scale: .98; }
+  81% { translate: 0 -3px; rotate: z -1.4deg; scale: 1; }
+  100% { opacity: 1; translate: 0 0; rotate: z 0deg; scale: 1; }
+}
+@keyframes arrive-fan {
+  0% { opacity: 0; translate: -32px 65px; rotate: z -13deg; scale: .70; }
+  30% { opacity: 1; }
+  65% { translate: 2px -9px; rotate: z 2deg; scale: 1.025; }
+  84% { translate: 0 2px; rotate: z -.65deg; scale: .997; }
+  100% { opacity: 1; translate: 0 0; rotate: z 0deg; scale: 1; }
+}
+@keyframes arrive-unroll {
+  0% { opacity: 0; translate: 0 20px; scale: .94 .07; }
+  25% { opacity: 1; }
+  65% { translate: 0 -3px; scale: 1 1.055; }
+  83% { translate: 0 1px; scale: 1 .984; }
+  100% { opacity: 1; translate: 0 0; scale: 1; }
+}
+
 @media (max-width: 700px) {
-  [data-entrance-pass] [data-entrance="board"] { --entrance-scale: .9; }
+  [data-entrance-pass] [data-entrance] { --arrival-lift: 52px; }
+  [data-entrance-pass] [data-entrance="swing"] { --arrival-motion: arrive-hinge; }
 }

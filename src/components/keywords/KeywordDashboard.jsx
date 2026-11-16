@@ -26,7 +26,7 @@ export default function KeywordDashboard({ keyword, docCount, riskLevels, busine
   const riskRatio = docCount ? Math.round(flagged * 100 / docCount) : 0
 
   return (
-    <section className="keyword-audit surface" data-entrance="board" aria-label="当前词语的关联分析">
+    <section className="keyword-audit surface" data-entrance="unroll" aria-label="当前词语的关联分析">
       <div className="keyword-dossier">
         <div>
           <h2>{keyword || '待选择关键词'}</h2>

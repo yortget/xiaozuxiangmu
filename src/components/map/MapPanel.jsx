@@ -8,7 +8,7 @@ export default function MapPanel({ selected, onClose }) {
   const fx = useFxEnabled()
 
   return (
-    <aside className="region-panel surface" data-entrance="board" aria-labelledby="region-panel-title">
+    <aside className="region-panel surface" data-entrance="slide" aria-labelledby="region-panel-title">
       <header className="region-panel-heading">
         <h2 id="region-panel-title">{selected?.name || '地区详情'}</h2>
         {selected && <button className="button" type="button" onClick={onClose} aria-label="关闭地区详情">×</button>}

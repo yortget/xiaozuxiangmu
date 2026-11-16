@@ -7,7 +7,7 @@ export default function LibraryPagination({ className = '', currentPage, totalPa
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1)
 
   return (
-    <nav className={`pagination ${className}`.trim()} aria-label="文献分页" data-entrance="small">
+    <nav className={`pagination ${className}`.trim()} aria-label="文献分页" data-entrance="drop">
       <button
         type="button"
         disabled={currentPage === 1}

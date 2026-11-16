@@ -9,9 +9,9 @@ export default function KeywordCloud({ keywords, activeKeyword, onSelectKeyword 
   return (
     <section className="word-cloud surface" data-entrance="board" aria-labelledby="word-cloud-title">
       <div className="word-wall-decor scene-art" aria-hidden="true"><i /><i /></div>
-      <h2 id="word-cloud-title">特征词云图</h2>
+      <h2 id="word-cloud-title" data-entrance="title">特征词云图</h2>
       <p>字号表示出现频次。选择词语查看关联文献与风险。</p>
-      <Fx desktopOnly className="word-cloud-viewport">
+      <Fx desktopOnly className="word-cloud-viewport" data-entrance="rise">
         {({ active }) => (
           <VariableProximity enabled={active}>
             <div className="word-cloud-tags">

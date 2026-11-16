@@ -82,26 +82,26 @@ export default function Library() {
   return (
     <>
       <div className="page-container page-flow defense-library">
-        <header className="page-heading library-heading stage-dark">
+        <header className="page-heading library-heading stage-dark" data-entrance="board">
           <p className="page-overline" data-entrance="small">公开文献检索</p>
           <h1 data-entrance="title">合规文献资料库</h1>
           <p data-entrance="rise">检索公开政策、国际规则与企业披露，展开查看节选、合规分析与原文出处。</p>
         </header>
 
-        <section className="library-controls surface" aria-label="筛选与排序">
-          <label className="library-filter-search" data-entrance="small">
+        <section className="library-controls surface" data-entrance="unroll" aria-label="筛选与排序">
+          <label className="library-filter-search" data-entrance="slide">
             <span>搜索合规文本</span>
             <input className="control-input" type="search" value={search} placeholder="标题、关键词、地区或风险"
               onChange={event => { setSearch(event.target.value); clearPageAndDetail() }} />
           </label>
-          <div className="library-filter-sort" data-entrance="small">
+          <div className="library-filter-sort" data-entrance="drop">
             <span>发布日期</span>
             <GlideSelect ariaLabel="按发布日期排序" value={sort} options={SORT} onChange={value => { setSort(value); clearPageAndDetail() }}
               size="lg" radius={7} showTags={false} placement="bottom" menuWidth={145}
               popDuration={fx ? 180 : 0} glideDuration={fx ? 180 : 0}
               surfaceColor="#fefcf8" highlightColor="#eee1c9" textColor="#2c2416" accentColor="#745416" />
           </div>
-          <div className="library-risk-control" data-entrance="small">
+          <div className="library-risk-control" data-entrance="unroll">
             <span>最低风险等级</span>
             <ElasticSlider
               value={risk} startingValue={0} maxValue={2} stepSize={1} isStepped
@@ -116,7 +116,7 @@ export default function Library() {
         </section>
 
         <div className="defense-library-grid">
-          <div id="classification" data-entrance="board">
+          <div id="classification" data-entrance="slide">
             <LibrarySidebar categories={libraryCategories} activeCategory={category} insight={libraryInsight}
               onSelectCategory={value => { setCategory(value); clearPageAndDetail() }} />
           </div>

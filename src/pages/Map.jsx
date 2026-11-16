@@ -22,7 +22,7 @@ export default function MapPage() {
           <h1 data-entrance="title">跨境合规地图</h1>
           <p data-entrance="rise">共 {totalDocs} 篇文献，覆盖 {regionData.length} 个地区。选择地图标记或地区按钮查看详情。</p>
         </header>
-        <div data-entrance="small">
+        <div data-entrance="drop">
           <PillNav
             items={regions} activeKey={selected?.name || null} enabled={fx} ariaLabel="选择地区" className="region-nav"
             onItemClick={(_item, index) => setSelected(regionData[index])} collapse="never" layout="joined" size="md"

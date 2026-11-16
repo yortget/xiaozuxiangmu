@@ -1,0 +1,135 @@
+/* Ring children share the existing 3D scene, including its depth against the crystal. */
+.survey-art { --survey-cycle: 12s; }
+.survey-ring-outer {
+  /* The phases synchronise the closest visible pass just in front of the crystal at 5s. */
+  --orbit-from: -68deg;
+  --tick-from: -64.4deg;
+  --orbit-turn: 360deg;
+  --trail-turn: -4.8deg;
+  --tick-turn: -6deg;
+  --light: #74f5dc;
+  --light-core: #e6fff4;
+  --light-glow: #62ead49a;
+  --charge-delay: 0ms;
+}
+.survey-ring-inner {
+  --orbit-from: 288deg;
+  --tick-from: 289.6deg;
+  --orbit-turn: -360deg;
+  --trail-turn: 5.1deg;
+  --tick-turn: 6deg;
+  --light: #ffbd7c;
+  --light-core: #fff0c9;
+  --light-glow: #ffb262a6;
+  --charge-delay: 145ms;
+}
+.survey-ring-cross { --charge-delay: 290ms; }
+
+.survey-wheel, .survey-tick-wheel, .survey-orbit-slot {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+}
+.survey-wheel, .survey-tick-wheel {
+  visibility: hidden; transform: rotateZ(var(--spin-start));
+  --spin-start: var(--orbit-from);
+}
+.survey-tick-wheel { --spin-start: var(--tick-from); }
+[data-orbits-assembled] :is(.survey-wheel, .survey-tick-wheel) { visibility: visible; }
+.survey-orbit-slot { transform: rotateZ(calc(var(--trail-step, 0) * var(--trail-turn))); }
+.survey-tick-wheel .survey-orbit-slot { transform: rotateZ(calc(var(--trail-step, 0) * var(--tick-turn))); }
+.survey-wheel :is(.survey-head, .survey-tail, .survey-head-flare), .survey-lit-tick {
+  position: absolute; left: 94%; top: 50%; transform: translate3d(-50%, -50%, 1px);
+}
+.survey-head, .survey-tail { border-radius: 50%; background: var(--light); }
+.survey-head {
+  width: 9px; height: 9px;
+  background: radial-gradient(circle at 43% 40%, var(--light-core) 0 22%, var(--light) 53%, transparent 75%);
+  box-shadow: 0 0 8px 2px var(--light-glow), 0 0 23px 2px var(--light-glow);
+}
+.survey-tail {
+  width: var(--trail-size); height: var(--trail-size);
+  box-shadow: 0 0 5px 1px var(--light-glow);
+}
+.survey-head-flare {
+  width: 34px; height: 34px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fff9db, var(--light) 17%, var(--light-glow) 37%, transparent 68%);
+}
+.survey-lit-tick {
+  width: 9px; height: 2px; border-radius: 2px; left: 93%;
+  background: #ffca8d; box-shadow: 0 0 7px #ffbd7ca8;
+}
+.survey-ring-charge {
+  position: absolute; inset: 3%; border-radius: 50%; opacity: 0;
+  background: repeating-conic-gradient(from 1deg, #ffe3a9 0deg 1.7deg, transparent 1.7deg 6deg);
+  mask-image: radial-gradient(farthest-side, transparent 84%, #000 86% 96%, transparent 99%),
+    conic-gradient(transparent 0deg 253deg, #0007 278deg, #000 305deg, transparent 354deg);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.survey-beacon-body { position: absolute; inset: 0; transform-origin: 50% 59%; }
+.survey-edge-track {
+  position: absolute; inset: .5% auto 2% 47%; width: 6%; overflow: clip;
+  transform-origin: top left; transform: rotate(1.25deg);
+}
+.survey-edge-light {
+  position: absolute; inset: 0; opacity: 0;
+}
+.survey-edge-light::after {
+  position: absolute; inset: auto 28% 0; height: 23%; content: ""; border-radius: 40%;
+  background: linear-gradient(180deg, transparent, #e9bb6d 40%, #fff1b3 76%, #ffe6a5);
+  box-shadow: 0 0 9px 2px #f9c979be;
+}
+.survey-ripple {
+  position: absolute; inset: 35% 34%; border: 1px solid #98f4df; border-radius: 50%; opacity: 0;
+  box-shadow: 0 0 9px #72ddc53a, inset 0 0 7px #72ddc523;
+  --ripple-delay: 0ms;
+}
+.survey-ripple-late { --ripple-delay: 265ms; }
+
+[data-orbits-active] .survey-wheel { animation: survey-orbit-spin var(--survey-cycle) linear infinite; }
+[data-orbits-active] .survey-tick-wheel { animation: survey-orbit-spin var(--survey-cycle) steps(60, end) infinite; }
+[data-orbits-active] .survey-head-flare { animation: survey-pass-flare var(--survey-cycle) var(--ease-premium) infinite; }
+[data-orbits-active] .survey-ring-charge { animation: survey-charge-pass var(--survey-cycle) linear var(--charge-delay) infinite; }
+[data-orbits-active] .survey-beacon-body { animation: survey-beacon-turn var(--survey-cycle) var(--ease-scene) infinite; }
+[data-orbits-active] .survey-edge-light { animation: survey-edge-pass var(--survey-cycle) linear infinite; }
+[data-orbits-active] .survey-ripple { animation: survey-floor-wave var(--survey-cycle) var(--ease-premium) var(--ripple-delay) infinite; }
+[data-orbits-active]:not([data-orbits-playing]) :is(
+  .survey-wheel, .survey-tick-wheel, .survey-head-flare, .survey-ring-charge, .survey-beacon-body, .survey-edge-light, .survey-ripple
+) { animation-play-state: paused; }
+
+@keyframes survey-orbit-spin {
+  from { transform: rotateZ(var(--spin-start)); }
+  to { transform: rotateZ(calc(var(--spin-start) + var(--orbit-turn))); }
+}
+@keyframes survey-pass-flare {
+  0%, 39.5%, 46.4%, 100% { opacity: 0; scale: .55; }
+  41.6667% { opacity: 1; scale: 2.85; }
+  43% { opacity: .47; scale: 1.84; }
+}
+@keyframes survey-charge-pass {
+  0%, 41.8% { opacity: 0; transform: rotateZ(-115deg); }
+  44.8% { opacity: .95; }
+  49.3% { opacity: .38; }
+  53%, 100% { opacity: 0; transform: rotateZ(210deg); }
+}
+@keyframes survey-beacon-turn {
+  0%, 41.6667%, 66%, 100% { transform: rotateY(0) rotateZ(0); }
+  47% { transform: rotateY(6deg) rotateZ(-3deg); }
+  56.5% { transform: rotateY(-1.9deg) rotateZ(.9deg); }
+}
+@keyframes survey-edge-pass {
+  0%, 42.5% { translate: 0 -100%; opacity: 0; }
+  45% { opacity: .97; }
+  51.3% { translate: 0 -2%; opacity: .89; }
+  54%, 100% { translate: 0 22%; opacity: 0; }
+}
+@keyframes survey-floor-wave {
+  0%, 52% { opacity: 0; scale: .36; }
+  54.2% { opacity: .65; }
+  62% { opacity: .28; }
+  70%, 100% { opacity: 0; scale: 2.85; }
+}
+@media (max-width: 700px) {
+  .survey-head { width: 7px; height: 7px; }
+  .survey-head-flare { width: 23px; height: 23px; }
+  .survey-lit-tick { width: 6px; }
+}

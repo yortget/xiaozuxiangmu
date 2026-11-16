@@ -5,6 +5,7 @@ import '../../styles/about-dimensions.css'
 const TABS = [
   {
     key: 'risk',
+    entrance: 'fan',
     title: '风险等级划分 (Risk Levels)',
     icon: '险',
     label: '风险等级',
@@ -29,6 +30,7 @@ const TABS = [
   },
   {
     key: 'stage',
+    entrance: 'drop',
     title: '跨境业务环节 (Business Stages)',
     icon: '序',
     label: '业务环节',
@@ -48,6 +50,7 @@ const TABS = [
   },
   {
     key: 'category',
+    entrance: 'slide',
     title: '合规分类主题 (Compliance Categories)',
     icon: '类',
     label: '合规主题',
@@ -70,9 +73,9 @@ export default function AboutDimensions({ className = '' }) {
         <p>为实现多视角的数据检索与深入剖析，平台对每条合规文献打上了三个维度的核心标签：</p>
       </div>
 
-      <div className="dimension-controls" data-entrance="small" role="group" aria-label="聚焦标注维度">
+      <div className="dimension-controls" data-entrance="drop" role="group" aria-label="聚焦标注维度">
         {TABS.map(tab => (
-          <button className="button" type="button" key={tab.key} aria-pressed={focus.key === tab.key}
+          <button className="button" type="button" key={tab.key} data-entrance="small" aria-pressed={focus.key === tab.key}
             onClick={() => setFocus(current => current.key === tab.key ? current : { key: tab.key, stamp: !current.stamp })}>
             {tab.label}
           </button>
@@ -81,7 +84,7 @@ export default function AboutDimensions({ className = '' }) {
       </div>
       <div className="dimension-tabs">
         {TABS.map((tab) => (
-          <div data-entrance="board" className={'tab-card' + (focus.key === tab.key ? ' is-dimension-active' : '')} key={tab.key}>
+          <div data-entrance={tab.entrance} className={'tab-card' + (focus.key === tab.key ? ' is-dimension-active' : '')} key={tab.key}>
             <div className="tab-card-header">
               <span className="dimension-icon" aria-hidden="true">{tab.icon}</span>
               <h3>{tab.title}</h3>

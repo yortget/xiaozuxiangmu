@@ -195,7 +195,7 @@ export default function MapGlobe({ markers, selected, onSelect }) {
     <Fx as="section" desktopOnly className="sea-cabin stage-dark" data-entrance="board" aria-label="世界地图和地区标记">
       {({ active }) => (
         <>
-          <header className="sea-tools">
+          <header className="sea-tools" data-entrance="drop">
             <div className="map-modes" role="group" aria-label="地图视图">
               <button className="button" type="button" aria-pressed={mode === '2d'} onClick={() => chooseMode('2d')}>2D 平面</button>
               <button className="button" type="button" aria-pressed={mode === '3d'} disabled={!data} onClick={() => chooseMode('3d')}>3D 地球</button>

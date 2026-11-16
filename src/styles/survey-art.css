@@ -34,6 +34,7 @@
   --rim-hot: #ecaf78;
   position: absolute; inset: 3%; border: 1px solid var(--rim-tint); border-radius: 50%;
   transform: rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+  transform-style: preserve-3d;
   box-shadow: 0 0 19px #c5834a38, inset 0 0 22px #92b9a353;
 }
 .survey-ring::before {
@@ -70,13 +71,6 @@
   background: linear-gradient(180deg, #f9dba6 0 6%, #fff4db 42%, #80d9c1 68%, transparent 97%);
   clip-path: polygon(36% 0, 100% 68%, 14% 100%, 8% 68%);
 }
-.survey-pin {
-  position: absolute; z-index: 1; width: 8px; height: 8px; border: 1px solid #f1d4b0;
-  color: #f0bd8a; background: currentColor; border-radius: 50%;
-  box-shadow: 0 0 0 5px #d9a77b48, 0 0 15px currentColor;
-}
-.survey-pin-left { top: 52%; left: 7%; }
-.survey-pin-right { top: 35%; right: 13%; color: #8fe0c8; }
 .survey-art figcaption {
   position: absolute; z-index: 2; inset: 16px auto auto 20px;
   display: flex; align-items: center; gap: 7px; color: #d8eee6;
@@ -98,13 +92,20 @@
 [data-entrance-pass] .defense-art[data-arrival="shown"] .survey-scan {
   animation: survey-field-scan 950ms var(--ease-scene) calc(var(--entrance-delay) + 360ms) both;
 }
+[data-entrance-pass] .defense-art[data-arrival="shown"] .survey-art figcaption {
+  animation: survey-caption-in 640ms var(--ease-premium) calc(var(--entrance-delay) + 395ms) backwards;
+}
+@keyframes survey-caption-in {
+  from { translate: -14px 0; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
 @keyframes survey-rim-lock {
-  from { transform: translate3d(var(--throw), 125px, -112px) rotateX(calc(var(--rx) + 65deg)) rotateY(var(--swing)) rotateZ(-82deg) scale(.44); opacity: .13; }
+  from { transform: translate3d(var(--throw), 125px, -112px) rotateX(calc(var(--rx) + 65deg)) rotateY(var(--swing)) rotateZ(-82deg) scale(.44); opacity: 0; }
   69% { transform: translate3d(9px,-8px,0) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(calc(var(--rz) + 20deg)) scale(1.045); opacity: 1; }
   to { transform: rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)); opacity: 1; }
 }
 @keyframes survey-beacon-lock {
-  from { transform: translate3d(-44px,176px,-110px) rotateY(-122deg) rotateZ(-39deg) scale(.49); opacity: .18; }
+  from { transform: translate3d(-44px,176px,-110px) rotateY(-122deg) rotateZ(-39deg) scale(.49); opacity: 0; }
   69% { transform: translate3d(0,-15px,38px) rotateY(13deg) rotateZ(15deg) scale(1.08); opacity: 1; }
   to { transform: translateZ(28px) rotateZ(9deg); opacity: 1; }
 }
