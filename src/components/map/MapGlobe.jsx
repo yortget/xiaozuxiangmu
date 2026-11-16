@@ -1,10 +1,9 @@
-
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import echarts from '../../lib/echarts.js'
 import worldUrl from '../../data/world.json?url'
 import Crosshair from '../reactbits/Crosshair.jsx'
 import { Fx } from '../Fx.jsx'
-import { motionEnter } from '../../lib/motion.js'
+import { canvasDpr, motionEnter } from '../../lib/motion.js'
 
 export const coordinates = {
   海南自贸港: [110.35, 19.2],
@@ -14,6 +13,29 @@ export const coordinates = {
 }
 
 let world
+let worldRequest
+
+function loadWorld() {
+  if (world) return Promise.resolve(world)
+  worldRequest ??= fetch(worldUrl).then(async response => {
+    if (!response.ok) throw new Error('地图加载失败')
+    const geometry = await response.json()
+    if (geometry.type !== 'FeatureCollection' || !Array.isArray(geometry.features)) throw new Error('地图资源无效')
+    world = geometry
+    return geometry
+  }).catch(error => {
+    worldRequest = undefined
+    throw error
+  })
+  return worldRequest
+}
+
+function UnavailableGlobe({ onFailure }) {
+  useEffect(onFailure, [onFailure])
+  return null
+}
+
+const Globe3D = lazy(() => import('./Globe3D.jsx').catch(() => ({ default: UnavailableGlobe })))
 function riskColor(region) {
   if (region.high > region.low) return '#d98377'
   if (region.medium > region.low) return '#d7af67'
@@ -34,7 +56,7 @@ function MapCanvas({ data, markers, selected, onSelect, active }) {
   useEffect(() => {
     echarts.registerMap('world', data)
     const element = hostRef.current
-    const chart = echarts.init(element)
+    const chart = echarts.init(element, null, { devicePixelRatio: canvasDpr() })
     chartRef.current = chart
     chart.setOption({
       animation: false,
@@ -58,7 +80,7 @@ function MapCanvas({ data, markers, selected, onSelect, active }) {
         layoutSize: '102%',
         silent: true,
         scaleLimit: { min: 0.8, max: 6 },
-        itemStyle: { areaColor: '#52675d', borderColor: '#8c9b87', borderWidth: 0.65 },
+        itemStyle: { areaColor: '#46645f', borderColor: '#95a695', borderWidth: 0.65 },
         emphasis: { disabled: true },
       },
     })
@@ -138,37 +160,76 @@ export default function MapGlobe({ markers, selected, onSelect }) {
   const [data, setData] = useState(world)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
+  const [mode, setMode] = useState('2d')
+  const [ready, setReady] = useState(false)
+  const [globeError, setGlobeError] = useState(false)
+  const [reset, setReset] = useState(0)
+  const [viewChanges, setViewChanges] = useState(0)
+  const show3D = mode === '3d' && ready
 
   useEffect(() => {
-    if (world) {
-      setData(world)
-      return undefined
-    }
-    const controller = new AbortController()
-    async function load() {
-      try {
-        const response = await fetch(worldUrl, { signal: controller.signal })
-        if (!response.ok) throw new Error('地图加载失败')
-        const geometry = await response.json()
-        if (geometry.type !== 'FeatureCollection' || !Array.isArray(geometry.features)) throw new Error('地图资源无效')
-        if (controller.signal.aborted) return
-        world = geometry
-        setData(geometry)
-      } catch {
-        if (!controller.signal.aborted) setFailed(true)
-      }
-    }
-    load()
-    return () => controller.abort()
+    let current = true
+    loadWorld().then(geometry => {
+      if (current) setData(geometry)
+    }, () => {
+      if (current) setFailed(true)
+    })
+    return () => { current = false }
   }, [attempt])
 
+  function chooseMode(next) {
+    if (next === mode) return
+    setReady(false)
+    setGlobeError(false)
+    setMode(next)
+    if (next === '2d') setViewChanges(value => value + 1)
+  }
+
+  function failGlobe() {
+    setReady(false)
+    setMode('2d')
+    setGlobeError(true)
+  }
+
   return (
-    <Fx as="section" desktopOnly className="sea-cabin" aria-label="世界地图和地区标记">
-      {({ active }) => data ? <MapCanvas data={data} markers={markers} selected={selected} onSelect={onSelect} active={active} /> : (
-        <div className="map-resource-status">
-          <p role="status">{failed ? '地图底图加载失败，仍可通过地区按钮查看文献。' : '正在载入世界地图…'}</p>
-          {failed && <button className="button" type="button" onClick={() => { setFailed(false); setAttempt(value => value + 1) }}>重试地图</button>}
-        </div>
+    <Fx as="section" desktopOnly className="sea-cabin stage-dark" aria-label="世界地图和地区标记">
+      {({ active }) => (
+        <>
+          <header className="sea-tools">
+            <div className="map-modes" role="group" aria-label="地图视图">
+              <button className="button" type="button" aria-pressed={mode === '2d'} onClick={() => chooseMode('2d')}>2D 平面</button>
+              <button className="button" type="button" aria-pressed={mode === '3d'} disabled={!data} onClick={() => chooseMode('3d')}>3D 地球</button>
+            </div>
+            {show3D && <button className="button map-reset" type="button" onClick={() => setReset(value => value + 1)}>复位视角</button>}
+            <div className="map-region-indicator"><i key={selected?.name} aria-hidden="true" />{selected?.name || '世界地图'}</div>
+          </header>
+          {data ? (
+            <div className="map-layers" data-view={show3D ? '3d' : '2d'}>
+              <div className={'map-layer map-layer-2d' + (show3D ? ' is-covered' : '')}>
+                <MapCanvas data={data} markers={markers} selected={selected} onSelect={onSelect} active={active && !show3D} />
+              </div>
+              {mode === '3d' && (
+                <div className={'map-layer map-layer-3d' + (show3D ? '' : ' is-covered')}>
+                  <Suspense fallback={null}>
+                    <Globe3D data={data} markers={markers} selected={selected} onSelect={onSelect} reset={reset}
+                      coordinates={coordinates} onFailure={failGlobe} onReady={() => {
+                        setViewChanges(value => value + 1)
+                        setReady(true)
+                      }} />
+                  </Suspense>
+                </div>
+              )}
+              {viewChanges > 0 && <div key={viewChanges} className="map-mode-sweep scene-art" aria-hidden="true" />}
+              {mode === '3d' && !ready && <p className="map-mode-status" role="status">正在载入 3D 视图…</p>}
+            </div>
+          ) : (
+            <div className="map-resource-status">
+              <p role="status">{failed ? '地图底图加载失败，仍可通过地区按钮查看文献。' : '正在载入世界地图…'}</p>
+              {failed && <button className="button" type="button" onClick={() => { setFailed(false); setAttempt(value => value + 1) }}>重试地图</button>}
+            </div>
+          )}
+          {globeError && <div className="map-globe-error"><p role="status">3D 暂不可用，已返回 2D 平面。</p><button className="button" type="button" onClick={() => chooseMode('3d')}>重试 3D</button></div>}
+        </>
       )}
     </Fx>
   )
