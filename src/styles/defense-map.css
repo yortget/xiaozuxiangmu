@@ -1,0 +1,48 @@
+
+.region-nav { width: max-content; max-width: 100%; margin-bottom: 16px; }
+.region-nav .pill-nav__list { flex-wrap: wrap; }
+.region-nav .pill-nav__item[aria-pressed="true"] { color: var(--color-gold-ink); }
+.region-nav .pill-nav__slot[data-on] { background: var(--color-gold-soft); border-radius: 100px; }
+.defense-map-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(275px, 1fr); gap: 16px; align-items: start; }
+.sea-cabin {
+  position: relative; min-width: 0; overflow: hidden; border: 1px solid #546a60; border-radius: var(--radius-panel);
+  background:
+    repeating-linear-gradient(0deg, #dfca9c12 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(90deg, #dfca9c12 0 1px, transparent 1px 36px),
+    radial-gradient(ellipse at 35% 40%, #344c44, #26332d 75%);
+  color: var(--color-dark-text);
+}
+.map-surface { position: relative; isolation: isolate; min-width: 0; }
+.sea-chart, .map-resource-status { width: 100%; height: clamp(340px, 41vw, 630px); }
+.map-resource-status { display: grid; place-content: center; justify-items: center; text-align: center; padding: 13px; }
+.map-coordinate-readout { position: absolute; inset: auto auto 13px 15px; z-index: 2; font: 550 .82rem/1.2 var(--font-data); color: #ffe6b2; pointer-events: none; }
+.region-panel { padding: 16px; }
+.region-panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.region-panel-heading h2 { font-size: 1.42rem; margin: 0 0 4px; }
+.region-panel-heading .button { min-width: 34px; min-height: 34px; padding: 2px 8px; }
+.region-meta { color: var(--color-muted); font-size: .88rem; margin: 0 0 10px; }
+.region-risk-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 0 0 12px; }
+.region-risk-summary > div { padding: 5px 4px; text-align: center; background: var(--color-gold-soft); border-radius: 6px; color: var(--color-gold-ink); }
+.region-risk-summary > div:first-child { color: var(--color-risk-ink); background: var(--color-risk-soft); }
+.region-risk-summary > div:last-child { color: var(--color-jade); background: var(--color-jade-soft); }
+.region-risk-summary dt { font-size: .77rem; font-weight: 700; }
+.region-risk-summary dd { margin: 0; font: 650 1.25rem/1.4 var(--font-data); }
+.region-keywords { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+.region-keywords a { white-space: normal; text-decoration: none; }
+.region-panel h3 { margin: 0 0 4px; font-size: .96rem; }
+.region-documents .animated-list__item { width: 100%; }
+.region-doc-link { display: flex; gap: 4px 8px; justify-content: space-between; padding: 7px 2px; border-bottom: 1px solid var(--color-line); color: var(--color-text); font-size: .85rem; text-decoration: none; overflow-wrap: anywhere; }
+.region-doc-link:hover { color: var(--color-gold-ink); }
+.region-doc-link small { flex: none; color: var(--color-muted); }
+.region-doc-link .region-risk-高 { color: var(--color-risk-ink); }
+.region-doc-link .region-risk-低 { color: var(--color-jade); }
+@media (max-width: 930px) {
+  .defense-map-grid { grid-template-columns: minmax(0, 1fr); }
+  .sea-chart, .map-resource-status { height: clamp(260px, 58vw, 470px); }
+}
+@media (max-width: 550px) {
+  .region-nav { width: 100%; }
+  .region-nav .pill-nav__track { min-width: 0; max-width: 100%; }
+  .region-nav .pill-nav__list { display: flex; flex-wrap: wrap; gap: 2px; }
+  .region-nav .pill-nav__item { padding-inline: 6px; }
+}

@@ -1,47 +1,39 @@
-import { useRef, useState } from 'react'
+
+import { useState } from 'react'
 import { regionData, totalDocs } from '../lib/docs.js'
-import { useRevealClass } from '../hooks/useReveal.js'
-import SubpageBgVideo from '../components/gonggongzujian/SubpageBgVideo.jsx'
 import LibraryFooter from '../components/library/LibraryFooter.jsx'
 import MapGlobe from '../components/map/MapGlobe.jsx'
 import MapPanel from '../components/map/MapPanel.jsx'
-import '../styles/map-page.css'
+import PillNav from '../components/reactbits/PillNav.jsx'
+import { useFxEnabled } from '../components/Fx.jsx'
+import '../styles/document-list.css'
+import '../styles/defense-map.css'
 
-const BG_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4'
+const regions = regionData.map(region => ({ key: region.name, label: region.name }))
 
 export default function MapPage() {
-  const [selectedRegion, setSelectedRegion] = useState(null)
-  const rootRef = useRef(null)
-
-  useRevealClass(rootRef, '.map-page .analysis-motion', {
-    threshold: 0.08,
-    rootMargin: '80px 0px 80px 0px',
-  })
-
+  const [selected, setSelected] = useState(regionData[0] || null)
+  const fx = useFxEnabled()
   return (
-    <div className="map-page" ref={rootRef}>
-      <SubpageBgVideo src={BG_VIDEO} />
-
-      <section className="map-shell">
-        <header className="map-header analysis-motion reveal-hero">
+    <>
+      <div className="page-container page-flow defense-map">
+        <header className="page-heading">
+          <p className="page-overline">公开文献地理分布</p>
           <h1>跨境合规地图</h1>
-          <p>
-            共 {totalDocs} 篇文献覆盖 {regionData.length} 个地区 · 点击标记查看详情
-          </p>
+          <p>共 {totalDocs} 篇文献，覆盖 {regionData.length} 个地区。选择地图标记或地区按钮查看详情。</p>
         </header>
-
-        <div className="map-layout">
-          <MapGlobe
-            className="analysis-motion reveal-map"
-            markers={regionData}
-            onSelectRegion={setSelectedRegion}
-          />
-          <MapPanel selected={selectedRegion} onClose={() => setSelectedRegion(null)} />
-        </div>
-      </section>
-
+        <PillNav
+          items={regions} activeKey={selected?.name || null} enabled={fx} ariaLabel="选择地区" className="region-nav"
+          onItemClick={(_item, index) => setSelected(regionData[index])} collapse="never" layout="joined" size="md"
+          theme="light" surface="solid" hoverEffect="fill" indicator="pill" stretch={0} bounce={0} intro={false}
+          barColor="#faf6ef" textColor="#605343" highlightColor="#eee1c9" highlightTextColor="#624713"
+        />
+        <section className="defense-map-grid" aria-label="地区分布与详情">
+          <MapGlobe markers={regionData} selected={selected} onSelect={setSelected} />
+          <MapPanel selected={selected} onClose={() => setSelected(null)} />
+        </section>
+      </div>
       <LibraryFooter />
-    </div>
+    </>
   )
 }
