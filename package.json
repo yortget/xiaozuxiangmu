@@ -1,12 +1,23 @@
 {
   "name": "sanya-zijin-compliance-platform",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
+  "description": "三亚紫金矿业跨境合规文本平台 · React 前端 + Node.js / SQLite 后端",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "api": "node server/src/index.js",
+    "api:dev": "node --watch server/src/index.js",
+    "api:install": "npm --prefix server install --no-audit --no-fund",
+    "db:migrate": "node server/src/db/migrate.js",
+    "db:seed": "node server/src/db/seed.js",
+    "db:reset": "node server/src/db/reset.js",
+    "corpus:sync": "node scripts/sync-corpus.mjs",
+    "verify:api": "node tests/api.test.mjs",
+    "verify:build": "node scripts/verify-build.mjs",
+    "test": "node --test tests/deepseek.test.js"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { rawDocs, regionData, totalDocs } from '../lib/docs.js'
+import { useCorpus } from '../state/CorpusContext.jsx'
 import { Fx, useFxEnabled, useFxSettings } from '../components/Fx.jsx'
 import { useFirstEntrance } from '../components/RouteEntrance.jsx'
 import Reveal from '../components/Reveal.jsx'
@@ -14,22 +14,14 @@ import TargetCursor from '../components/reactbits/TargetCursor.jsx'
 import SpotlightCard from '../components/reactbits/SpotlightCard.jsx'
 import '../styles/defense-analysis.css'
 
-function countBy(field) {
+function countBy(docs, field) {
   const counts = new Map()
-  for (const doc of rawDocs) {
+  for (const doc of docs) {
     const name = doc[field]
     if (name) counts.set(name, (counts.get(name) || 0) + 1)
   }
   return [...counts].map(([name, value]) => ({ name, value }))
 }
-
-const categories = countBy('category')
-const stages = countBy('businessStage')
-const radar = regionData.map(region => ({...region, region:region.name}))
-const highMedium = rawDocs.filter(doc => doc.riskLevel === '高' || doc.riskLevel === '中').length
-const low = rawDocs.filter(doc => doc.riskLevel === '低').length
-const lowPercentage = totalDocs ? Math.round(low * 100 / totalDocs) : 0
-const highMediumPercentage = totalDocs ? Math.round(highMedium * 100 / totalDocs) : 0
 
 function ChartReport({ title, headers, rows, children, dataMode, entrance = 'board' }) {
   const enabled = useFxEnabled()
@@ -62,6 +54,16 @@ export default function Analysis() {
   const [dataMode, setDataMode] = useState(false)
   const controlsRef = useRef(null)
   const firstEntrance = useFirstEntrance()
+  const { rawDocs, regionData, totalDocs } = useCorpus()
+
+  const categories = countBy(rawDocs, 'category')
+  const stages = countBy(rawDocs, 'businessStage')
+  const radar = regionData.map(region => ({ ...region, region: region.name }))
+  const highMedium = rawDocs.filter(doc => doc.riskLevel === '高' || doc.riskLevel === '中').length
+  const low = rawDocs.filter(doc => doc.riskLevel === '低').length
+  const lowPercentage = totalDocs ? Math.round(low * 100 / totalDocs) : 0
+  const highMediumPercentage = totalDocs ? Math.round(highMedium * 100 / totalDocs) : 0
+
   return (
     <>
       <div className="page-container page-flow defense-analysis">

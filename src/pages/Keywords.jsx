@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { avgKeywordsPerDoc, docs, keywordList, topKeywords } from '../lib/docs.js'
+import { useCorpus } from '../state/CorpusContext.jsx'
 import LibraryFooter from '../components/library/LibraryFooter.jsx'
 import KeywordCloud from '../components/keywords/KeywordCloud.jsx'
 import KeywordDashboard from '../components/keywords/KeywordDashboard.jsx'
@@ -16,11 +16,18 @@ function groupBy(related, field) {
 }
 
 export default function Keywords() {
-  const [{ keyword, turned }, setSelection] = useState({ keyword: topKeywords[0]?.name || '', turned: false })
+  const { docs, keywordList, topKeywords, avgKeywordsPerDoc } = useCorpus()
+  const [{ keyword, turned }, setSelection] = useState({ keyword: '', turned: false })
+  const activeKeyword = keyword || topKeywords[0]?.name || ''
+
   function choose(next) {
-    setSelection(current => current.keyword === next ? current : { keyword: next, turned: !current.turned })
+    setSelection(current => {
+      const currentKeyword = current.keyword || topKeywords[0]?.name
+      return currentKeyword === next ? current : { keyword: next, turned: !current.turned }
+    })
   }
-  const related = useMemo(() => docs.filter(doc => doc.keywords.includes(keyword)), [keyword])
+
+  const related = useMemo(() => docs.filter(doc => doc.keywords.includes(activeKeyword)), [docs, activeKeyword])
   const dashboard = useMemo(() => {
     const riskLevels = { 高: 0, 中: 0, 低: 0 }
     for (const doc of related) {
@@ -48,7 +55,7 @@ export default function Keywords() {
             <dt>高频词</dt>
             <dd className="keyword-most-used">
               {topKeywords.map(item => (
-                <button type="button" key={item.name} className="button" aria-pressed={keyword === item.name} onClick={() => choose(item.name)}>
+                <button type="button" key={item.name} className="button" aria-pressed={activeKeyword === item.name} onClick={() => choose(item.name)}>
                   {item.name} <small>{item.count} 次</small>
                 </button>
               ))}
@@ -56,10 +63,10 @@ export default function Keywords() {
           </div>
         </dl>
         <div className="keyword-layout">
-          <KeywordCloud keywords={keywordList} activeKeyword={keyword} onSelectKeyword={choose} />
-          <KeywordDashboard keyword={keyword} docCount={related.length} turned={turned} {...dashboard} />
+          <KeywordCloud keywords={keywordList} activeKeyword={activeKeyword} onSelectKeyword={choose} />
+          <KeywordDashboard keyword={activeKeyword} docCount={related.length} turned={turned} {...dashboard} />
         </div>
-        <KeywordRelatedList key={keyword} keyword={keyword} docs={related} />
+        <KeywordRelatedList key={activeKeyword} keyword={activeKeyword} docs={related} />
       </div>
       <LibraryFooter />
     </>

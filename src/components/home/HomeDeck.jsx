@@ -1,11 +1,10 @@
 import { lazy, Suspense, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { docs } from '../../lib/docs.js'
+import { useCorpus } from '../../state/CorpusContext.jsx'
 import { Fx } from '../Fx.jsx'
 
 const Stack = lazy(() => import('../reactbits/Stack.jsx'))
 const types = ['政策文件', '国际规则', '企业报告']
-const samples = types.map(type => docs.find(doc => doc.sourceType === type)).filter(Boolean)
 
 function SampleCard({ doc }) {
   return (
@@ -18,11 +17,17 @@ function SampleCard({ doc }) {
 }
 
 export default function HomeDeck() {
+  const { docs } = useCorpus()
   const [sampleIndex, setSampleIndex] = useState(0)
   const [stackStart, setStackStart] = useState(0)
-  const order = useMemo(() => samples.map((_, i) => (i + stackStart) % samples.length), [stackStart])
-  const cards = useMemo(() => order.map(index => <SampleCard key={samples[index].id} doc={samples[index]} />), [order])
-  const doc = samples[sampleIndex]
+  const samples = useMemo(
+    () => types.map(type => docs.find(doc => doc.sourceType === type)).filter(Boolean),
+    [docs],
+  )
+  const order = useMemo(() => samples.map((_, i) => (i + stackStart) % samples.length), [samples, stackStart])
+  const cards = useMemo(() => order.map(index => <SampleCard key={samples[index].id} doc={samples[index]} />), [order, samples])
+  if (!samples.length) return null
+  const doc = samples[sampleIndex % samples.length] || samples[0]
   const poster = <SampleCard doc={doc} />
   return (
     <div className="reading-layout" data-entrance="unroll">

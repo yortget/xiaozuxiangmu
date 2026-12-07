@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useLocation, useSearchParams } from 'react-router-dom'
-import { docs, getCategory, libraryCategories, libraryInsight } from '../lib/docs.js'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { useCorpus } from '../state/CorpusContext.jsx'
+import { useAuth } from '../state/AuthContext.jsx'
+import { useDocumentSearch } from '../hooks/useDocumentSearch.js'
 import { Fx, useFxEnabled } from '../components/Fx.jsx'
 import LibrarySidebar from '../components/library/LibrarySidebar.jsx'
 import DocumentList from '../components/library/DocumentList.jsx'
@@ -13,12 +15,14 @@ import '../styles/defense-library.css'
 
 const PAGE_SIZE = 3
 const SORT = [{ value: 'desc', label: '最新发布' }, { value: 'asc', label: '最早发布' }]
-const RISK = { 低: 0, 中: 1, 高: 2 }
 const RISK_LABELS = ['全部', '中及高', '仅高']
 const formatRisk = value => RISK_LABELS[value]
 
 export default function Library() {
   const { key } = useLocation()
+  const navigate = useNavigate()
+  const { libraryCategories, libraryInsight, getCategory, totalDocs, fromApi } = useCorpus()
+  const { isAuthenticated, isFavorite, toggleFavorite } = useAuth()
   const [searchParams, setSearchParams] = useSearchParams()
   const initialQuery = searchParams.get('search') || ''
   const [search, setSearch] = useState(initialQuery)
@@ -28,7 +32,24 @@ export default function Library() {
   const [page, setPage] = useState(1)
   const [pageDirection, setPageDirection] = useState(null)
   const [expandedId, setExpandedId] = useState(null)
+  const [notice, setNotice] = useState(null)
   const fx = useFxEnabled()
+
+  const corpus = useCorpus()
+  const result = useDocumentSearch({
+    corpus,
+    search,
+    category,
+    risk,
+    sort,
+    page,
+    pageSize: PAGE_SIZE,
+  })
+
+  const selectedCategory = getCategory(category)
+  const results = result.items
+  const totalPages = result.totalPages
+  const currentPage = result.page
 
   function clearPageAndDetail() {
     setPage(1)
@@ -41,21 +62,11 @@ export default function Library() {
     clearPageAndDetail()
   }, [initialQuery, key])
 
-  const selectedCategory = getCategory(category)
-  const filtered = useMemo(() => {
-    const term = search.trim().toLowerCase()
-    return docs
-      .filter(selectedCategory.match)
-      .filter(doc => !risk || RISK[doc.riskLevel] >= risk)
-      .filter(doc => !term || doc.searchableText.includes(term))
-      .sort((left, right) => {
-        const difference = new Date(left.publishDate).getTime() - new Date(right.publishDate).getTime()
-        return sort === 'asc' ? difference : -difference
-      })
-  }, [search, selectedCategory, risk, sort])
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
-  const currentPage = Math.min(page, totalPages)
-  const results = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+  useEffect(() => {
+    if (!notice) return undefined
+    const timer = setTimeout(() => setNotice(null), 3200)
+    return () => clearTimeout(timer)
+  }, [notice])
 
   function resetFilters() {
     setSearch('')
@@ -78,6 +89,22 @@ export default function Library() {
     setExpandedId(null)
     document.getElementById('library-results')?.scrollIntoView({ block: 'start' })
   }
+
+  async function handleFavorite(documentId) {
+    if (!isAuthenticated) {
+      setNotice('收藏需要登录账号，正在跳转到账户页…')
+      navigate('/account?next=' + encodeURIComponent('/library'))
+      return
+    }
+    try {
+      const favorited = await toggleFavorite(documentId)
+      setNotice(favorited ? '已加入我的收藏' : '已从收藏中移除')
+    } catch (error) {
+      setNotice(error?.message || '收藏失败，请稍后重试')
+    }
+  }
+
+  const resultIds = useMemo(() => results.map(doc => doc.id).join(','), [results])
 
   return (
     <>
@@ -122,13 +149,21 @@ export default function Library() {
           </div>
           <section className="library-results" id="library-results" aria-label="合规文献列表">
             {pageDirection && <div className="library-page-ornament scene-art" aria-hidden="true"><div className="library-page-shift" data-direction={pageDirection} key={currentPage} /></div>}
-            <p className="results-note" data-entrance="small" role="status">{selectedCategory.label} · 找到 <strong>{filtered.length}</strong> 篇，共 {docs.length} 篇</p>
-            {results.length ? (
+            <p className="results-note" data-entrance="small" role="status">
+              {selectedCategory.label} · 找到 <strong>{result.total}</strong> 篇，共 {result.totalAll ?? totalDocs} 篇
+              <span className={`data-source-chip${result.fromApi && fromApi ? '' : ' is-local'}`} title={result.error || (result.fromApi ? '检索结果来自后端 SQLite 数据库' : '后端不可用，已降级为内置语料')}>
+                {result.loading ? '检索中…' : result.fromApi ? '数据库检索' : '离线快照'}
+              </span>
+            </p>
+            {notice && <p className="library-notice" role="status">{notice}</p>}
+            {results.length > 0 && (
               <DocumentList
-                key={results.map(doc => doc.id).join(',')} docs={results} expandedId={expandedId}
+                key={resultIds} docs={results} expandedId={expandedId}
                 onToggleDetail={id => setExpandedId(current => current === id ? null : id)} glare
+                isFavorite={isFavorite} onToggleFavorite={handleFavorite}
               />
-            ) : (
+            )}
+            {results.length === 0 && !result.loading && (
               <Fx desktopOnly className="library-empty" data-entrance="board">
                 {({ active }) => (
                   <PixelCard enabled={active} variant="default" theme="light" colors="#bd914a,#ded0ad,#a4864b"

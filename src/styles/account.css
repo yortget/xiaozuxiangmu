@@ -1,0 +1,152 @@
+/* ============================================================
+   账户页：登录 / 注册 / 个人资料 / 我的收藏
+   ============================================================ */
+
+.defense-account { --account-gap: clamp(18px, 2.2vw, 28px); }
+.defense-account > * + * { margin-top: var(--account-gap); }
+
+.account-api {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 14px 18px;
+}
+.account-api > div { display: flex; align-items: center; gap: 8px; font-size: .86rem; }
+.account-api code {
+  font-family: var(--font-data);
+  font-size: .78rem;
+  color: var(--color-gold-ink);
+  overflow-wrap: anywhere;
+}
+.account-api small { color: var(--color-muted); font-size: .76rem; }
+
+.account-muted { color: var(--color-muted); font-size: .9rem; }
+.account-error {
+  margin: 0;
+  padding: 9px 12px;
+  border-inline-start: 3px solid var(--color-risk);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-risk-soft);
+  color: var(--color-risk-ink);
+  font-size: .84rem;
+  font-weight: 600;
+}
+.account-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: .78rem;
+}
+
+/* ---- 登录 / 注册 ---- */
+.account-auth {
+  display: grid;
+  gap: 18px;
+  max-width: 520px;
+  padding: clamp(18px, 2.4vw, 28px);
+}
+.account-tabs { display: flex; gap: 8px; }
+.account-tabs .button { flex: 1; }
+.account-tabs .button[aria-selected="true"] {
+  border-color: var(--color-gold-ink);
+  background: var(--color-gold-ink);
+  color: #fff9ed;
+}
+
+.account-form { display: grid; gap: 14px; }
+.account-form label { display: grid; gap: 6px; }
+.account-form label > span { color: var(--color-muted); font-size: .8rem; font-weight: 650; }
+.account-submit { justify-self: start; }
+.account-demo { display: grid; gap: 8px; padding-top: 14px; border-top: 1px dashed var(--color-line); }
+.account-demo p { margin: 0; color: var(--color-muted); font-size: .78rem; }
+.account-demo ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.account-demo .button { flex-direction: column; gap: 0; min-height: 42px; padding: 5px 12px; font-size: .82rem; }
+.account-demo .button small { color: var(--color-muted); font-size: .68rem; font-weight: 600; }
+
+/* ---- 个人资料 ---- */
+.account-profile {
+  display: flex;
+  gap: clamp(16px, 2vw, 26px);
+  padding: clamp(18px, 2.4vw, 28px);
+}
+.profile-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border: 1px solid #c19471;
+  border-radius: 10px;
+  background: linear-gradient(150deg, #f4e7d2, #e4d2b6);
+  color: var(--color-gold-ink);
+  font: 650 1.7rem/1 var(--font-title);
+  transform: rotate(-3deg);
+}
+.profile-copy { min-width: 0; flex: 1; }
+.profile-copy h2 { margin: 0 0 10px; font-size: 1.4rem; }
+.profile-copy dl { display: grid; gap: 7px; margin: 0 0 16px; }
+.profile-copy dl > div { display: flex; gap: 12px; font-size: .86rem; }
+.profile-copy dt { flex: none; width: 5.5em; color: var(--color-muted); }
+.profile-copy dd { margin: 0; overflow-wrap: anywhere; }
+.profile-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---- 我的收藏 ---- */
+.account-favorites { padding: clamp(18px, 2.4vw, 26px); }
+.account-favorites header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.account-favorites h2 { margin: 0; font-size: 1.12rem; }
+.account-favorites header span { color: var(--color-muted); font-size: .8rem; }
+.favorite-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.favorite-list a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-solid);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color var(--motion-hover) var(--ease-premium), transform var(--motion-hover) var(--ease-premium);
+}
+.favorite-list strong { flex: 1 1 240px; font-size: .92rem; }
+.favorite-list small { color: var(--color-muted); font-size: .74rem; }
+@media (hover: hover) {
+  .favorite-list a:hover { border-color: #c8a86a; transform: translateX(2px); }
+}
+
+/* ---- 接口清单 ---- */
+.account-endpoints { padding: clamp(18px, 2.4vw, 26px); }
+.account-endpoints h2 { margin: 0 0 12px; font-size: 1.12rem; }
+.account-endpoints dl { display: grid; gap: 8px; margin: 0 0 14px; }
+.account-endpoints dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--color-line);
+}
+.account-endpoints dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.account-endpoints dt {
+  flex: 1 1 300px;
+  font-family: var(--font-data);
+  font-size: .8rem;
+}
+.account-endpoints dt code { color: var(--color-gold-ink); font-weight: 700; }
+.account-endpoints dd { margin: 0; color: var(--color-muted); font-size: .8rem; }
+
+@media (max-width: 720px) {
+  .account-profile { flex-direction: column; }
+  .profile-mark { width: 52px; height: 52px; }
+  .account-endpoints dt { flex-basis: 100%; }
+}

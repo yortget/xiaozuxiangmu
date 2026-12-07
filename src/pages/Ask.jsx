@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { totalDocs } from '../lib/docs.js'
+import { useCorpus } from '../state/CorpusContext.jsx'
 import { useChat } from '../hooks/useChat.js'
 import { useFxEnabled } from '../components/Fx.jsx'
 import LibraryFooter from '../components/library/LibraryFooter.jsx'
@@ -50,10 +50,12 @@ export default function Ask() {
   const [showSettings, setShowSettings] = useState(false)
   const [sequence, setSequence] = useState(0)
   const fx = useFxEnabled()
-  const { messages, isLoading, apiKeyConfigured, sendMessage, clearChat, retryLast, refreshApiKey } = useChat()
+  const { totalDocs } = useCorpus()
+  const { messages, isLoading, apiKeyConfigured, capabilities, sendMessage, clearChat, retryLast, refreshApiKey } = useChat()
   const last = messages.at(-1)
   const lastContent = last?.content
   const stage = !last ? 0 : last.error ? 4 : last.isStreaming ? (lastContent ? 2 : 1) : 3
+  const serverKey = Boolean(capabilities?.serverKeyConfigured)
 
   useEffect(() => {
     const element = scrollRef.current
@@ -74,10 +76,12 @@ export default function Ask() {
           <div>
             <p className="page-overline" data-entrance="small">合规文献检索与引用</p>
             <h1 data-entrance="title">AI 合规问答</h1>
-            <p data-entrance="rise">基于 {totalDocs} 篇公开合规文献作答。展开引用，核对原文与分析。</p>
+            <p data-entrance="rise">
+              基于 {totalDocs} 篇公开合规文献作答，检索在 Node.js 后端完成，回答会附上命中的原文依据。
+            </p>
           </div>
           <div className="ask-actions" data-entrance="drop">
-            <button className="button" type="button" onClick={() => setShowSettings(true)}><IconGlyph name="settings" /> API 设置</button>
+            <button className="button" type="button" onClick={() => setShowSettings(true)}><IconGlyph name="settings" /> 问答设置</button>
             {messages.length > 0 && <button className="button" type="button" onClick={() => { clearChat(); setSequence(0) }}>清空对话</button>}
           </div>
         </header>
@@ -98,12 +102,21 @@ export default function Ask() {
             <div className="ask-welcome">
               <span className="seal-stamp gold" data-entrance="small" aria-hidden="true">问</span>
               <h2 data-entrance="title">{apiKeyConfigured ? '从一个合规问题开始' : '配置 DeepSeek 后开始提问'}</h2>
-              <p data-entrance="rise">{apiKeyConfigured ? '可询问海南自贸港、跨境投资、国际规则或 ESG，参考文献会随回答呈现。' : '问答调用需要 API Key。公开文献与分析仍可直接浏览。'}</p>
+              <p data-entrance="rise">
+                {apiKeyConfigured
+                  ? `后端会先在数据库中检索最相关的 ${capabilities?.maxSources || 5} 篇文献，再把问题与依据一起交给模型。`
+                  : '问答需要 DeepSeek API Key。公开文献、关键词与图表仍可直接浏览。'}
+              </p>
               {!apiKeyConfigured && (
                 <div className="ask-welcome-actions" data-entrance="drop">
                   <button className="button button-primary" type="button" onClick={() => setShowSettings(true)}>配置 API Key</button>
                   <Link className="button" to="/library">浏览文本库</Link>
                 </div>
+              )}
+              {apiKeyConfigured && (
+                <p className="ask-backend-note" data-entrance="small">
+                  {serverKey ? '当前使用后端服务端密钥，无需填写自己的 Key。' : '当前使用你自己填写的 Key，由后端代为转发。'}
+                </p>
               )}
             </div>
           )}
@@ -115,7 +128,7 @@ export default function Ask() {
           )}
         </section>
       </div>
-      {showSettings && <SettingsDialog onClose={() => setShowSettings(false)} onSaved={refreshApiKey} />}
+      {showSettings && <SettingsDialog onClose={() => setShowSettings(false)} onSaved={refreshApiKey} serverKey={serverKey} />}
       <LibraryFooter />
     </>
   )

@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# 后端运行时产物：数据库文件与生成的密钥
+server/data/*.sqlite
+server/data/*.sqlite-wal
+server/data/*.sqlite-shm
+server/data/logs
+.env
+.env.*
+!.env.example
+
 # 本地缓存与临时目录
 .npm-cache
 .tmp

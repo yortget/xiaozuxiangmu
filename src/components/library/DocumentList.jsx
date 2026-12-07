@@ -5,7 +5,14 @@ import { useFxEnabled, useFxSettings } from '../Fx.jsx'
 import LibraryCard from './LibraryCard.jsx'
 import '../../styles/document-list.css'
 
-export default function DocumentList({ docs, expandedId, onToggleDetail, glare = false }) {
+export default function DocumentList({
+  docs,
+  expandedId,
+  onToggleDetail,
+  glare = false,
+  isFavorite,
+  onToggleFavorite,
+}) {
   const enabled = useFxEnabled()
   const { desktop } = useFxSettings()
   return (
@@ -15,7 +22,15 @@ export default function DocumentList({ docs, expandedId, onToggleDetail, glare =
       showGradients={false} enableArrowNavigation={false} selectOnHover={false}
       className="document-stream"
       renderItem={doc => {
-        const card = <LibraryCard doc={doc} expanded={doc.id === expandedId} onToggleDetail={onToggleDetail} />
+        const card = (
+          <LibraryCard
+            doc={doc}
+            expanded={doc.id === expandedId}
+            onToggleDetail={onToggleDetail}
+            favorited={Boolean(isFavorite?.(doc.id))}
+            onToggleFavorite={onToggleFavorite}
+          />
+        )
         return glare ? (
           <GlareHover enabled={enabled && desktop} width="100%" borderRadius="14px" glareColor="#cfab59" glareOpacity={0.16} rimGlint={false} blendMode="multiply" mode="hover">
             {card}

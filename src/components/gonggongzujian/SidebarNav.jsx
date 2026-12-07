@@ -2,6 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import LineSidebar from '../reactbits/LineSidebar.jsx'
 import { useFxEnabled, useFxSettings } from '../Fx.jsx'
+import { useAuth } from '../../state/AuthContext.jsx'
+import { useCorpus } from '../../state/CorpusContext.jsx'
+import { API_BASE } from '../../lib/api.js'
 
 const NAV_ITEMS = [
   {
@@ -68,6 +71,17 @@ const NAV_ITEMS = [
     ),
   },
   {
+    to: '/account',
+    label: '账户',
+    title: '账户',
+    icon: (
+      <>
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21c0-4.42 3.58-7 8-7s8 2.58 8 7" />
+      </>
+    ),
+  },
+  {
     to: '/about',
     label: '关于',
     title: '关于',
@@ -81,18 +95,21 @@ const NAV_ITEMS = [
   },
 ]
 
-
-const labels = NAV_ITEMS.map(item => item.label)
-
 export default function SidebarNav() {
   const navigate = useNavigate()
   const location = useLocation()
   const [open, setOpen] = useState(false)
   const { desktop } = useFxSettings()
+  const { user } = useAuth()
+  const { fromApi, status, totalDocs } = useCorpus()
   const trackRef = useRef(null)
   const indicatorRef = useRef(null)
   const fx = useFxEnabled()
   const currentIndex = NAV_ITEMS.findIndex(item => item.to === location.pathname)
+
+  const labels = NAV_ITEMS.map(item => item.label)
+
+const ROLE_LABELS = { admin: '管理员', researcher: '合规研究员', viewer: '普通用户' }
 
   useEffect(() => setOpen(false), [location.key])
 
@@ -127,10 +144,13 @@ export default function SidebarNav() {
     if (query) navigate('/library?search=' + encodeURIComponent(query))
   }
 
+  const sourceLabel =
+    status === 'loading' ? '正在读取数据…' : fromApi ? `后端接口 · ${totalDocs} 篇` : '内置语料（接口离线）'
+
   return (
     <header className='site-nav'>
       <NavLink className='site-brand' to='/' end>
-        <img className='site-brand-mark' src='/mineral-mark.webp' alt='' width='40' height='40' />
+        <img className='site-brand-mark' src={import.meta.env.BASE_URL + 'mineral-mark.webp'} alt='' width='40' height='40' />
         <span className='site-brand-copy'>三亚紫金矿业<small>跨境合规文本平台</small></span>
       </NavLink>
       <button className='button site-menu-button' type='button' aria-controls='site-menu' aria-expanded={open} onClick={() => setOpen(value => !value)}>菜单</button>
@@ -166,6 +186,17 @@ export default function SidebarNav() {
           />
         </div>
         <div className='site-nav-foot'>
+          <NavLink className='nav-account' to='/account'>
+            <span aria-hidden='true' className='nav-account-mark'>{user ? String(user.displayName || user.username).slice(0, 1) : '登'}</span>
+            <span className='nav-account-copy'>
+              {user ? (user.displayName || user.username) : '未登录 · 去登录'}
+              <small>{user ? ROLE_LABELS[user.role] || user.role : '登录后可收藏文献'}</small>
+            </span>
+          </NavLink>
+          <p className={`nav-source${fromApi ? ' is-live' : ''}`} title={`数据源接口：${API_BASE}`}>
+            <span className={`api-dot ${status === 'loading' ? 'loading' : fromApi ? 'ok' : 'down'}`} aria-hidden='true' />
+            {sourceLabel}
+          </p>
           <form className='site-search' role='search' aria-label='全站检索' onSubmit={submitSearch}>
             <input type='search' name='query' aria-label='全站检索合规文本' placeholder='检索合规文本' />
             <button type='submit' className='button'>搜索</button>

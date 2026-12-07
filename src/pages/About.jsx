@@ -1,6 +1,7 @@
 import LibraryFooter from '../components/library/LibraryFooter.jsx'
 import AboutStandard from '../components/about/AboutStandard.jsx'
 import AboutDimensions from '../components/about/AboutDimensions.jsx'
+import AboutBackend from '../components/about/AboutBackend.jsx'
 import AboutStack from '../components/about/AboutStack.jsx'
 import '../styles/defense-about.css'
 
@@ -15,6 +16,7 @@ export default function About() {
         </header>
         <AboutStandard />
         <AboutDimensions />
+        <AboutBackend />
         <AboutStack />
       </div>
       <LibraryFooter />

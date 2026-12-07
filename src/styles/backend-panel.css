@@ -1,0 +1,101 @@
+/* ============================================================
+   About 页「后端服务与数据库」面板
+   ============================================================ */
+
+.about-backend-section { display: grid; gap: clamp(16px, 2vw, 24px); }
+.about-backend-header h2 { margin: 0 0 8px; font-size: clamp(1.35rem, 2vw, 1.75rem); }
+.about-backend-header p { margin: 0; max-width: 62ch; color: var(--color-muted); font-size: .94rem; }
+
+.backend-status { padding: clamp(16px, 2vw, 24px); }
+.backend-status-main { display: flex; align-items: center; gap: 12px; }
+.backend-status-main strong { display: block; font-size: 1rem; }
+.backend-base {
+  display: block;
+  margin-top: 3px;
+  color: var(--color-gold-ink);
+  font-family: var(--font-data);
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+}
+.backend-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+  padding-top: 15px;
+  border-top: 1px dashed var(--color-line);
+}
+.backend-facts dt { color: var(--color-muted); font-size: .72rem; font-weight: 650; letter-spacing: .03em; }
+.backend-facts dd { margin: 3px 0 0; font-family: var(--font-data); font-size: .84rem; overflow-wrap: anywhere; }
+.backend-error {
+  margin: 14px 0 0;
+  padding: 9px 12px;
+  border-inline-start: 3px solid var(--color-risk);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-risk-soft);
+  color: var(--color-risk-ink);
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+.backend-grid {
+  display: grid;
+  gap: clamp(14px, 1.8vw, 20px);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.backend-card { display: grid; gap: 12px; align-content: start; padding: clamp(16px, 2vw, 24px); }
+.backend-card h3 { margin: 0; font-size: 1.02rem; }
+.backend-note { margin: 0; color: var(--color-muted); font-size: .8rem; line-height: 1.72; }
+.backend-note code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--color-gold-soft, #eee1c9);
+  color: var(--color-gold-ink);
+  font-family: var(--font-data);
+  font-size: .74rem;
+}
+
+.backend-tables { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.backend-tables th,
+.backend-tables td { padding: 6px 8px; text-align: start; border-bottom: 1px dashed var(--color-line); }
+.backend-tables thead th { color: var(--color-muted); font-size: .72rem; font-weight: 650; letter-spacing: .03em; }
+.backend-tables tbody th { font-weight: 500; }
+.backend-tables code { color: var(--color-gold-ink); font-family: var(--font-data); font-size: .76rem; }
+.backend-tables td { text-align: end; font-family: var(--font-data); }
+
+.backend-endpoints { padding: clamp(16px, 2vw, 24px); }
+.backend-endpoints h3 { margin: 0 0 12px; font-size: 1.02rem; }
+.backend-endpoints ul {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.backend-endpoints li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 2px;
+  border-bottom: 1px dashed var(--color-line);
+  font-size: .78rem;
+}
+.backend-endpoints code { color: var(--color-text); font-family: var(--font-data); font-size: .76rem; }
+.backend-endpoints small { flex: 1 1 100%; color: var(--color-muted); font-size: .72rem; }
+.api-method {
+  flex: none;
+  min-width: 46px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--color-gold-soft);
+  color: var(--color-gold-ink);
+  font-family: var(--font-data);
+  font-size: .64rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: .04em;
+}
+.api-method.is-post { background: var(--color-jade-soft); color: var(--color-jade); }
+.api-method.is-delete { background: var(--color-risk-soft); color: var(--color-risk-ink); }

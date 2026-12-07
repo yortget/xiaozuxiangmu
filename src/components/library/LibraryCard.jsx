@@ -3,7 +3,13 @@ import ArchiveMark from './ArchiveMark.jsx'
 import IconGlyph from './IconGlyph.jsx'
 import '../../styles/library-card.css'
 
-export default function LibraryCard({ doc, expanded = false, onToggleDetail }) {
+export default function LibraryCard({
+  doc,
+  expanded = false,
+  onToggleDetail,
+  favorited = false,
+  onToggleFavorite,
+}) {
   const detailId = useId()
   return (
     <article data-entrance="fan" className={`document-card tone-${doc.tone}${expanded ? ' is-expanded' : ''}`}>
@@ -16,10 +22,21 @@ export default function LibraryCard({ doc, expanded = false, onToggleDetail }) {
               {doc.dateLabel}
             </span>
             <span className={`risk-pill risk-${doc.riskLevel}`}>{doc.riskLevel}风险</span>
+            <button
+              type="button"
+              className={`favorite-toggle${favorited ? ' is-favorite' : ''}`}
+              aria-pressed={favorited}
+              aria-label={favorited ? '取消收藏该文献' : '收藏该文献'}
+              title={favorited ? '取消收藏' : '收藏到我的账户'}
+              onClick={() => onToggleFavorite?.(doc.id)}
+            >
+              <span aria-hidden="true">{favorited ? '★' : '☆'}</span>
+              <span className="favorite-label">{favorited ? '已收藏' : '收藏'}</span>
+            </button>
           </div>
           <h2>{doc.title}</h2>
           <div className="tag-row">
-            {doc.tags.map((tag) => (
+            {(doc.tags || []).map((tag) => (
               <span key={tag}>#{tag}</span>
             ))}
           </div>

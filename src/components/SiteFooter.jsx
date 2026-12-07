@@ -1,13 +1,11 @@
 
 import { Link } from 'react-router-dom'
-import { rawDocs } from '../lib/docs.js'
+import { useCorpus } from '../state/CorpusContext.jsx'
 import LoopStrip from './LoopStrip.jsx'
 import '../styles/site-footer.css'
 
-const sourceTypes = [...new Set(rawDocs.map(doc => doc.sourceType).filter(Boolean))]
-const sourceNames = [...new Set(rawDocs.map(doc => doc.sourceName).filter(Boolean))]
-
 export default function SiteFooter({ id }) {
+  const { sourceTypes, sourceNames } = useCorpus()
   return (
     <footer className="site-footer" id={id}>
       <div className="page-container footer-content">

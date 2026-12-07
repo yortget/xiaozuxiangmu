@@ -1,6 +1,5 @@
-
 import { useState } from 'react'
-import { regionData, totalDocs } from '../lib/docs.js'
+import { useCorpus } from '../state/CorpusContext.jsx'
 import LibraryFooter from '../components/library/LibraryFooter.jsx'
 import MapGlobe from '../components/map/MapGlobe.jsx'
 import MapPanel from '../components/map/MapPanel.jsx'
@@ -9,11 +8,13 @@ import { useFxEnabled } from '../components/Fx.jsx'
 import '../styles/document-list.css'
 import '../styles/defense-map.css'
 
-const regions = regionData.map(region => ({ key: region.name, label: region.name }))
-
 export default function MapPage() {
-  const [selected, setSelected] = useState(regionData[0] || null)
+  const { regionData, totalDocs } = useCorpus()
+  const [selectedState, setSelected] = useState(null)
   const fx = useFxEnabled()
+  const selected = selectedState ?? regionData[0] ?? null
+  const regions = regionData.map(region => ({ key: region.name, label: region.name }))
+
   return (
     <>
       <div className="page-container page-flow defense-map">

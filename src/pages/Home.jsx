@@ -13,7 +13,7 @@ import ClickSpark from '../components/reactbits/ClickSpark.jsx'
 import ScrollExpand from '../components/reactbits/ScrollExpand.jsx'
 import SpecularButton from '../components/reactbits/SpecularButton.jsx'
 import IconGlyph from '../components/library/IconGlyph.jsx'
-import { keywordList, libraryInsight, regionData } from '../lib/docs.js'
+import { useCorpus } from '../state/CorpusContext.jsx'
 import { easeMotion, motionEnter } from '../lib/motion.js'
 import '../styles/defense-home.css'
 
@@ -27,17 +27,6 @@ const features = [
   { href: '/ask', title: 'AI 问答', description: '围绕合规语料提问，并展开核对回答引用。', icon: 'search' },
   { href: '/about', title: '项目与数据', description: '了解采集管线、风险标注和字段字典。', icon: 'settings' },
 ].map(item => ({...item, id: item.href, icon: <IconGlyph name={item.icon} />}))
-
-const stats = [
-  { label: '收录文献', value: libraryInsight.total, unit: '篇' },
-  { label: '覆盖地区', value: regionData.length, unit: '个' },
-  { label: '高风险条目', value: libraryInsight.highRisk, unit: '篇', risk: true },
-]
-const overview = [
-  { label: '信源类型', value: libraryInsight.sourceTypes, unit: '类' },
-  { label: '去重关键词', value: keywordList.length, unit: '个' },
-  ...stats,
-]
 
 function FeatureLink({ href, ...props }) {
   return <Link to={href} data-entrance="fan" {...props} />
@@ -61,7 +50,7 @@ function HeroTitle({ enabled }) {
   )
 }
 
-function Overview() {
+function Overview({ overview }) {
   const firstEntrance = useFirstEntrance()
   return (
     <section className="page-container home-section" id="stats" aria-labelledby="overview-title">
@@ -85,7 +74,7 @@ function Overview() {
   )
 }
 
-function RegionPreview() {
+function RegionPreview({ regions }) {
   const firstEntrance = useFirstEntrance()
   return (
     <section id="analysis" className="page-container home-section region-preview" aria-labelledby="region-preview-title">
@@ -101,7 +90,7 @@ function RegionPreview() {
                 <caption className="sr-only">地区与文献风险等级</caption>
                 <thead><tr><th scope="col">地区</th><th scope="col">文献</th><th scope="col">高风险</th><th scope="col">中风险</th><th scope="col">低风险</th></tr></thead>
                 <tbody>
-                  {regionData.map(region => (
+                  {regions.map(region => (
                     <tr key={region.name}>
                       <th scope="row">{region.name}</th><td>{region.count}</td><td className="risk-high-ink">{region.high}</td><td>{region.medium}</td><td>{region.low}</td>
                     </tr>
@@ -134,6 +123,19 @@ export default function Home() {
   const fx = useFxEnabled()
   const firstEntrance = useFirstEntrance()
   const { desktop } = useFxSettings()
+  const { keywordList, libraryInsight, regionData } = useCorpus()
+
+  const stats = [
+    { label: '收录文献', value: libraryInsight.total, unit: '篇' },
+    { label: '覆盖地区', value: regionData.length, unit: '个' },
+    { label: '高风险条目', value: libraryInsight.highRisk, unit: '篇', risk: true },
+  ]
+  const overview = [
+    { label: '信源类型', value: libraryInsight.sourceTypes, unit: '类' },
+    { label: '去重关键词', value: keywordList.length, unit: '个' },
+    ...stats,
+  ]
+
   return (
     <>
       <section className="defense-hero stage-dark" aria-labelledby="home-title">
@@ -175,7 +177,7 @@ export default function Home() {
           </dl>
         </div>
       </section>
-      <Overview />
+      <Overview overview={overview} />
       <ReadingDeck />
       <section className="page-container home-section" aria-labelledby="workflow-title">
         <header className="home-section-heading" data-entrance="title">
@@ -193,7 +195,7 @@ export default function Home() {
           )}
         </Fx>
       </section>
-      <RegionPreview />
+      <RegionPreview regions={regionData} />
       <section className="page-container terrain-section" aria-labelledby="terrain-title">
         <header className="home-section-heading" data-entrance="title"><h2 id="terrain-title">地形剖面</h2><p>地质等高线示意。</p></header>
         <div data-entrance="board"><Terrain /></div>

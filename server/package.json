@@ -1,0 +1,19 @@
+﻿{
+  "name": "zijinkuangye-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "三亚紫金矿业跨境合规文本平台 · Node.js + SQLite 后端接口",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:migrate": "node src/db/migrate.js",
+    "db:seed": "node src/db/seed.js",
+    "db:reset": "node src/db/reset.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
